@@ -401,11 +401,11 @@ def main():
     button = wait("an update to CuttleNotes", lambda: find("Update", near="CuttleNotes"))
     time.sleep(4)
     shot("update_ready")
-    # Its cuttlefish leaps while the update waits.
-    shell("settings put global animator_duration_scale 1")
+    # Its cuttlefish leaps while the update waits, slowed down to be photographed.
+    shell("settings put global animator_duration_scale 5")
     shell(f"am force-stop {PKG}")
     open_app()
-    for _ in range(3):
+    for _ in range(4):
         shot("leaping")
     shell("settings put global animator_duration_scale 0")
     shell(f"am force-stop {PKG}")
@@ -542,9 +542,12 @@ def main():
     shell(f"am force-stop {PKG}")
     open_app()
     shot("sea")
+    shell("settings put global animator_duration_scale 5")
     shell("input tap 250 720")
-    time.sleep(.5)
+    time.sleep(3)
     shot("lap")
+    shell("settings put global animator_duration_scale 1")
+    shell("input tap 250 720")
     # CuttleNotes is the only other app here, so its cuttlefish is a little right of the middle. The tide has settled first.
     time.sleep(16)
     shot("shoal")
@@ -656,10 +659,12 @@ def main():
     adb("uninstall", NOTES)
     install("older/Squill.apk", "-i", PKG)
     before = build_of(NOTES)
-    shell(f"cmd statusbar add-tile {tile}")
     shell(f"am force-stop {PKG}")
     open_app()
     wait("an update for the tile", lambda: find("Update", near="CuttleNotes"))
+    # Added last: stopping the app just after adding it leaves Android calling the tile unavailable.
+    shell(f"cmd statusbar add-tile {tile}")
+    time.sleep(3)
     shell("input keyevent HOME")
     shell("cmd statusbar expand-settings")
     time.sleep(4)
