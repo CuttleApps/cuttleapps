@@ -270,7 +270,8 @@ def start_offline():
 def charging():
     """With "Only while charging", an update waits for the charger. The screen is off, so nothing counts as in use."""
     before = start_offline()
-    shell("dumpsys battery unplug")
+    # Unplugging alone leaves its status at "charging", which is what WorkManager goes by.
+    shell("dumpsys battery unplug; dumpsys battery set status 3")
     open_app()
     get_home()
     tap(wait("the settings button", lambda: find("Settings")))
@@ -556,8 +557,8 @@ def main():
     shell("settings put global animator_duration_scale 0")
     shell(f"am force-stop {PKG}")
     open_app()
-    # On a fast connection it could all arrive between two looks at the screen. This is about 2 MB a second.
-    adb("emu", "network", "speed", "15000")
+    # On a fast connection it could all arrive between two looks at the screen. This is about 1 MB a second.
+    adb("emu", "network", "speed", "8000")
     tap(wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube")))
     reached = wait("part of CuttleTube", far_enough, 240)
     shell(f"am force-stop {PKG}")
