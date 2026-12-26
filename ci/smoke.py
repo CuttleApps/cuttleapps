@@ -868,11 +868,15 @@ def old():
         if button := find("Download", seen=seen):
             tap(button)
         elif any("Do you want to" in n[0] for n in seen):
-            if not asked:
-                shot("android_asks")
-            asked = True
-            if button := next((n for n in seen if n[0].lower() == "install"), None):
+            # The first time it's turned down, which should leave a way to try again.
+            answer = "install" if asked else "cancel"
+            if button := next((n for n in seen if n[0].lower() == answer), None):
+                if not asked:
+                    shot("android_asks")
                 tap(button)
+                if not asked:
+                    tap(wait("a way to try again", lambda: find("Try again")))
+                asked = True
         return None
     note(f"CuttleNotes: None -> {wait('CuttleNotes to install', installed, 240)}")
     wait("its page to say so", lambda: find("Open"))
