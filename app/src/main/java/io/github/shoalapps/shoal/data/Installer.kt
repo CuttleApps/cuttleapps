@@ -163,8 +163,10 @@ object Installer {
 class InstallResultReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val pkg = intent.getStringExtra("pkg") ?: intent.getStringExtra(PackageInstaller.EXTRA_PACKAGE_NAME).orEmpty()
-        if (Graph.gaveUpOn(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1))) return
-        when (intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
+        val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+        // One Android finished all the same is still news.
+        if (status == PackageInstaller.STATUS_FAILURE_ABORTED && Graph.gaveUpOn(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1))) return
+        when (status) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 // Android won't open its question over another app, so the daily check leaves this one for a tap.
                 if (Graph.leaveForLater(pkg)) return

@@ -611,6 +611,34 @@ def main():
     tap(wait("that notification", lambda: find("Updated Cuttle Apps")))
     wait("Cuttle Apps to open from it", lambda: PKG in shell("dumpsys activity activities | grep -m1 topResumedActivity"), 30)
 
+    # Its own colours, for the app and the widget.
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    for name in "Coral", "Ocean":
+        tap(wait("the settings button", lambda: find("Settings")))
+        scroll_to("Wallpaper")
+        time.sleep(1)
+        tap(scroll_to(name))
+        time.sleep(1.5)
+        shot(f"colours_{name.lower()}")
+        shell("input keyevent BACK")
+        wait("the list", lambda: find("Settings"))
+        time.sleep(1)
+        shot(f"home_{name.lower()}")
+    shell("cmd uimode night yes")
+    time.sleep(3)
+    shot("home_ocean_dark")
+    shell("input keyevent HOME")
+    wait("the widget in those colours", lambda: on_widget("All your apps are up to date") or on_widget("1 update ready"))
+    shot("widget_ocean_dark")
+    shell("cmd uimode night no")
+    open_app()
+    tap(wait("the settings button", lambda: find("Settings")))
+    tap(scroll_to("Wallpaper"))
+    time.sleep(1)
+    shell("input keyevent BACK")
+
     # As wide as a tablet, there's room for two panes.
     shell("wm size 2560x1600")
     shell("wm density 320")
@@ -693,11 +721,18 @@ def main():
         time.sleep(3)
         shell("input keyevent BACK")
         time.sleep(1.5)
-        # A little further, so it isn't under the navigation bar.
-        scroll_to(label)
-        shell("input swipe 540 1400 540 1000 400")
-        time.sleep(1.5)
-        tap(scroll_to(label))
+        # The colours above have the same names, so it's the one below "App icon".
+        def icon():
+            seen = nodes()
+            row = find("App icon", seen=seen)
+            return row and next((n for n in seen if n[0] == label and n[2] > row[2]), None)
+        scroll_to("App icon")
+        for _ in range(4):
+            if (found := icon()) and found[2] < 2200:
+                break
+            shell("input swipe 540 1400 540 1000 400")
+            time.sleep(1.5)
+        tap(wait(f"the {label} icon to pick", icon))
         shot("icons")
         if launcher_icons() == [alias]:
             fail("the icon changed before leaving")
@@ -840,11 +875,18 @@ def old():
         if button := find("Download", seen=seen):
             tap(button)
         elif any("Do you want to" in n[0] for n in seen):
-            if not asked:
-                shot("android_asks")
-            asked = True
-            if button := next((n for n in seen if n[0].lower() == "install"), None):
+            # The first time it's turned down, which should leave a way to try again.
+            answer = "install" if asked else "cancel"
+            if button := next((n for n in seen if n[0].lower() == answer), None):
+                if not asked:
+                    shot("android_asks")
+                else:
+                    # Someone reading it first. The question fills the screen here, as if Cuttle Apps was left.
+                    time.sleep(5)
                 tap(button)
+                if not asked:
+                    tap(wait("a way to try again", lambda: find("Try again")))
+                asked = True
         return None
     note(f"CuttleNotes: None -> {wait('CuttleNotes to install', installed, 240)}")
     wait("its page to say so", lambda: find("Open"))

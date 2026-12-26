@@ -74,8 +74,6 @@
   "Donate on Liberapay": "Donera på Liberapay",
   "Done": "Klart",
   "Downloads": "Nedladdningar",
-  "Dynamic colour": "Dynamiska färger",
-  "Match colours to your wallpaper": "Anpassa färgerna efter bakgrunden",
   "Finish": "Slutför",
   "Follow system language": "Följ systemets språk",
   "Formerly {0}": "Tidigare {0}",
@@ -305,5 +303,8 @@
   "The connection changed during the download": "Anslutningen ändrades under nedladdningen",
   "Send the app itself": "Skicka själva appen",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Till en telefon i närheten, med Quick Share eller Bluetooth. Inget internet behövs.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "Det gick inte att förbereda appen. Det kan vara för lite utrymme på telefonen."
+  "Couldn't get the app ready. There may be too little space on this phone.": "Det gick inte att förbereda appen. Det kan vara för lite utrymme på telefonen.",
+  "Colours": "Färger",
+  "For the app and its widget": "För appen och dess widget",
+  "Wallpaper": "Bakgrundsbild"
 }

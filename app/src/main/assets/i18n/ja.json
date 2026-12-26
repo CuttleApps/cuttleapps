@@ -74,8 +74,6 @@
   "Donate on Liberapay": "Liberapayで寄付する",
   "Done": "完了",
   "Downloads": "ダウンロード",
-  "Dynamic colour": "ダイナミックカラー",
-  "Match colours to your wallpaper": "壁紙に色を合わせます",
   "Finish": "完了",
   "Follow system language": "システムの言語に合わせる",
   "Formerly {0}": "旧名称: {0}",
@@ -305,5 +303,8 @@
   "The connection changed during the download": "ダウンロード中に接続が変わりました",
   "Send the app itself": "アプリ本体を送る",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "近くの端末に Quick Share や Bluetooth で送れます。インターネットは不要です。",
-  "Couldn't get the app ready. There may be too little space on this phone.": "アプリを準備できませんでした。この端末の空き容量が足りないのかもしれません。"
+  "Couldn't get the app ready. There may be too little space on this phone.": "アプリを準備できませんでした。この端末の空き容量が足りないのかもしれません。",
+  "Colours": "色",
+  "For the app and its widget": "アプリとウィジェットの色",
+  "Wallpaper": "壁紙"
 }

@@ -74,8 +74,6 @@
   "Donate on Liberapay": "Liberapay'de bağış yap",
   "Done": "Tamam",
   "Downloads": "İndirilenler",
-  "Dynamic colour": "Dinamik renk",
-  "Match colours to your wallpaper": "Renkleri duvar kâğıdına uydur",
   "Finish": "Bitir",
   "Follow system language": "Sistem dilini kullan",
   "Formerly {0}": "Eski adı {0}",
@@ -305,5 +303,8 @@
   "The connection changed during the download": "İndirme sırasında bağlantı değişti",
   "Send the app itself": "Uygulamanın kendisini gönder",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Yakındaki bir telefon için, Quick Share veya Bluetooth ile. İnternet gerekmez.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "Uygulama hazırlanamadı. Bu telefonda yeterli alan olmayabilir."
+  "Couldn't get the app ready. There may be too little space on this phone.": "Uygulama hazırlanamadı. Bu telefonda yeterli alan olmayabilir.",
+  "Colours": "Renkler",
+  "For the app and its widget": "Uygulama ve widget'ı için",
+  "Wallpaper": "Duvar kağıdı"
 }

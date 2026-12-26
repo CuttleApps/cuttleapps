@@ -7,7 +7,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,6 +51,8 @@ import io.github.shoalapps.shoal.data.Releases
 import io.github.shoalapps.shoal.data.UpdateWorker
 import io.github.shoalapps.shoal.widget.ShoalWidgetReceiver
 import io.github.shoalapps.shoal.widget.UpdateTile
+import io.github.shoalapps.shoal.widget.redrawWidget
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.rounded.Favorite
 import io.github.shoalapps.common.ui.SupportCard
 import io.github.shoalapps.shoal.AppLanguage
@@ -135,8 +136,11 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
             group("Appearance") {
                 row { sh -> Choices("Theme", null, listOf("Auto", "Light", "Dark"), s.theme, sh) { i -> store.updateSettings { it.copy(theme = i) } } }
                 if (s.theme != 1) row { sh -> Toggle("Pitch black", "Pure black backgrounds in the dark theme", s.pitchBlack, sh) { v -> store.updateSettings { it.copy(pitchBlack = v) } } }
-                if (Build.VERSION.SDK_INT >= 31) {
-                    row { sh -> Toggle("Dynamic colour", "Match colours to your wallpaper", s.dynamicColor, sh) { v -> store.updateSettings { it.copy(dynamicColor = v) } } }
+                row { sh ->
+                    ColourChoices(s, sh) { choice ->
+                        store.updateSettings { if (choice == null) it.copy(dynamicColor = true) else it.copy(dynamicColor = false, colours = choice.name) }
+                        Graph.scope.launch { redrawWidget(context.applicationContext) }
+                    }
                 }
                 row { sh -> IconChoices(sh) }
             }

@@ -3,6 +3,7 @@
 package io.github.shoalapps.shoal.ui
 
 import android.app.Activity
+import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -19,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import io.github.shoalapps.shoal.IconChoice
 import io.github.shoalapps.shoal.data.Settings
 
 // Fallback palette: Cuttle Apps' colour, generated with Material's colour utilities.
@@ -68,20 +70,33 @@ internal fun ColorScheme.pitchBlack(): ColorScheme = copy(
     surfaceVariant = Color(0xFF242424),
 )
 
+/** Whether Android can give the wallpaper's colours. */
+internal val WALLPAPER_COLOURS get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+/** The colours chosen in Settings, or null for the wallpaper's. */
+internal fun Settings.palette(): IconChoice? =
+    if (dynamicColor && WALLPAPER_COLOURS) null else IconChoice.entries.firstOrNull { it.name == colours } ?: IconChoice.REEF
+
+/** The colours of [choice], or of the wallpaper if it's null. */
+internal fun colours(context: Context, choice: IconChoice?, dark: Boolean): ColorScheme = when {
+    choice != null -> palette(choice, dark) ?: if (dark) Dark else Light
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.S -> if (dark) Dark else Light
+    dark -> dynamicDarkColorScheme(context)
+    else -> dynamicLightColorScheme(context)
+}
+
+@Composable
+internal fun isDark(settings: Settings) = when (settings.theme) {
+    1 -> false
+    2 -> true
+    else -> isSystemInDarkTheme()
+}
+
 @Composable
 fun ManagerTheme(settings: Settings, content: @Composable () -> Unit) {
-    val dark = when (settings.theme) {
-        1 -> false
-        2 -> true
-        else -> isSystemInDarkTheme()
-    }
+    val dark = isDark(settings)
     val context = LocalContext.current
-    val base = when {
-        settings.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        dark -> Dark
-        else -> Light
-    }
+    val base = colours(context, settings.palette(), dark)
     val scheme = if (dark && settings.pitchBlack) base.pitchBlack() else base
 
     val view = LocalView.current
