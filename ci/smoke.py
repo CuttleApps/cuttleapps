@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -159,6 +160,12 @@ def get_home():
             return None
         return any(n[0].startswith("CuttleNotes") for n in seen)
     wait("the home screen", arrived)
+
+
+def newest_tube():
+    """The newest CuttleTube release's address, which changes when one is published."""
+    with urllib.request.urlopen("https://github.com/ShoalApps/angelfish/releases.atom", timeout=30) as feed:
+        return re.search(r"/releases/tag/[^\"<]+", feed.read().decode())[0]
 
 
 def finish_install(label, before):
@@ -405,6 +412,8 @@ def main():
     shell("settings put global animator_duration_scale 5")
     shell(f"am force-stop {PKG}")
     open_app()
+    # The lap for looking for updates comes first.
+    time.sleep(10)
     for _ in range(4):
         shot("leaping")
     shell("settings put global animator_duration_scale 0")
@@ -582,17 +591,25 @@ def main():
     open_app()
     # On a fast connection it could all arrive between two looks at the screen. This is about 1 MB a second.
     adb("emu", "network", "speed", "8000")
-    tap(wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube")))
-    reached = wait("part of CuttleTube", far_enough, 240)
-    shell(f"am force-stop {PKG}")
-    open_app()
-    button = wait("CuttleTube to be offered once more", lambda: find("Install", near="CuttleTube"))
-    shell(f"input tap {button[1]} {button[2]}")
-    carried_on = wait("the download to carry on", percent)
-    note(f"CuttleTube's download: stopped at {reached}%, carried on at {carried_on}%")
-    shot("carried_on")
-    if carried_on < reached:
-        fail("the download started again from nothing")
+    for attempt in range(2):
+        newest = newest_tube()
+        tap(wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube")))
+        reached = wait("part of CuttleTube", far_enough, 240)
+        shell(f"am force-stop {PKG}")
+        open_app()
+        button = wait("CuttleTube to be offered once more", lambda: find("Install", near="CuttleTube"))
+        shell(f"input tap {button[1]} {button[2]}")
+        carried_on = wait("the download to carry on", percent)
+        note(f"CuttleTube's download: stopped at {reached}%, carried on at {carried_on}%")
+        shot("carried_on")
+        if carried_on >= reached:
+            break
+        if attempt or newest_tube() == newest:
+            fail("the download started again from nothing")
+        # A new build is a different file, which rightly starts from nothing.
+        note("CuttleTube had a new build in between, so once more")
+        shell(f"am force-stop {PKG}")
+        open_app()
 
     # Left on its own, it carries on, then a notification leads back to Android's question.
     shell("input keyevent HOME")
