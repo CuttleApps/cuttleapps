@@ -253,6 +253,7 @@ def run_jobs():
 
 def start_offline():
     """Cuttle Apps as if new, without a connection, and an older CuttleNotes it may update by itself. Returns that one's build."""
+    shell("input keyevent WAKEUP; wm dismiss-keyguard")
     adb("uninstall", NOTES)
     shell(f"pm clear {PKG}")
     shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
