@@ -229,6 +229,14 @@ def on_widget(text):
     return None
 
 
+def in_shade(text):
+    """A notification. Android sometimes ignores being told to open them just after they were closed, so it's told again."""
+    if not (found := find(text)):
+        shell("cmd statusbar expand-notifications")
+        time.sleep(2)
+    return found
+
+
 def run_jobs():
     """Starts Cuttle Apps' background jobs now, and returns them."""
     listed = shell(f"dumpsys jobscheduler {PKG}")
@@ -540,7 +548,7 @@ def main():
     shell("cmd statusbar expand-notifications")
     time.sleep(3)
     shot("ready_to_install")
-    tap(wait("that notification", lambda: find("Ready to install: CuttleTube")))
+    tap(wait("that notification", lambda: in_shade("Ready to install: CuttleTube")))
     tap(wait("Android's question", lambda: find("Install") if any("Do you want to" in n[0] for n in nodes()) else None))
     if older.exists():
         wait("CuttleTube to be installed", lambda: build_of(TUBE), 120)
@@ -608,7 +616,7 @@ def main():
     shell("cmd statusbar expand-notifications")
     time.sleep(3)
     shot("updated_itself")
-    tap(wait("that notification", lambda: find("Updated Cuttle Apps")))
+    tap(wait("that notification", lambda: in_shade("Updated Cuttle Apps")))
     wait("Cuttle Apps to open from it", lambda: PKG in shell("dumpsys activity activities | grep -m1 topResumedActivity"), 30)
 
     # Its own colours, for the app and the widget.
