@@ -50,7 +50,6 @@
   "Donate on Liberapay": "Donate on Liberapay",
   "Download failed ({0})": "Descarga fallido ({0})",
   "Downloading {0}%": "Descargando {0} %",
-  "Dynamic colour": "Colores dinámicos",
   "Empty download": "Descarga vacía",
   "English (United Kingdom)": "Inglés (Reino Unido)",
   "Follow system language": "Usar el idioma del sistema",
@@ -74,7 +73,6 @@
   "Licences, trademarks and notices": "Licencias, marcas y avisos",
   "Light": "Claro",
   "Location": "Ubicación",
-  "Match colours to your wallpaper": "Ajustar los colores a tu fondo de pantalla",
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, como Gecko) Chrome/141.0.0.0 Safari/537.36",
   "New versions install in the background, checked against Cuttle Apps' signature first.": "Las nuevas versiones se instalan en el fondo, comprobadas contra la firma de Cuttle Apps primero.",
   "New versions of Cuttle apps": "Nuevas versiones de aplicaciones Cuttle",
@@ -350,5 +348,8 @@
   "The connection changed during the download": "La conexión cambió durante la descarga",
   "Send the app itself": "Enviar la propia app",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Para un teléfono cercano, con Quick Share o Bluetooth. Sin internet.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "No se pudo preparar la app. Puede que falte espacio en este teléfono."
+  "Couldn't get the app ready. There may be too little space on this phone.": "No se pudo preparar la app. Puede que falte espacio en este teléfono.",
+  "Colours": "Colores",
+  "For the app and its widget": "Para la app y su widget",
+  "Wallpaper": "Fondo"
 }

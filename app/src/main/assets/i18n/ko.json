@@ -74,8 +74,6 @@
   "Donate on Liberapay": "Liberapay에서 후원하기",
   "Done": "완료",
   "Downloads": "다운로드",
-  "Dynamic colour": "다이내믹 색상",
-  "Match colours to your wallpaper": "배경화면에 맞는 색상 사용",
   "Finish": "완료",
   "Follow system language": "시스템 언어 사용",
   "Formerly {0}": "이전 이름: {0}",
@@ -305,5 +303,8 @@
   "The connection changed during the download": "다운로드 중에 연결이 변경되었습니다",
   "Send the app itself": "앱 자체 보내기",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Quick Share나 Bluetooth로 가까운 휴대전화에 보냅니다. 인터넷이 필요 없습니다.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "앱을 준비하지 못했습니다. 이 휴대전화의 저장공간이 부족할 수 있습니다."
+  "Couldn't get the app ready. There may be too little space on this phone.": "앱을 준비하지 못했습니다. 이 휴대전화의 저장공간이 부족할 수 있습니다.",
+  "Colours": "색상",
+  "For the app and its widget": "앱과 위젯에 적용",
+  "Wallpaper": "배경화면"
 }

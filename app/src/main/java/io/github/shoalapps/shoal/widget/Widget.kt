@@ -19,6 +19,7 @@ import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.material3.ColorProviders
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
@@ -52,7 +53,9 @@ import io.github.shoalapps.shoal.CuttleActivity
 import io.github.shoalapps.shoal.R
 import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.ShoalApp
+import io.github.shoalapps.shoal.ui.colours
 import io.github.shoalapps.shoal.ui.cuttleIcon
+import io.github.shoalapps.shoal.ui.palette
 
 /** Bumped on every refresh: a widget that is still being drawn recomposes instead of starting again. */
 private val refreshes = mutableIntStateOf(0)
@@ -67,7 +70,9 @@ class ShoalWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
             val shown = remember(refreshes.intValue) { Shown.now(context) }
-            GlanceTheme { AtSea(context, shown) }
+            val chosen = remember(refreshes.intValue) { Graph.store.settings.value.palette() }
+            if (chosen == null) GlanceTheme { AtSea(context, shown) }
+            else GlanceTheme(ColorProviders(colours(context, chosen, dark = false), colours(context, chosen, dark = true))) { AtSea(context, shown) }
         }
     }
 }
@@ -198,11 +203,16 @@ class ShoalWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = ShoalWidget()
 }
 
+/** Draws the widget again, after something it shows has changed. */
+suspend fun redrawWidget(context: Context) {
+    refreshes.intValue++
+    runCatching { ShoalWidget().updateAll(context) }
+}
+
 /** Remembers which apps have updates waiting, and refreshes the widget and the tile. */
 suspend fun recordUpdates(context: Context, waiting: List<ShoalApp>) {
     context.getSharedPreferences("widget", Context.MODE_PRIVATE).edit()
         .putInt("updates", waiting.size).putStringSet("waiting", waiting.mapTo(mutableSetOf()) { it.packageName }).apply()
-    refreshes.intValue++
-    runCatching { ShoalWidget().updateAll(context) }
+    redrawWidget(context)
     runCatching { android.service.quicksettings.TileService.requestListeningState(context, android.content.ComponentName(context, UpdateTile::class.java)) }
 }

@@ -94,7 +94,6 @@
   "Downloading {0}%": "Downloading {0}%",
   "Downloads": "Downloads",
   "Downloads on Wi-Fi, one tap for all of them": "Downloads on Wi-Fi, one tap for all of them",
-  "Dynamic colour": "Dynamic colour",
   "Empty download": "Empty download",
   "English (United Kingdom)": "English (United Kingdom)",
   "Every Cuttle app using this account from here will be signed out too.": "Every Cuttle app using this account from here will be signed out too.",
@@ -138,7 +137,6 @@
   "Location": "Location",
   "Looks for updates every hour.": "Looks for updates every hour.",
   "Makes the codes for sharing apps, Apache License 2.0": "Makes the codes for sharing apps, Apache License 2.0",
-  "Match colours to your wallpaper": "Match colours to your wallpaper",
   "Minor bug fixes": "Minor bug fixes",
   "Missing release notes": "Missing release notes",
   "Moving to a slower channel doesn't go back a version. Apps update again once the channel catches up.": "Moving to a slower channel doesn't go back a version. Apps update again once the channel catches up.",
@@ -378,5 +376,8 @@
   "The connection changed during the download": "The connection changed during the download",
   "Send the app itself": "Send the app itself",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "For a phone nearby, with Quick Share or Bluetooth. No internet needed.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "Couldn't get the app ready. There may be too little space on this phone."
+  "Couldn't get the app ready. There may be too little space on this phone.": "Couldn't get the app ready. There may be too little space on this phone.",
+  "Colours": "Colours",
+  "For the app and its widget": "For the app and its widget",
+  "Wallpaper": "Wallpaper"
 }

@@ -14,7 +14,10 @@ import kotlinx.serialization.json.Json
 data class Settings(
     /** 0 = follow the phone, 1 = light, 2 = dark */
     val theme: Int = 0,
+    /** Your wallpaper's colours, on Android 12 and later. */
     val dynamicColor: Boolean = true,
+    /** Otherwise the ones that go with an icon: the name of an IconChoice. */
+    val colours: String = "REEF",
     /** Pure black backgrounds in the dark theme, for OLED screens. */
     val pitchBlack: Boolean = false,
     /** "auto", "standard", "shizuku" or "root" */

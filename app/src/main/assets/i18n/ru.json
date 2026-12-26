@@ -74,8 +74,6 @@
   "Donate on Liberapay": "Поддержать на Liberapay",
   "Done": "Готово",
   "Downloads": "Загрузки",
-  "Dynamic colour": "Динамические цвета",
-  "Match colours to your wallpaper": "Цвета под обои",
   "Finish": "Готово",
   "Follow system language": "Как в системе",
   "Formerly {0}": "Раньше {0}",
@@ -305,5 +303,8 @@
   "The connection changed during the download": "Подключение изменилось во время загрузки",
   "Send the app itself": "Отправить само приложение",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Для телефона рядом, через Quick Share или Bluetooth. Без интернета.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "Не удалось подготовить приложение. Возможно, на телефоне мало места."
+  "Couldn't get the app ready. There may be too little space on this phone.": "Не удалось подготовить приложение. Возможно, на телефоне мало места.",
+  "Colours": "Цвета",
+  "For the app and its widget": "Для приложения и его виджета",
+  "Wallpaper": "Обои"
 }

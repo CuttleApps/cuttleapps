@@ -52,7 +52,6 @@
   "Donate on Liberapay": "Doneren aan Liberapay",
   "Download failed ({0})": "Downloaden mislukt ({0})",
   "Downloading {0}%": "Downloaden: {0}%",
-  "Dynamic colour": "Dynamische kleuren",
   "Empty download": "Lege download",
   "English (United Kingdom)": "Engels (Verenigd Koninkrijk)",
   "Follow system language": "Systeemtaal volgen",
@@ -76,7 +75,6 @@
   "Licences, trademarks and notices": "Licenties, merken en kennisgevingen",
   "Light": "Licht",
   "Location": "Locatie",
-  "Match colours to your wallpaper": "Kleuren aanpassen aan je achtergrond",
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, zoals Gecko) Chrome/141.0.0 Safari/537.36",
   "New versions install in the background, checked against Cuttle Apps' signature first.": "Nieuwe versies installeren op de achtergrond, gecontroleerd op Cuttle Apps' handtekening eerst.",
   "New versions of Cuttle apps": "Nieuwe versies van Cuttle apps",
@@ -354,5 +352,8 @@
   "The connection changed during the download": "De verbinding veranderde tijdens het downloaden",
   "Send the app itself": "De app zelf versturen",
   "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Voor een telefoon in de buurt, met Quick Share of bluetooth. Zonder internet.",
-  "Couldn't get the app ready. There may be too little space on this phone.": "De app kon niet worden klaargezet. Misschien is er te weinig ruimte op deze telefoon."
+  "Couldn't get the app ready. There may be too little space on this phone.": "De app kon niet worden klaargezet. Misschien is er te weinig ruimte op deze telefoon.",
+  "Colours": "Kleuren",
+  "For the app and its widget": "Voor de app en de widget",
+  "Wallpaper": "Achtergrond"
 }
