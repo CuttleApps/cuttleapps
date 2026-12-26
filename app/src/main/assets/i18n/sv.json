@@ -306,5 +306,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "Det gick inte att förbereda appen. Det kan vara för lite utrymme på telefonen.",
   "Colours": "Färger",
   "For the app and its widget": "För appen och dess widget",
-  "Wallpaper": "Bakgrundsbild"
+  "Wallpaper": "Bakgrundsbild",
+  "Only while charging": "Bara under laddning",
+  "For updates that go in by themselves. The ones you start don't wait.": "För uppdateringar som installeras av sig själva. De du startar väntar inte.",
+  "Updates wait for the charger": "Uppdateringar väntar på laddaren",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps är inställt på att bara uppdatera av sig själv under laddning."
 }

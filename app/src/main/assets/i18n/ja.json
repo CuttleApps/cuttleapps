@@ -306,5 +306,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "アプリを準備できませんでした。この端末の空き容量が足りないのかもしれません。",
   "Colours": "色",
   "For the app and its widget": "アプリとウィジェットの色",
-  "Wallpaper": "壁紙"
+  "Wallpaper": "壁紙",
+  "Only while charging": "充電中のみ",
+  "For updates that go in by themselves. The ones you start don't wait.": "自動でインストールされる更新が対象です。自分で始めた更新は待ちません。",
+  "Updates wait for the charger": "更新は充電を待っています",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps は充電中だけ自動で更新する設定です。"
 }

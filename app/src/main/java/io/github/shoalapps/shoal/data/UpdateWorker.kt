@@ -51,6 +51,12 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             announce(pending - silent.toSet())
             return Result.success()
         }
+        if (s.chargingOnly && !Charger.pluggedIn(applicationContext)) {
+            log("${silent.map { it.name }} wait for the charger")
+            announce(pending - silent.toSet())
+            if (silent.isNotEmpty()) tryWhenCharging(applicationContext)
+            return Result.success()
+        }
         log("${silent.map { it.name }} can go in by themselves")
         val changes = pending.associateWith { Changelog.changes(it, Graph.states[it.packageName]?.installed, build(it)) }
         val (self, others) = silent.filter { worthTrying(Graph.store.backgroundTry(it.packageName), build(it), System.currentTimeMillis()) }.partition { it == Catalog.manager }
@@ -73,7 +79,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         return Result.success()
     }
 
-    /** Whether this is another go for apps that were in use, rather than the hourly check. */
+    /** Whether this is another go for updates that had to wait, rather than the hourly check. */
     private val isLater get() = LATER in tags
 
     private fun log(what: String) { android.util.Log.i("CuttleApps", "Hourly check, $what") }
@@ -165,6 +171,16 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build())
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(LATER, ExistingWorkPolicy.KEEP, request)
+        }
+
+        /** Looks again as soon as the phone is charging. */
+        private fun tryWhenCharging(context: Context) {
+            val request = OneTimeWorkRequestBuilder<UpdateWorker>()
+                .addTag(LATER)
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 15, TimeUnit.MINUTES)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresCharging(true).build())
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork("charging", ExistingWorkPolicy.KEEP, request)
         }
 
         fun schedule(context: Context) {

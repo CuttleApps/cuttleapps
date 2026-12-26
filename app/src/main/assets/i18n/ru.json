@@ -306,5 +306,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "Не удалось подготовить приложение. Возможно, на телефоне мало места.",
   "Colours": "Цвета",
   "For the app and its widget": "Для приложения и его виджета",
-  "Wallpaper": "Обои"
+  "Wallpaper": "Обои",
+  "Only while charging": "Только во время зарядки",
+  "For updates that go in by themselves. The ones you start don't wait.": "Для обновлений, которые ставятся сами. Запущенные вами не ждут.",
+  "Updates wait for the charger": "Обновления ждут зарядки",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps настроено обновлять само только во время зарядки."
 }

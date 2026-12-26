@@ -355,5 +355,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "De app kon niet worden klaargezet. Misschien is er te weinig ruimte op deze telefoon.",
   "Colours": "Kleuren",
   "For the app and its widget": "Voor de app en de widget",
-  "Wallpaper": "Achtergrond"
+  "Wallpaper": "Achtergrond",
+  "Only while charging": "Alleen tijdens het opladen",
+  "For updates that go in by themselves. The ones you start don't wait.": "Voor updates die vanzelf worden geïnstalleerd. Updates die jij start, wachten niet.",
+  "Updates wait for the charger": "Updates wachten op de oplader",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps is ingesteld om alleen tijdens het opladen vanzelf bij te werken."
 }

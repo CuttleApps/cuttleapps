@@ -351,5 +351,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "No se pudo preparar la app. Puede que falte espacio en este teléfono.",
   "Colours": "Colores",
   "For the app and its widget": "Para la app y su widget",
-  "Wallpaper": "Fondo"
+  "Wallpaper": "Fondo",
+  "Only while charging": "Solo durante la carga",
+  "For updates that go in by themselves. The ones you start don't wait.": "Para las actualizaciones que se instalan solas. Las que inicias tú no esperan.",
+  "Updates wait for the charger": "Las actualizaciones esperan al cargador",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps está configurado para actualizar por sí solo únicamente durante la carga."
 }

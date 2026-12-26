@@ -229,6 +229,14 @@ def on_widget(text):
     return None
 
 
+def in_shade(text):
+    """A notification. Android sometimes ignores being told to open them just after they were closed, so it's told again."""
+    if not (found := find(text)):
+        shell("cmd statusbar expand-notifications")
+        time.sleep(2)
+    return found
+
+
 def run_jobs():
     """Starts Cuttle Apps' background jobs now, and returns them."""
     listed = shell(f"dumpsys jobscheduler {PKG}")
@@ -243,23 +251,62 @@ def run_jobs():
     return jobs
 
 
-def waits(screen_off=False):
-    """
-    An update that arrives while CuttleNotes is being used waits, as it would close it. WorkManager only runs
-    the hourly check early the first time, so this starts afresh, and it can't begin until there's a connection.
-    Before Android 14, only [screen_off] shows that nothing is in use.
-    """
+def start_offline():
+    """Cuttle Apps as if new, without a connection, and an older CuttleNotes it may update by itself. Returns that one's build."""
+    shell("input keyevent WAKEUP; wm dismiss-keyguard")
     adb("uninstall", NOTES)
     shell(f"pm clear {PKG}")
     shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     shell(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
     install("older/Squill.apk", "-i", PKG)
     shell(f"pm grant {NOTES} android.permission.POST_NOTIFICATIONS")
-    before = build_of(NOTES)
     # Everything else has a lot to say about a lost connection, which pushes out what matters.
     shell("logcat -G 8M; logcat -c")
     shell("svc wifi disable; svc data disable")
     time.sleep(5)
+    return build_of(NOTES)
+
+
+def charging():
+    """With "Only while charging", an update waits for the charger. The screen is off, so nothing counts as in use."""
+    before = start_offline()
+    # Unplugging alone leaves its status at "charging", which is what WorkManager goes by.
+    shell("dumpsys battery unplug; dumpsys battery set status 3")
+    open_app()
+    get_home()
+    tap(wait("the settings button", lambda: find("Settings")))
+    scroll_to("Only while charging")
+    shell("input swipe 540 1400 540 1100 400")
+    time.sleep(1.5)
+    tap(scroll_to("Only while charging"))
+    shot("only_while_charging")
+    shell("input keyevent HOME")
+    shell("input keyevent SLEEP")
+    shell("svc wifi enable")
+    wait("a connection", lambda: re.search(r"Active default network: \d+", shell("dumpsys connectivity | grep 'Active default network'")))
+    time.sleep(20)
+    if "Hourly check" not in shell("logcat -d -s CuttleApps"):
+        run_jobs()
+    wait("the update to wait", lambda: "wait for the charger" in shell("logcat -d -s CuttleApps"), 180)
+    time.sleep(10)
+    if build_of(NOTES) != before:
+        fail("CuttleNotes was updated without the charger")
+    shell("dumpsys battery set ac 1; dumpsys battery set status 2")
+    time.sleep(5)
+    run_jobs()
+    after = wait("the update once it's charging", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
+    note(f"CuttleNotes: {before} -> {after}, once it was charging")
+    shell("dumpsys battery reset; svc data enable; input keyevent WAKEUP")
+    crashes()
+
+
+def waits(screen_off=False):
+    """
+    An update that arrives while CuttleNotes is being used waits, as it would close it. WorkManager only runs
+    the hourly check early the first time, so this starts afresh, and it can't begin until there's a connection.
+    Before Android 14, only [screen_off] shows that nothing is in use.
+    """
+    before = start_offline()
     open_app()
     shell(f"monkey -p {NOTES} -c android.intent.category.LAUNCHER 1")
     time.sleep(5)
@@ -510,8 +557,8 @@ def main():
     shell("settings put global animator_duration_scale 0")
     shell(f"am force-stop {PKG}")
     open_app()
-    # On a fast connection it could all arrive between two looks at the screen. This is about 2 MB a second.
-    adb("emu", "network", "speed", "15000")
+    # On a fast connection it could all arrive between two looks at the screen. This is about 1 MB a second.
+    adb("emu", "network", "speed", "8000")
     tap(wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube")))
     reached = wait("part of CuttleTube", far_enough, 240)
     shell(f"am force-stop {PKG}")
@@ -540,7 +587,7 @@ def main():
     shell("cmd statusbar expand-notifications")
     time.sleep(3)
     shot("ready_to_install")
-    tap(wait("that notification", lambda: find("Ready to install: CuttleTube")))
+    tap(wait("that notification", lambda: in_shade("Ready to install: CuttleTube")))
     tap(wait("Android's question", lambda: find("Install") if any("Do you want to" in n[0] for n in nodes()) else None))
     if older.exists():
         wait("CuttleTube to be installed", lambda: build_of(TUBE), 120)
@@ -608,7 +655,7 @@ def main():
     shell("cmd statusbar expand-notifications")
     time.sleep(3)
     shot("updated_itself")
-    tap(wait("that notification", lambda: find("Updated Cuttle Apps")))
+    tap(wait("that notification", lambda: in_shade("Updated Cuttle Apps")))
     wait("Cuttle Apps to open from it", lambda: PKG in shell("dumpsys activity activities | grep -m1 topResumedActivity"), 30)
 
     # Its own colours, for the app and the widget.
@@ -902,6 +949,7 @@ if __name__ == "__main__":
     if part == "waits":
         install("apks/CuttleApps.apk")
         waits(screen_off=True)
+        charging()
         note("Everything worked")
     else:
         {"downloads": downloads, "old": old, "all": main}[part]()
