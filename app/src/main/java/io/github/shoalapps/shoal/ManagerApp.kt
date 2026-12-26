@@ -385,7 +385,27 @@ object Graph {
     private val waiting = java.util.concurrent.ConcurrentHashMap<String, Int>()
 
     /** Noted before Android gets the install, so its answer can't arrive first. */
-    internal fun willWait(pkg: String, session: Int) { waiting[pkg] = session }
+    internal fun willWait(pkg: String, session: Int) {
+        progressWhenAsked.remove(pkg)
+        waiting[pkg] = session
+    }
+
+    private fun session(pkg: String) =
+        waiting[pkg]?.let { id -> runCatching { app.packageManager.packageInstaller.getSessionInfo(id) }.getOrNull() }
+
+    /** How far Android said an install was when its question opened, by package. */
+    private val progressWhenAsked = java.util.concurrent.ConcurrentHashMap<String, Float>()
+
+    private fun opened(pkg: String, question: android.content.Intent) {
+        asked[pkg] = question
+        session(pkg)?.let { progressWhenAsked[pkg] = it.progress }
+    }
+
+    /** Whether you said yes to Android's question: only then does the install get any further. */
+    private fun agreed(pkg: String): Boolean {
+        val before = progressWhenAsked[pkg] ?: return false
+        return (session(pkg)?.progress ?: return false) > before
+    }
 
     /** Android's questions about installs that got that far while Cuttle Apps wasn't on screen, by package. */
     private val questions = java.util.concurrent.ConcurrentHashMap<String, android.content.Intent>()
@@ -397,7 +417,7 @@ object Graph {
     internal fun askLater(pkg: String, question: android.content.Intent): Boolean {
         val app = Catalog.of(pkg) ?: return false
         if (visible) {
-            asked[pkg] = question
+            opened(pkg, question)
             return false
         }
         questions[pkg] = question
@@ -407,7 +427,8 @@ object Graph {
 
     /**
      * Left with Android's question still open, or before it could show: a notification leads back to it.
-     * The question itself only covers Cuttle Apps, so this isn't called when it opens.
+     * Since Android 10 the question only covers Cuttle Apps, so this isn't called when it opens. Before,
+     * it fills the screen, which looks the same as leaving, so [resumed] checks whether it was answered.
      */
     fun left() {
         // Without this permission, it's Android's settings that are open, on the way to the question.
@@ -450,8 +471,17 @@ object Graph {
         questions.keys.firstOrNull()?.let { pkg ->
             val question = questions.remove(pkg)
             if (questions.isEmpty()) UpdateWorker.clearQuestion(app)
+            if (question != null && progressWhenAsked.containsKey(pkg)) {
+                scope.launch {
+                    // It was open before, and an answer takes Android a moment.
+                    kotlinx.coroutines.delay(1_000)
+                    if (session(pkg) == null || agreed(pkg)) return@launch
+                    if (!askLater(pkg, question)) runCatching { app.startActivity(question) }
+                }
+                return
+            }
             if (question != null && runCatching { app.startActivity(question) }.isSuccess) {
-                asked[pkg] = question
+                opened(pkg, question)
                 return
             }
         }
@@ -466,6 +496,7 @@ object Graph {
             for ((pkg, session) in unanswered) {
                 if (waiting[pkg] != session) continue
                 val app = Catalog.of(pkg) ?: continue
+                if (agreed(pkg)) continue
                 abandon(session)
                 // Android takes a moment to drop it. If it doesn't, you said yes, and its answer is on the way.
                 kotlinx.coroutines.delay(1_000)

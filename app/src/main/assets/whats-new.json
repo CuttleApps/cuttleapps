@@ -4,7 +4,7 @@
     "body": "Settings has a palette for each icon: Reef, Ocean, Coral, Urchin, Anemone, Kelp and Deep sea, or your wallpaper's colours as before. The widget follows, and phones older than Android 12 finally have a choice."
   },
   {
-    "title": "Slow installs aren't called failures",
-    "body": "On slower phones, an app could go in just fine while Cuttle Apps said the install didn't finish. It now waits for Android's answer."
+    "title": "Calmer installs on older phones",
+    "body": "On Android 8 and 9, Cuttle Apps could ask you to install an app twice, or say an install didn't finish when it had. It now waits for Android's answer."
   }
 ]

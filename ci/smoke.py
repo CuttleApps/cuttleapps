@@ -880,6 +880,9 @@ def old():
             if button := next((n for n in seen if n[0].lower() == answer), None):
                 if not asked:
                     shot("android_asks")
+                else:
+                    # Someone reading it first. The question fills the screen here, as if Cuttle Apps was left.
+                    time.sleep(5)
                 tap(button)
                 if not asked:
                     tap(wait("a way to try again", lambda: find("Try again")))
