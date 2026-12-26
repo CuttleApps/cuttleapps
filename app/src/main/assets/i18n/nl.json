@@ -351,5 +351,8 @@
   "Suggest an idea": "Een idee voorstellen",
   "Something new, or a better way to do something": "Iets nieuws, of een betere manier om iets te doen",
   "You're on mobile data. Try again to use it just this once.": "Je gebruikt mobiele data. Probeer het opnieuw om die alleen deze keer te gebruiken.",
-  "The connection changed during the download": "De verbinding veranderde tijdens het downloaden"
+  "The connection changed during the download": "De verbinding veranderde tijdens het downloaden",
+  "Send the app itself": "De app zelf versturen",
+  "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Voor een telefoon in de buurt, met Quick Share of bluetooth. Zonder internet.",
+  "Couldn't get the app ready. There may be too little space on this phone.": "De app kon niet worden klaargezet. Misschien is er te weinig ruimte op deze telefoon."
 }

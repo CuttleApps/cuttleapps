@@ -367,6 +367,17 @@ def main():
     wait("its code", lambda: find("Send the link"))
     time.sleep(1)
     shot("share")
+    shell("logcat -c")
+    tap(wait("sending the app itself", lambda: find("Send the app itself")))
+    sent = wait("the app to be sent", lambda: re.search(r"Sending CuttleNotes\.apk, (\d+) bytes", shell("logcat -d -s CuttleApps")))
+    path = shell(f"pm path {NOTES}").strip().removeprefix("package:")
+    size = shell(f"stat -c %s {path}").strip()
+    if sent.group(1) != size:
+        fail(f"sent {sent.group(1)} bytes of {size}")
+    wait("Android's list of ways to send it", lambda: any("CuttleNotes.apk" in n[0] for n in nodes()))
+    time.sleep(1)
+    shot("send_app")
+    crashes()
     shell("input keyevent BACK")
     time.sleep(1.5)
     # Two quick taps make a picture larger and one closes it. The emulator can be too slow to tap twice in

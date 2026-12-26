@@ -375,5 +375,8 @@
   "Suggest an idea": "Suggest an idea",
   "Something new, or a better way to do something": "Something new, or a better way to do something",
   "You're on mobile data. Try again to use it just this once.": "You're on mobile data. Try again to use it just this once.",
-  "The connection changed during the download": "The connection changed during the download"
+  "The connection changed during the download": "The connection changed during the download",
+  "Send the app itself": "Send the app itself",
+  "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "For a phone nearby, with Quick Share or Bluetooth. No internet needed.",
+  "Couldn't get the app ready. There may be too little space on this phone.": "Couldn't get the app ready. There may be too little space on this phone."
 }

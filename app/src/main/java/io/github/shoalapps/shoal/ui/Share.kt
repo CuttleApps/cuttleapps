@@ -19,10 +19,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -41,14 +46,21 @@ import androidx.compose.ui.unit.dp
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.qrcode.encoder.Encoder
 import io.github.shoalapps.common.ui.LocalisedText as Text
+import io.github.shoalapps.shoal.data.AppFile
 import io.github.shoalapps.shoal.data.Releases
 import io.github.shoalapps.shoal.data.ShoalApp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
-/** Passes an app on: a code for a phone nearby to scan, or its link for one that isn't. */
+/** Passes an app on: a code for a phone nearby to scan, the app itself for one without internet, or a link. */
 @Composable
 fun ShareSheet(app: ShoalApp, onClose: () -> Unit) {
     val context = LocalContext.current
     val link = remember(app) { Releases.shareLink(app) }
+    val scope = rememberCoroutineScope()
+    val file = remember(app) { AppFile.installed(context, app) }
+    var copying by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(
             Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp),
@@ -73,6 +85,30 @@ fun ShareSheet(app: ShoalApp, onClose: () -> Unit) {
                 runCatching { context.startActivity(Intent.createChooser(send, null)) }
                 onClose()
             }) { Text("Send the link") }
+            if (file != null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(enabled = !copying, onClick = {
+                    copying = true
+                    scope.launch {
+                        try {
+                            context.startActivity(Intent.createChooser(AppFile.send(context, app), null))
+                            onClose()
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            android.util.Log.w("CuttleApps", "Couldn't send ${app.name}", e)
+                            failed = true
+                        } finally {
+                            copying = false
+                        }
+                    }
+                }) { Text("Send the app itself") }
+                Text(
+                    if (failed) "Couldn't get the app ready. There may be too little space on this phone."
+                    else "For a phone nearby, with Quick Share or Bluetooth. No internet needed.",
+                    style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center,
+                    color = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

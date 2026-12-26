@@ -302,5 +302,8 @@
   "Keeping a version: {0}": "バージョンを維持中:{0}",
   "It won't update until you turn that off on its page.": "アプリのページでオフにするまで更新されません。",
   "You're on mobile data. Try again to use it just this once.": "モバイルデータ通信中です。今回だけ使うには、もう一度お試しください。",
-  "The connection changed during the download": "ダウンロード中に接続が変わりました"
+  "The connection changed during the download": "ダウンロード中に接続が変わりました",
+  "Send the app itself": "アプリ本体を送る",
+  "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "近くの端末に Quick Share や Bluetooth で送れます。インターネットは不要です。",
+  "Couldn't get the app ready. There may be too little space on this phone.": "アプリを準備できませんでした。この端末の空き容量が足りないのかもしれません。"
 }
