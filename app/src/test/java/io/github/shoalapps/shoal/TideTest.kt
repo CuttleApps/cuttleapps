@@ -1,7 +1,15 @@
 package io.github.shoalapps.shoal
 
+import io.github.shoalapps.shoal.data.Catalog
+import io.github.shoalapps.shoal.ui.Swimmer
+import io.github.shoalapps.shoal.ui.followerStart
+import io.github.shoalapps.shoal.ui.lapOf
+import io.github.shoalapps.shoal.ui.leapOf
+import io.github.shoalapps.shoal.ui.shoalOf
+import io.github.shoalapps.shoal.ui.swimAt
 import io.github.shoalapps.shoal.ui.tideTitle
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TideTest {
@@ -19,5 +27,29 @@ class TideTest {
         // An update to a version that's being kept, or an app GitHub said nothing about.
         assertEquals("No updates waiting", title(current = false))
         assertEquals("All your apps are up to date", title(checking = true))
+    }
+
+    @Test fun onlyInstalledAppsSwimBehind() {
+        val there = setOf(Catalog.manager, Catalog.video, Catalog.reminders)
+        assertEquals(
+            listOf(Swimmer(Catalog.reminders, false), Swimmer(Catalog.video, true)),
+            shoalOf(Catalog.apps, installed = { it in there }, ready = { it == Catalog.video || it == Catalog.social }),
+        )
+    }
+
+    @Test fun aLapEndsWhereItBegan() {
+        for (place in 0..3) {
+            val start = if (place == 0) .8f else followerStart(place - 1)
+            assertEquals(1000 * start, swimAt(start, 1000f, 100f, lapOf(0f, place)), .1f)
+            assertEquals(1000 * start, swimAt(start, 1000f, 100f, lapOf(1f, place)), .1f)
+        }
+    }
+
+    @Test fun leapsLandBeforeTheTideSettles() {
+        for (i in 0..2) {
+            assertEquals(0f, leapOf(0f, i), 0f)
+            assertEquals(0f, leapOf(6f, i), 0f)
+            assertTrue((1..99).any { leapOf(it / 100f, i) > 0f })
+        }
     }
 }
