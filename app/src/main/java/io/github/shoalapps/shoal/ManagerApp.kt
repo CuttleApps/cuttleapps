@@ -421,6 +421,9 @@ object Graph {
         }
     }
 
+    /** Whether Android is putting it in, because you said yes. It ignores being told to stop from then on. */
+    private fun stillInstalling(session: Int) = runCatching { app.packageManager.packageInstaller.getSessionInfo(session) }.getOrNull() != null
+
     /** Installs Cuttle Apps gave up on itself. Android reports those as cancelled, which isn't news. */
     private val abandoned = java.util.concurrent.ConcurrentHashMap.newKeySet<Int>()
 
@@ -464,6 +467,14 @@ object Graph {
                 if (waiting[pkg] != session) continue
                 val app = Catalog.of(pkg) ?: continue
                 abandon(session)
+                // Android takes a moment to drop it. If it doesn't, you said yes, and its answer is on the way.
+                kotlinx.coroutines.delay(1_000)
+                if (waiting[pkg] != session) continue
+                if (stillInstalling(session)) {
+                    android.util.Log.i("CuttleApps", "Android is still installing ${app.name}")
+                    abandoned -= session
+                    continue
+                }
                 waiting.remove(pkg)
                 asked.remove(pkg)
                 if (state(app).progress != null) {
