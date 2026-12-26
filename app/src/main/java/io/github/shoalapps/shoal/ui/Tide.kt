@@ -29,6 +29,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,16 +39,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import io.github.shoalapps.shoal.Graph
+import io.github.shoalapps.shoal.data.Catalog
+import io.github.shoalapps.shoal.data.ShoalApp
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.pow
+import kotlin.math.sin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 /** What the card at the top of the home screen has to say. */
 internal fun tideTitle(problem: String?, ready: Int, checking: Boolean, checkedBefore: Boolean, everythingCurrent: Boolean): String = when {
@@ -61,7 +69,7 @@ internal fun tideTitle(problem: String?, ready: Int, checking: Boolean, checkedB
 
 /** How things stand, in words and with the cuttlefish at sea. */
 @Composable
-internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, wifiOnly: Boolean, autoUpdate: Boolean, silent: Boolean, onUpdateAll: () -> Unit) {
+internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, wifiOnly: Boolean, autoUpdate: Boolean, silent: Boolean, shoal: List<Swimmer> = emptyList(), onFish: (ShoalApp) -> Unit = {}, onUpdateAll: () -> Unit) {
     val scope = rememberCoroutineScope()
     val card by animateColorAsState(if (problem != null) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.primaryContainer, label = "card")
     val words = if (problem != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onPrimaryContainer
@@ -85,7 +93,7 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
                 }
             }
             if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
-            Sea(card)
+            Sea(card, shoal, onFish)
         }
     }
 }
@@ -93,16 +101,28 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
 /**
  * The cuttlefish on the waves. The sea calms down after a while, so it doesn't use the battery for
  * as long as the screen is on. Touching it, or looking for updates, sends the cuttlefish on a lap.
+ *
+ * The [shoal] swims behind: a smaller cuttlefish for each app that's installed, which leaps while an
+ * update waits. Touching one of those calls [onFish].
  */
 @Composable
-private fun Sea(behind: Color) {
+private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
     val fish = remember { SwimmingCuttlefish() }
+    val emblems = remember { Emblems() }
+    val swimmers by rememberUpdatedState(shoal)
+    val touched by rememberUpdatedState(onFish)
     val water = remember { Path() }
     val moves = remember { ValueAnimator.areAnimatorsEnabled() }
     val tide = remember { Animatable(0f) }
     val lap = remember { Animatable(0f) }
     var stirred by remember { mutableIntStateOf(0) }
     LaunchedEffect(Graph.checking) { if (Graph.checking) stirred++ }
+    // A newly installed app's cuttlefish joins with a lap.
+    var known by remember { mutableIntStateOf(shoal.size) }
+    LaunchedEffect(shoal.size) {
+        if (shoal.size > known) stirred++
+        known = shoal.size
+    }
     LaunchedEffect(stirred) {
         if (!moves) return@LaunchedEffect
         // Whole waves of both kinds, so it can start again from nothing without a jump.
@@ -115,18 +135,33 @@ private fun Sea(behind: Color) {
         }
     }
     val colour = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.fillMaxWidth().height(76.dp).clipToBounds().pointerInput(Unit) { detectTapGestures { stirred++ } }) {
+    Canvas(Modifier.fillMaxWidth().height(76.dp).clipToBounds().pointerInput(Unit) {
+        detectTapGestures { at ->
+            val reach = 24.dp.toPx()
+            val length = FOLLOWER.dp.toPx()
+            val hit = swimmers.indices.firstOrNull { abs(swimAt(followerStart(it), size.width.toFloat(), length, lapOf(lap.value, it + 1)) - at.x) < reach }
+            if (hit != null) touched(swimmers[hit].app) else stirred++
+        }
+    }) {
         val length = 46.dp.toPx()
-        val start = size.width * .78f
-        // Off the right edge, then in again from the left.
-        val round = size.width + 2 * length
-        val x = (start + length + round * lap.value) % round - length
+        val x = swimAt(LEADER_START, size.width, length, lap.value)
         val swimming = lap.value > 0f
         val turn = 2 * PI.toFloat()
         val beat = if (swimming) lap.value * 5 else tide.value
         fun surface(at: Float) = size.height * .52f + 5.dp.toPx() * sin((at / 150.dp.toPx() - tide.value) * turn)
 
         fill(water, colour.copy(alpha = .16f)) { at -> size.height * .42f + 4.dp.toPx() * sin((at / 210.dp.toPx() + tide.value * .5f + .3f) * turn) }
+        shoal.forEachIndexed { i, swimmer ->
+            val long = FOLLOWER.dp.toPx()
+            val at = swimAt(followerStart(i), size.width, long, lapOf(lap.value, i + 1))
+            val leap = if (swimmer.ready && !swimming) leapOf(tide.value, i) else 0f
+            val height = sin(leap * PI.toFloat())
+            // Nose up on the way out of the water, and down on the way back in.
+            val tilt = if (leap > 0f) -28f * cos(leap * PI.toFloat()) else 7f * cos((at / 150.dp.toPx() - tide.value) * turn)
+            val middle = Offset(at, surface(at) + 4.dp.toPx() - 22.dp.toPx() * height)
+            drawCuttlefish(fish, middle, long, tilt, sin((beat + (i + 1) * .3f) * turn), fishColour(swimmer.app, behind), behind)
+            emblems.of(swimmer.app)?.let { drawEmblem(it, middle, long, tilt, behind) }
+        }
         val slope = 7f * cos((x / 150.dp.toPx() - tide.value) * turn)
         drawCuttlefish(fish, Offset(x, surface(x) + 2.dp.toPx()), length, slope, sin(beat * turn), colour, behind)
         if (swimming) for (i in 0 until 5) {
@@ -138,6 +173,64 @@ private fun Sea(behind: Color) {
         }
         fill(water, colour.copy(alpha = .24f)) { at -> surface(at) + 9.dp.toPx() }
     }
+}
+
+/** An app's cuttlefish in the sea. It's [ready] when an update to the app is waiting. */
+internal data class Swimmer(val app: ShoalApp, val ready: Boolean)
+
+/** The apps that swim behind Cuttle Apps' own cuttlefish: the others that are installed. */
+internal fun shoalOf(apps: List<ShoalApp>, installed: (ShoalApp) -> Boolean, ready: (ShoalApp) -> Boolean): List<Swimmer> =
+    apps.filter { it != Catalog.manager && installed(it) }.map { Swimmer(it, ready(it)) }
+
+/** How far across the sea the [index]th app's cuttlefish rests. */
+internal fun followerStart(index: Int) = .55f - .2f * index
+
+/** Where a cuttlefish is part-way round a [lap]: off the right edge, then in again from the left. */
+internal fun swimAt(start: Float, width: Float, length: Float, lap: Float): Float {
+    val round = width + 2 * length
+    return (width * start + length + round * lap) % round - length
+}
+
+/** The lap for the cuttlefish [place] places behind the first. Each sets off a little later, and all of them arrive together. */
+internal fun lapOf(lap: Float, place: Int): Float = lap.pow(1 + .2f * place)
+
+/** How far through a leap the [index]th cuttlefish is, or 0 in the water, which it always is once the [tide] has settled. */
+internal fun leapOf(tide: Float, index: Int): Float = ((tide % 1f - (.1f + .25f * (index % 3))) / .35f).let { if (it > 0f && it < 1f) it else 0f }
+
+/** An app's own colour, lighter on a dark card so it still shows. */
+private fun fishColour(app: ShoalApp, behind: Color): Color {
+    val light = behind.luminance() > .3f
+    return when (app) {
+        Catalog.video -> if (light) Color(0xFFC62F35) else Color(0xFFFFB3AE)
+        Catalog.social -> if (light) Color(0xFF0062C4) else Color(0xFFA9D0FF)
+        else -> if (light) Color.Black else Color.White
+    }
+}
+
+/** What each app's icon has on its cuttlefish, in the icon's 108 unit grid. */
+private class Emblems {
+    private fun path(data: String) = PathParser().parsePathString(data).toPath()
+    private val play = path("M50.76,42.12L50.76,50.22Q50.76,50.94 51.07,51.12Q51.39,51.3 52.02,50.94L59.04,46.89Q59.67,46.53 59.67,46.17Q59.67,45.81 59.04,45.45L52.02,41.4Q51.39,41.04 51.07,41.22Q50.76,41.4 50.76,42.12Z")
+    private val bubble = path("M50.6,40.2Q47.6,40.2 47.6,43.2L47.6,45.8Q47.6,48.59 50.2,48.79L50.2,51.4Q50.2,51.87 50.41,52Q50.55,52.08 50.8,52L53.49,48.8L57.4,48.8Q60.4,48.8 60.4,45.8L60.4,43.2Q60.4,40.2 57.4,40.2Z")
+    private val nib = path("M51.4,38.6Q50.7,41.6 49,44.4Q50.49,48.32 53.55,52.06L53.55,45.22C53.05,45.04 52.7,44.56 52.7,44C52.7,43.28 53.28,42.7 54,42.7C54.72,42.7 55.3,43.28 55.3,44C55.3,44.56 54.95,45.04 54.45,45.22L54.45,52.06Q57.51,48.32 59,44.4Q57.3,41.6 56.6,38.6Z")
+    fun of(app: ShoalApp) = when (app) {
+        Catalog.video -> play
+        Catalog.social -> bubble
+        Catalog.reminders -> nib
+        else -> null
+    }
+}
+
+/** [emblem] the right way up on the mantle of a cuttlefish drawn by [drawCuttlefish] with the same middle, length and tilt. */
+private fun DrawScope.drawEmblem(emblem: Path, middle: Offset, length: Float, tilt: Float, colour: Color) {
+    val unit = length / 37f
+    withTransform({
+        translate(middle.x, middle.y)
+        rotate(tilt, Offset.Zero)
+        translate(unit * 8f, 0f)
+        scale(unit, unit, Offset.Zero)
+        translate(-54f, -45.8f)
+    }) { drawPath(emblem, colour) }
 }
 
 /** Water from [top] down to the bottom. */
@@ -156,6 +249,9 @@ private fun DrawScope.fill(path: Path, colour: Color, top: (Float) -> Float) {
 }
 
 private const val LAP = 2200
+private const val LEADER_START = .8f
+/** How long an app's cuttlefish is, in dp. */
+private const val FOLLOWER = 38
 private val CALMING = CubicBezierEasing(.25f, .5f, .5f, 1f)
 
 /** When Cuttle Apps last heard from GitHub, kept up to date while it's on screen. */

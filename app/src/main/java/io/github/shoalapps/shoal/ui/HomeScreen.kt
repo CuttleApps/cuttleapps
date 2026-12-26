@@ -186,6 +186,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                         HomeItem.Notice -> notice?.let { NoticeCard(it, Modifier.animateItem(), onCheckUp) }
                         HomeItem.Tide -> TideCard(
                             problem, ready.size, current, settings.wifiOnly, settings.autoUpdate, silent = method != null && method != Installer.Method.STANDARD,
+                            shoal = shoalOf(Catalog.apps, installed = { stateOf(it).installed != null }, ready = { it in ready }), onFish = onApp,
                             onUpdateAll = { download(ready) { Graph.startUpdateAll(it) } },
                         )
                         is HomeItem.Header -> Text(
