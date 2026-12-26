@@ -306,5 +306,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "앱을 준비하지 못했습니다. 이 휴대전화의 저장공간이 부족할 수 있습니다.",
   "Colours": "색상",
   "For the app and its widget": "앱과 위젯에 적용",
-  "Wallpaper": "배경화면"
+  "Wallpaper": "배경화면",
+  "Only while charging": "충전 중에만",
+  "For updates that go in by themselves. The ones you start don't wait.": "자동으로 설치되는 업데이트에 적용됩니다. 직접 시작한 업데이트는 기다리지 않습니다.",
+  "Updates wait for the charger": "업데이트가 충전을 기다립니다",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps는 충전 중에만 자동으로 업데이트하도록 설정되어 있습니다."
 }

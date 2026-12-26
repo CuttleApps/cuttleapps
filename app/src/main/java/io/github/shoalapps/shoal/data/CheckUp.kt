@@ -29,6 +29,7 @@ object CheckUp {
         val batteryUnlimited: Boolean = true,
         val notifications: Boolean = true,
         val automatic: Boolean = true,
+        val waitsForCharger: Boolean = false,
         /** When the hourly check last ran, or 0, and how long this version has been installed: updating it starts the count again. */
         val lastHourly: Long = 0,
         val installedFor: Long = 0,
@@ -56,6 +57,7 @@ object CheckUp {
             batteryUnlimited = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName),
             notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
             automatic = settings.autoUpdate,
+            waitsForCharger = settings.chargingOnly && !Charger.pluggedIn(context),
             lastHourly = Graph.store.lastHourly,
             installedFor = runCatching { now - context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime }.getOrDefault(0),
             space = context.cacheDir.usableSpace,
@@ -93,6 +95,8 @@ object CheckUp {
                     lastHourly > 0 -> add(Finding("The hourly check is running", "It last ran ${ago(lastHourly)}."))
                     else -> add(Finding("The hourly check is planned", "It starts by itself."))
                 }
+                // Chosen in Settings, so there's nothing to put right.
+                if (waitsForCharger) add(Finding("Updates wait for the charger", "Cuttle Apps is set to update by itself only while charging."))
             }
             add(if (notifications) Finding("Notifications are on") else Finding("Notifications are off", "You won't hear about updates that need a tap.", Fix.NOTIFICATIONS))
             add(if (space >= LITTLE_SPACE) Finding("Enough space for downloads") else Finding("Space is running low", "Only ${amount(space)} left on this phone.", Fix.SPACE))

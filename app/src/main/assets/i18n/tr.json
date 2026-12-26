@@ -306,5 +306,9 @@
   "Couldn't get the app ready. There may be too little space on this phone.": "Uygulama hazırlanamadı. Bu telefonda yeterli alan olmayabilir.",
   "Colours": "Renkler",
   "For the app and its widget": "Uygulama ve widget'ı için",
-  "Wallpaper": "Duvar kağıdı"
+  "Wallpaper": "Duvar kağıdı",
+  "Only while charging": "Yalnızca şarj olurken",
+  "For updates that go in by themselves. The ones you start don't wait.": "Kendiliğinden kurulan güncellemeler için. Sizin başlattıklarınız beklemez.",
+  "Updates wait for the charger": "Güncellemeler şarj cihazını bekliyor",
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps yalnızca şarj olurken kendiliğinden güncelleyecek şekilde ayarlı."
 }

@@ -131,6 +131,11 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                         UpdateWorker.schedule(context)
                     }
                 }
+                if (s.autoUpdate) row { sh ->
+                    Toggle("Only while charging", "For updates that go in by themselves. The ones you start don't wait.", s.chargingOnly, sh) { v ->
+                        store.updateSettings { it.copy(chargingOnly = v) }
+                    }
+                }
             }
             item(key = "app-language") { io.github.shoalapps.shoal.AppLanguage.SettingsRow() }
             group("Appearance") {

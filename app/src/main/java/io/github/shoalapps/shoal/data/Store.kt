@@ -25,6 +25,8 @@ data class Settings(
     /** Check daily and install updates in the background. */
     val autoUpdate: Boolean = true,
     val wifiOnly: Boolean = true,
+    /** Keeps updates that go in by themselves until the phone is plugged in. */
+    val chargingOnly: Boolean = false,
     /** "stable", "beta" or "nightly": see [Channel]. */
     val channel: String = "nightly",
 )

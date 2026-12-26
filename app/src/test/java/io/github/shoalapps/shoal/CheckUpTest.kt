@@ -31,6 +31,13 @@ class CheckUpTest {
         assertEquals(listOf(Fix.APP_PAGE), fixes(Facts(backgroundBlocked = true, batteryUnlimited = false)))
     }
 
+    @Test fun waitingForTheChargerIsNoProblem() {
+        val facts = Facts(waitsForCharger = true, lastHourly = now - hour, installedFor = 100 * hour)
+        assertEquals(emptyList<Fix>(), fixes(facts))
+        assertTrue(findings(facts).any { it.title == "Updates wait for the charger" })
+        assertTrue(findings(facts.copy(automatic = false)).none { it.title == "Updates wait for the charger" })
+    }
+
     @Test fun noticesAStoppedCheck() {
         assertEquals(listOf(Fix.APP_PAGE), fixes(Facts(lastHourly = now - 30 * hour, installedFor = 100 * hour)))
         assertEquals(listOf(Fix.APP_PAGE), fixes(Facts(lastHourly = 0, installedFor = 100 * hour)))

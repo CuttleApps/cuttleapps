@@ -251,23 +251,60 @@ def run_jobs():
     return jobs
 
 
-def waits(screen_off=False):
-    """
-    An update that arrives while CuttleNotes is being used waits, as it would close it. WorkManager only runs
-    the hourly check early the first time, so this starts afresh, and it can't begin until there's a connection.
-    Before Android 14, only [screen_off] shows that nothing is in use.
-    """
+def start_offline():
+    """Cuttle Apps as if new, without a connection, and an older CuttleNotes it may update by itself. Returns that one's build."""
     adb("uninstall", NOTES)
     shell(f"pm clear {PKG}")
     shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     shell(f"appops set {PKG} REQUEST_INSTALL_PACKAGES allow")
     install("older/Squill.apk", "-i", PKG)
     shell(f"pm grant {NOTES} android.permission.POST_NOTIFICATIONS")
-    before = build_of(NOTES)
     # Everything else has a lot to say about a lost connection, which pushes out what matters.
     shell("logcat -G 8M; logcat -c")
     shell("svc wifi disable; svc data disable")
     time.sleep(5)
+    return build_of(NOTES)
+
+
+def charging():
+    """With "Only while charging", an update waits for the charger. The screen is off, so nothing counts as in use."""
+    before = start_offline()
+    shell("dumpsys battery unplug")
+    open_app()
+    get_home()
+    tap(wait("the settings button", lambda: find("Settings")))
+    scroll_to("Only while charging")
+    shell("input swipe 540 1400 540 1100 400")
+    time.sleep(1.5)
+    tap(scroll_to("Only while charging"))
+    shot("only_while_charging")
+    shell("input keyevent HOME")
+    shell("input keyevent SLEEP")
+    shell("svc wifi enable")
+    wait("a connection", lambda: re.search(r"Active default network: \d+", shell("dumpsys connectivity | grep 'Active default network'")))
+    time.sleep(20)
+    if "Hourly check" not in shell("logcat -d -s CuttleApps"):
+        run_jobs()
+    wait("the update to wait", lambda: "wait for the charger" in shell("logcat -d -s CuttleApps"), 180)
+    time.sleep(10)
+    if build_of(NOTES) != before:
+        fail("CuttleNotes was updated without the charger")
+    shell("dumpsys battery set ac 1; dumpsys battery set status 2")
+    time.sleep(5)
+    run_jobs()
+    after = wait("the update once it's charging", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
+    note(f"CuttleNotes: {before} -> {after}, once it was charging")
+    shell("dumpsys battery reset; svc data enable; input keyevent WAKEUP")
+    crashes()
+
+
+def waits(screen_off=False):
+    """
+    An update that arrives while CuttleNotes is being used waits, as it would close it. WorkManager only runs
+    the hourly check early the first time, so this starts afresh, and it can't begin until there's a connection.
+    Before Android 14, only [screen_off] shows that nothing is in use.
+    """
+    before = start_offline()
     open_app()
     shell(f"monkey -p {NOTES} -c android.intent.category.LAUNCHER 1")
     time.sleep(5)
@@ -910,6 +947,7 @@ if __name__ == "__main__":
     if part == "waits":
         install("apks/CuttleApps.apk")
         waits(screen_off=True)
+        charging()
         note("Everything worked")
     else:
         {"downloads": downloads, "old": old, "all": main}[part]()
