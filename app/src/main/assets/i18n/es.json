@@ -347,5 +347,8 @@
   "Suggest an idea": "Sugerir una idea",
   "Something new, or a better way to do something": "Algo nuevo o una forma mejor de hacer algo",
   "You're on mobile data. Try again to use it just this once.": "Estás usando datos móviles. Vuelve a intentarlo para usarlos solo esta vez.",
-  "The connection changed during the download": "La conexión cambió durante la descarga"
+  "The connection changed during the download": "La conexión cambió durante la descarga",
+  "Send the app itself": "Enviar la propia app",
+  "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Para un teléfono cercano, con Quick Share o Bluetooth. Sin internet.",
+  "Couldn't get the app ready. There may be too little space on this phone.": "No se pudo preparar la app. Puede que falte espacio en este teléfono."
 }

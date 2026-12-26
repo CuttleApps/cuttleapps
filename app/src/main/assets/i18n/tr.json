@@ -302,5 +302,8 @@
   "Keeping a version: {0}": "Sürümü korunan: {0}",
   "It won't update until you turn that off on its page.": "Sayfasından bunu kapatana kadar güncellenmez.",
   "You're on mobile data. Try again to use it just this once.": "Mobil veri kullanıyorsunuz. Yalnızca bu seferlik kullanmak için yeniden deneyin.",
-  "The connection changed during the download": "İndirme sırasında bağlantı değişti"
+  "The connection changed during the download": "İndirme sırasında bağlantı değişti",
+  "Send the app itself": "Uygulamanın kendisini gönder",
+  "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Yakındaki bir telefon için, Quick Share veya Bluetooth ile. İnternet gerekmez.",
+  "Couldn't get the app ready. There may be too little space on this phone.": "Uygulama hazırlanamadı. Bu telefonda yeterli alan olmayabilir."
 }

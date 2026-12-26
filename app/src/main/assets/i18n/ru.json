@@ -302,5 +302,8 @@
   "Keeping a version: {0}": "Версия сохраняется: {0}",
   "It won't update until you turn that off on its page.": "Обновления не будет, пока вы не выключите это на его странице.",
   "You're on mobile data. Try again to use it just this once.": "Вы используете мобильные данные. Повторите попытку, чтобы использовать их один раз.",
-  "The connection changed during the download": "Подключение изменилось во время загрузки"
+  "The connection changed during the download": "Подключение изменилось во время загрузки",
+  "Send the app itself": "Отправить само приложение",
+  "For a phone nearby, with Quick Share or Bluetooth. No internet needed.": "Для телефона рядом, через Quick Share или Bluetooth. Без интернета.",
+  "Couldn't get the app ready. There may be too little space on this phone.": "Не удалось подготовить приложение. Возможно, на телефоне мало места."
 }
