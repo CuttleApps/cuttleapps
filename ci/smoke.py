@@ -721,11 +721,18 @@ def main():
         time.sleep(3)
         shell("input keyevent BACK")
         time.sleep(1.5)
-        # A little further, so it isn't under the navigation bar.
-        scroll_to(label)
-        shell("input swipe 540 1400 540 1000 400")
-        time.sleep(1.5)
-        tap(scroll_to(label))
+        # The colours above have the same names, so it's the one below "App icon".
+        def icon():
+            seen = nodes()
+            row = find("App icon", seen=seen)
+            return row and next((n for n in seen if n[0] == label and n[2] > row[2]), None)
+        scroll_to("App icon")
+        for _ in range(4):
+            if (found := icon()) and found[2] < 2200:
+                break
+            shell("input swipe 540 1400 540 1000 400")
+            time.sleep(1.5)
+        tap(wait(f"the {label} icon to pick", icon))
         shot("icons")
         if launcher_icons() == [alias]:
             fail("the icon changed before leaving")
