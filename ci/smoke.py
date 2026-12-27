@@ -628,6 +628,10 @@ def main():
         shot("carried_on")
         if carried_on >= reached:
             break
+        # A build of CuttleTube that came out meanwhile is another download. GitHub's list of them can be a few minutes behind.
+        end = time.time() + 240
+        while not attempt and newest_tube() == newest and time.time() < end:
+            time.sleep(15)
         if attempt or newest_tube() == newest:
             fail("the download started again from nothing")
         # A new build is a different file, which rightly starts from nothing.
