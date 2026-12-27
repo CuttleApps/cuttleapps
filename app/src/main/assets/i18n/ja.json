@@ -324,5 +324,7 @@
   "Your settings are back, and the apps you had are picked.": "設定が復元され、以前のアプリが選択されました。",
   "Choose the file": "ファイルを選択",
   "Your settings are back": "設定が復元されました",
-  "You had these apps too:": "以前は次のアプリもありました："
+  "You had these apps too:": "以前は次のアプリもありました：",
+  "Fewer notifications": "通知を減らす",
+  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "待機中のアップデートの通知は1日1回まで。自動でインストールされたものは音を鳴らしません。"
 }

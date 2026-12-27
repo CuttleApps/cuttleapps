@@ -324,5 +324,7 @@
   "Your settings are back, and the apps you had are picked.": "Ваши настройки вернулись, а прежние приложения выбраны.",
   "Choose the file": "Выбрать файл",
   "Your settings are back": "Ваши настройки вернулись",
-  "You had these apps too:": "У вас были и эти приложения:"
+  "You had these apps too:": "У вас были и эти приложения:",
+  "Fewer notifications": "Меньше уведомлений",
+  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Не больше одного в день об ожидающих обновлениях и без звука для тех, что установились сами."
 }
