@@ -109,6 +109,8 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
  *
  * The [shoal] swims behind: a smaller cuttlefish for each app that's installed, which leaps while an
  * update waits. Touching one of those calls [onFish].
+ *
+ * The sky over them follows the clock, with a sun by day and the moon in its real phase by night.
  */
 @Composable
 private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
@@ -117,6 +119,7 @@ private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit)
     val swimmers by rememberUpdatedState(shoal)
     val touched by rememberUpdatedState(onFish)
     val water = remember { Path() }
+    val sky by rememberSky()
     val moves = remember { ValueAnimator.areAnimatorsEnabled() }
     val tide = remember { Animatable(0f) }
     val lap = remember { Animatable(0f) }
@@ -155,6 +158,7 @@ private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit)
         val beat = if (swimming) lap.value * 5 else tide.value
         fun surface(at: Float) = size.height * .52f + 5.dp.toPx() * sin((at / 150.dp.toPx() - tide.value) * turn)
 
+        drawSky(sky, size.height * .42f, tide.value, colour, behind, water)
         fill(water, colour.copy(alpha = .16f)) { at -> size.height * .42f + 4.dp.toPx() * sin((at / 210.dp.toPx() + tide.value * .5f + .3f) * turn) }
         shoal.forEachIndexed { i, swimmer ->
             val long = FOLLOWER.dp.toPx()

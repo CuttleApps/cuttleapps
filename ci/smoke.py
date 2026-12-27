@@ -948,8 +948,32 @@ def downloads():
     wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube"))
     shot("cancelled")
     crashes()
+    skies()
     readers()
     note("Everything worked")
+
+
+def skies():
+    """The sea at different hours. Changing the time zone is enough, and doesn't upset the clock."""
+    zone = shell("getprop persist.sys.timezone").strip() or "GMT"
+    now = int(shell("date -u +%H"))
+    for name, hour in ("dawn", 6), ("noon", 12), ("dusk", 18), ("night", 22), ("late_night_dark", 2):
+        ahead = (hour - now + 12) % 24 - 12
+        # In these names the sign is the other way round: Etc/GMT-3 is three hours ahead.
+        shell(f"cmd alarm set-timezone Etc/GMT{-ahead:+d}")
+        there = int(shell("date +%H"))
+        if there not in (hour, (hour + 1) % 24):
+            fail(f"The emulator's clock says {there} o'clock, not {hour}")
+        if name.endswith("dark"):
+            shell("cmd uimode night yes")
+        shell(f"am force-stop {PKG}")
+        open_app()
+        wait("the list", lambda: find("Settings"))
+        time.sleep(2)
+        shot("sky_" + name)
+    shell("cmd uimode night no")
+    shell(f"cmd alarm set-timezone {zone}")
+    crashes()
 
 
 def readers():
