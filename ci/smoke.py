@@ -352,8 +352,25 @@ def waits(screen_off=False):
     crashes()
 
 
+def settle():
+    """A phone that has just started is so busy that Android calls an app stuck when it's only waiting its turn."""
+    def times():
+        # user, nice, system, idle, waiting for the disk, …
+        spent = [int(n) for n in shell("head -1 /proc/stat").split()[1:]]
+        return spent[3], sum(spent)
+    end = time.time() + 120
+    while time.time() < end:
+        idle, total = times()
+        time.sleep(4)
+        idle_later, total_later = times()
+        if (idle_later - idle) / max(1, total_later - total) > .6:
+            return
+    note("The emulator is still busy after two minutes")
+
+
 def main():
     if Path("apks/debug-tests.apk").exists():
+        settle()
         install("apks/debug.apk")
         install("apks/debug-tests.apk", "-t")
         said = shell(f"am instrument -w {PKG}.debug.test/androidx.test.runner.AndroidJUnitRunner", timeout=400)
@@ -948,8 +965,32 @@ def downloads():
     wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube"))
     shot("cancelled")
     crashes()
+    skies()
     readers()
     note("Everything worked")
+
+
+def skies():
+    """The sea at different hours. Changing the time zone is enough, and doesn't upset the clock."""
+    zone = shell("getprop persist.sys.timezone").strip() or "GMT"
+    now = int(shell("date -u +%H"))
+    for name, hour in ("dawn", 6), ("noon", 12), ("dusk", 18), ("night", 22), ("late_night_dark", 2):
+        ahead = (hour - now + 12) % 24 - 12
+        # In these names the sign is the other way round: Etc/GMT-3 is three hours ahead.
+        shell(f"cmd alarm set-timezone Etc/GMT{-ahead:+d}")
+        there = int(shell("date +%H"))
+        if there not in (hour, (hour + 1) % 24):
+            fail(f"The emulator's clock says {there} o'clock, not {hour}")
+        if name.endswith("dark"):
+            shell("cmd uimode night yes")
+        shell(f"am force-stop {PKG}")
+        open_app()
+        wait("the list", lambda: find("Settings"))
+        time.sleep(2)
+        shot("sky_" + name)
+    shell("cmd uimode night no")
+    shell(f"cmd alarm set-timezone {zone}")
+    crashes()
 
 
 def readers():

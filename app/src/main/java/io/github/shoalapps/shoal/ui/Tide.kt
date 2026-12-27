@@ -71,8 +71,12 @@ internal fun tideTitle(problem: String?, ready: Int, checking: Boolean, checkedB
 @Composable
 internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, wifiOnly: Boolean, autoUpdate: Boolean, silent: Boolean, shoal: List<Swimmer> = emptyList(), onFish: (ShoalApp) -> Unit = {}, onUpdateAll: () -> Unit) {
     val scope = rememberCoroutineScope()
-    val card by animateColorAsState(if (problem != null) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.primaryContainer, label = "card")
-    val words = if (problem != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onPrimaryContainer
+    val colours = MaterialTheme.colorScheme
+    val sky by rememberSky()
+    // Stars need a dark sky, so with a light theme the card changes places with its words at night.
+    val night = problem == null && !sky.day && colours.primaryContainer.luminance() > colours.onPrimaryContainer.luminance()
+    val card by animateColorAsState(if (problem != null) colours.surfaceContainerHigh else if (night) colours.onPrimaryContainer else colours.primaryContainer, label = "card")
+    val words = if (problem != null) colours.onSurface else if (night) colours.primaryContainer else colours.onPrimaryContainer
     val below = largeText()
     val check = @Composable {
         TextButton(onClick = { scope.launch { Graph.check() } }, enabled = !Graph.checking, colors = ButtonDefaults.textButtonColors(contentColor = words, disabledContentColor = words.copy(alpha = .6f))) {
@@ -97,8 +101,8 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
                 if (ready < 2 && !below) check()
             }
             if (ready < 2 && below) Row(Modifier.padding(horizontal = 8.dp)) { check() }
-            if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
-            Sea(card, shoal, onFish)
+            if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, colors = if (night) ButtonDefaults.buttonColors(words, card, words.copy(alpha = .3f), words.copy(alpha = .6f)) else ButtonDefaults.buttonColors(), modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
+            Sea(card, if (night) colours.inversePrimary else colours.primary, sky, shoal, onFish)
         }
     }
 }
@@ -109,9 +113,11 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
  *
  * The [shoal] swims behind: a smaller cuttlefish for each app that's installed, which leaps while an
  * update waits. Touching one of those calls [onFish].
+ *
+ * The sky over them follows the clock, with a sun by day and the moon in its real phase by night.
  */
 @Composable
-private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
+private fun Sea(behind: Color, colour: Color, sky: Sky, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
     val fish = remember { SwimmingCuttlefish() }
     val emblems = remember { Emblems() }
     val swimmers by rememberUpdatedState(shoal)
@@ -139,7 +145,6 @@ private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit)
             lap.snapTo(0f)
         }
     }
-    val colour = MaterialTheme.colorScheme.primary
     Canvas(Modifier.fillMaxWidth().height(76.dp).clipToBounds().pointerInput(Unit) {
         detectTapGestures { at ->
             val reach = 24.dp.toPx()
@@ -155,6 +160,7 @@ private fun Sea(behind: Color, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit)
         val beat = if (swimming) lap.value * 5 else tide.value
         fun surface(at: Float) = size.height * .52f + 5.dp.toPx() * sin((at / 150.dp.toPx() - tide.value) * turn)
 
+        drawSky(sky, size.height * .42f, tide.value, colour, behind, water)
         fill(water, colour.copy(alpha = .16f)) { at -> size.height * .42f + 4.dp.toPx() * sin((at / 210.dp.toPx() + tide.value * .5f + .3f) * turn) }
         shoal.forEachIndexed { i, swimmer ->
             val long = FOLLOWER.dp.toPx()
