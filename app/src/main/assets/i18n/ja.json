@@ -332,5 +332,6 @@
   "For updates that go in by themselves. You can always start one sooner.": "自動でインストールされる更新が対象です。いつでも先に更新できます。",
   "Right away": "すぐに",
   "Daily": "毎日",
-  "Weekly": "毎週"
+  "Weekly": "毎週",
+  "Updates by itself: {0}": "自動更新: {0}"
 }

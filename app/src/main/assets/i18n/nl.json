@@ -381,5 +381,6 @@
   "For updates that go in by themselves. You can always start one sooner.": "Voor updates die vanzelf worden geïnstalleerd. Je kunt er altijd eerder een starten.",
   "Right away": "Meteen",
   "Daily": "Dagelijks",
-  "Weekly": "Wekelijks"
+  "Weekly": "Wekelijks",
+  "Updates by itself: {0}": "Werkt zichzelf bij: {0}"
 }

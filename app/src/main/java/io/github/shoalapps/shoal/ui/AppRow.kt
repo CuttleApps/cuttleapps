@@ -7,6 +7,7 @@ import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.provider.Settings
+import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -86,7 +87,7 @@ import kotlinx.coroutines.launch
 
 /** One app, with the one button that matters now. Tapping the row opens its page, and it's [selected] while that's next to it. */
 @Composable
-internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, selected: Boolean, held: Boolean, showMessage: Boolean, onInstall: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, selected: Boolean, held: Boolean, showMessage: Boolean, onInstall: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier, restsUntil: Long? = null) {
     val context = LocalContext.current
     val icon: Drawable? = remember(state.installed) { runCatching { context.packageManager.getApplicationIcon(app.packageName) }.getOrNull() }
     val busy = state.progress != null
@@ -140,6 +141,7 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
                         Text("New: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                     if (state.updateAvailable && !held && !busy && postponed[app.packageName]?.first == state.latest?.build) Text("Updates by itself once you're not using it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    else if (state.updateAvailable && !held && !busy && restsUntil != null) Text("Updates by itself: ${fromNow(restsUntil)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     if (held) Text("Keeping this version", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 }
                 if (!below) action(Modifier)
@@ -158,6 +160,12 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
             if (showMessage) InstallMessage(state, onInstall, Modifier.padding(top = 8.dp))
         }
     }
+}
+
+/** "in 5 hours", or "tomorrow". Never less than an hour, as that's how often Cuttle Apps looks. */
+private fun fromNow(time: Long): String {
+    val now = System.currentTimeMillis()
+    return DateUtils.getRelativeTimeSpanString(maxOf(time, now + DateUtils.HOUR_IN_MILLIS), now, DateUtils.HOUR_IN_MILLIS).toString().replaceFirstChar { it.lowercase() }
 }
 
 /** Whether Android's text size is set so high that things side by side need to go under each other. */

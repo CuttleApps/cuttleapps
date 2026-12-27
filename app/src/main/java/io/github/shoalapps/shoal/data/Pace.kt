@@ -13,6 +13,9 @@ enum class Pace(val key: String, val label: String, private val rest: Long) {
      */
     fun resting(last: Long?, now: Long): Boolean = this != NOW && last != null && now - last in 0 until rest - HOUR
 
+    /** Around when an app that last changed at [last] goes on to its next update. */
+    fun next(last: Long): Long = last + rest
+
     companion object {
         fun of(key: String) = entries.firstOrNull { it.key == key } ?: NOW
 
