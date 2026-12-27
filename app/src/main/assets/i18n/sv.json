@@ -334,5 +334,7 @@
   "Daily": "Dagligen",
   "Weekly": "Varje vecka",
   "Updates by itself: {0}": "Uppdateras av sig själv: {0}",
-  "While you were away": "Medan du var borta"
+  "While you were away": "Medan du var borta",
+  "The last 7 days": "De senaste 7 dagarna",
+  "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "För uppdateringar som installeras av sig själva. De senaste 7 dagarna laddades {0} ner."
 }

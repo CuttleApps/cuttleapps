@@ -3,7 +3,9 @@
 package io.github.shoalapps.shoal.ui
 
 import android.text.format.DateUtils
+import android.text.format.Formatter
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -50,8 +53,12 @@ import io.github.shoalapps.shoal.Graph
 import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.HistoryEntry
+import io.github.shoalapps.shoal.data.UpdateDay
+import io.github.shoalapps.shoal.data.UpdateHistory
 import java.time.Instant
 import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
 
 /** Every install, update and failure Cuttle Apps has recorded on this phone, newest first. */
 @Composable
@@ -73,12 +80,14 @@ fun UpdateHistoryScreen(onBack: () -> Unit) {
                 Text("Installs, updates and failures will appear here.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
+            val week = remember(history) { UpdateHistory.week(history, System.currentTimeMillis()) }
             val days = remember(history) { history.groupBy { dayOf(it.time) } }
             LazyColumn(
                 Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()).wrapContentWidth().widthIn(max = 720.dp),
                 contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 96.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                item(key = "week") { WeekCard(week) }
                 days.forEach { (day, entries) ->
                     item(key = "day-$day") {
                         Text(
@@ -100,6 +109,43 @@ fun UpdateHistoryScreen(onBack: () -> Unit) {
         confirmButton = { TextButton(onClick = { Graph.store.clearHistory(); confirmClear = false }) { Text("Clear") } },
         dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Cancel") } },
     )
+}
+
+/** How much went in over the last seven days, with a bar for each. */
+@Composable
+private fun WeekCard(week: List<UpdateDay>) {
+    val context = LocalContext.current
+    val most = week.maxOf { it.count }.coerceAtLeast(1)
+    val bytes = week.sumOf { it.bytes }
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("The last 7 days", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                Fact("Updates", "${week.sumOf { it.count }}")
+                // Builds before this one didn't keep it.
+                if (bytes > 0) Fact("Download", Formatter.formatShortFileSize(context, bytes))
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+                week.forEach { (day, count) ->
+                    Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("$count", localise = false, style = MaterialTheme.typography.labelMedium, color = if (count > 0) MaterialTheme.colorScheme.onSurface else quiet)
+                        Box(
+                            Modifier.padding(vertical = 4.dp).widthIn(max = 40.dp).fillMaxWidth().height(4.dp + 56.dp * (count.toFloat() / most))
+                                .background(if (count > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 2.dp, bottomEnd = 2.dp)),
+                        )
+                        Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()), localise = false, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelSmall, color = quiet)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Fact(name: String, value: String) = Column {
+    Text(value, localise = false, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    Text(name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** The start of the day [time] was in. */

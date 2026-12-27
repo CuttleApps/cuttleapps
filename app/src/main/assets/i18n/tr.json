@@ -334,5 +334,7 @@
   "Daily": "Günlük",
   "Weekly": "Haftalık",
   "Updates by itself: {0}": "Kendiliğinden güncellenir: {0}",
-  "While you were away": "Siz yokken"
+  "While you were away": "Siz yokken",
+  "The last 7 days": "Son 7 gün",
+  "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "Kendiliğinden yüklenen güncellemeler için. Son 7 günde {0} indirildi."
 }

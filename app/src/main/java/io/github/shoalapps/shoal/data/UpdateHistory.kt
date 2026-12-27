@@ -1,6 +1,9 @@
 package io.github.shoalapps.shoal.data
 
 import kotlinx.serialization.Serializable
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 /** One install, update or failure, kept on the phone for the update history. */
 @Serializable
@@ -17,13 +20,18 @@ data class HistoryEntry(
     val message: String? = null,
     /** Started by the daily check rather than by you. */
     val background: Boolean = false,
+    /** How much was downloaded for it, if that's known. */
+    val bytes: Long? = null,
 ) {
     enum class Kind { INSTALLED, UPDATED, FAILED }
 }
 
 /** An install that has started but not yet finished, kept so its result can still be recorded if Cuttle Apps restarts. */
 @Serializable
-data class Attempt(val fromBuild: Int?, val toBuild: Int?, val started: Long, val background: Boolean = false)
+data class Attempt(val fromBuild: Int?, val toBuild: Int?, val started: Long, val background: Boolean = false, val bytes: Long? = null)
+
+/** How many installs and updates went in on a day, and what they were to download. */
+data class UpdateDay(val day: LocalDate, val count: Int, val bytes: Long)
 
 object UpdateHistory {
     /** The history keeps this many entries, newest first. */
@@ -57,6 +65,7 @@ object UpdateHistory {
         fromBuild = attempt?.fromBuild,
         toBuild = installedBuild ?: attempt?.toBuild,
         background = attempt?.background ?: false,
+        bytes = attempt?.bytes,
     )
 
     fun failure(app: ShoalApp, attempt: Attempt?, message: String, now: Long) = HistoryEntry(
@@ -69,6 +78,16 @@ object UpdateHistory {
         message = message,
         background = attempt?.background ?: false,
     )
+
+    /** The seven days up to [now], oldest first, with what went in on each. */
+    fun week(entries: List<HistoryEntry>, now: Long, zone: ZoneId = ZoneId.systemDefault()): List<UpdateDay> {
+        fun dayOf(time: Long) = Instant.ofEpochMilli(time).atZone(zone).toLocalDate()
+        val went = entries.filter { it.kind != HistoryEntry.Kind.FAILED }.groupBy { dayOf(it.time) }
+        return (6L downTo 0L).map { ago ->
+            val day = dayOf(now).minusDays(ago)
+            UpdateDay(day, went[day].orEmpty().size, went[day].orEmpty().sumOf { it.bytes ?: 0 })
+        }
+    }
 
     /**
      * What was updated by itself after [since], newest first: one entry for each app, from the build it

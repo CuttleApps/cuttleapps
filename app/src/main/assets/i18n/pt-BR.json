@@ -375,5 +375,7 @@
   "Daily": "Por dia",
   "Weekly": "Por semana",
   "Updates by itself: {0}": "Atualiza sozinho: {0}",
-  "While you were away": "Enquanto você estava fora"
+  "While you were away": "Enquanto você estava fora",
+  "The last 7 days": "Últimos 7 dias",
+  "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "Para atualizações que são instaladas sozinhas. Nos últimos 7 dias foram baixados {0}."
 }

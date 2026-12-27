@@ -343,6 +343,7 @@ object Graph {
             val apk = downloaded.getOrThrow()
             set(app) { it.copy(progress = -1f, download = null) }
             Releases.verify(this.app, apk, app)?.let { why -> apk.delete(); return@runCatching Installer.Outcome.Failed(why) }
+            store.attempts[app.packageName]?.let { store.setAttempt(app.packageName, it.copy(bytes = apk.length())) }
             val method = Installer.pick(this.app, store.settings.value.installMethod)
             if (method == Installer.Method.ROOT) store.rootGranted = true
             Installer.install(this.app, apk, app, method)

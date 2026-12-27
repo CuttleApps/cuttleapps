@@ -1169,7 +1169,7 @@ def old():
     wait("CuttleNotes to be offered", lambda: find("Install", near="CuttleNotes"))
     time.sleep(3)
     shot("home")
-    for host, words in (("history", "Update history"), ("accounts", "YouTube"), ("changes", "Search every change"), ("checkup", "Check again")):
+    for host, words in (("history", "The last 7 days"), ("accounts", "YouTube"), ("changes", "Search every change"), ("checkup", "Check again")):
         shell(f"am force-stop {PKG}")
         open_app("-a android.intent.action.VIEW", f"-d shoal://{host}")
         wait(host, lambda: any(n[0].startswith(words) for n in nodes()))

@@ -407,5 +407,7 @@
   "Daily": "Daily",
   "Weekly": "Weekly",
   "Updates by itself: {0}": "Updates by itself: {0}",
-  "While you were away": "While you were away"
+  "While you were away": "While you were away",
+  "The last 7 days": "The last 7 days",
+  "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "For updates that go in by themselves. Downloads came to {0} in the last 7 days."
 }

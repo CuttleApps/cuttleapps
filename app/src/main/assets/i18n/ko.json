@@ -334,5 +334,7 @@
   "Daily": "매일",
   "Weekly": "매주",
   "Updates by itself: {0}": "자동 업데이트: {0}",
-  "While you were away": "자리를 비운 사이"
+  "While you were away": "자리를 비운 사이",
+  "The last 7 days": "지난 7일",
+  "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "자동으로 설치되는 업데이트에 적용됩니다. 지난 7일 동안 {0}를 다운로드했습니다."
 }
