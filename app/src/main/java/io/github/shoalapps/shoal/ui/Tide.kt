@@ -105,7 +105,7 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
             }
             if (ready < 2 && below) Row(Modifier.padding(horizontal = 8.dp)) { check() }
             if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, colors = if (night) ButtonDefaults.buttonColors(words, card, words.copy(alpha = .3f), words.copy(alpha = .6f)) else ButtonDefaults.buttonColors(), modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
-            Sea(card, if (night) colours.inversePrimary else colours.primary, sky, shoal, onFish)
+            Sea(card, seen(if (night) colours.inversePrimary else colours.primary, card, words), sky, shoal, onFish)
         }
     }
 }
@@ -187,6 +187,15 @@ private fun Sea(behind: Color, colour: Color, sky: Sky, shoal: List<Swimmer>, on
         }
         fill(water, colour.copy(alpha = .24f)) { at -> surface(at) + 9.dp.toPx() }
     }
+}
+
+/**
+ * [colour] if it stands out from what's [behind] it, and otherwise the colour of the [words] there, which always does.
+ * With more contrast chosen in Android's settings, the main colour and its card are both dark.
+ */
+internal fun seen(colour: Color, behind: Color, words: Color): Color {
+    val (dark, light) = listOf(colour.luminance(), behind.luminance()).sorted()
+    return if ((light + .05f) / (dark + .05f) >= 3f) colour else words
 }
 
 /** An app's cuttlefish in the sea. It's [ready] when an update to the app is waiting. */

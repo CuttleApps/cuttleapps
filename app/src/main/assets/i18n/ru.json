@@ -332,5 +332,6 @@
   "For updates that go in by themselves. You can always start one sooner.": "Для обновлений, которые устанавливаются сами. Вы всегда можете обновить раньше.",
   "Right away": "Сразу",
   "Daily": "Раз в день",
-  "Weekly": "Раз в неделю"
+  "Weekly": "Раз в неделю",
+  "Updates by itself: {0}": "Обновится само: {0}"
 }

@@ -405,5 +405,6 @@
   "For updates that go in by themselves. You can always start one sooner.": "For updates that go in by themselves. You can always start one sooner.",
   "Right away": "Right away",
   "Daily": "Daily",
-  "Weekly": "Weekly"
+  "Weekly": "Weekly",
+  "Updates by itself: {0}": "Updates by itself: {0}"
 }

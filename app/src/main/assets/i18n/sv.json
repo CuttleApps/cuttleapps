@@ -332,5 +332,6 @@
   "For updates that go in by themselves. You can always start one sooner.": "För uppdateringar som installeras av sig själva. Du kan alltid starta en tidigare.",
   "Right away": "Direkt",
   "Daily": "Dagligen",
-  "Weekly": "Varje vecka"
+  "Weekly": "Varje vecka",
+  "Updates by itself: {0}": "Uppdateras av sig själv: {0}"
 }

@@ -347,6 +347,14 @@ def daily():
     time.sleep(10)
     if build_of(NOTES) != before:
         fail("CuttleNotes was updated twice in a day")
+    shell("input keyevent WAKEUP; wm dismiss-keyguard")
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    wait("the list to say when", lambda: next((n for n in nodes() if n[0].startswith("Updates by itself: ")), None))
+    shot("updates_later")
+    shell("input keyevent HOME")
+    shell("input keyevent SLEEP")
     later(24)
     after = wait("the next day's update", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
     note(f"CuttleNotes: {before} -> {after}, the next day")
@@ -1019,7 +1027,7 @@ def skies():
     """The sea at different hours. Changing the time zone is enough, and doesn't upset the clock."""
     zone = shell("getprop persist.sys.timezone").strip() or "GMT"
     now = int(shell("date -u +%H"))
-    for name, hour in ("dawn", 6), ("noon", 12), ("dusk", 18), ("night", 22), ("late_night_dark", 2):
+    for name, hour in ("dawn", 7), ("noon", 12), ("dusk", 18), ("night", 22), ("late_night_dark", 2):
         ahead = (hour - now + 12) % 24 - 12
         # In these names the sign is the other way round: Etc/GMT-3 is three hours ahead.
         shell(f"cmd alarm set-timezone Etc/GMT{-ahead:+d}")
@@ -1057,7 +1065,7 @@ def nameless(screen, seen):
         where = f"{screen}: {node.get('class').split('.')[-1]} at {left},{top} {right - left}x{bottom - top}"
         small = min(right - left, bottom - top) < 47 * dp
         # Something half scrolled away looks smaller than it is, and its words may be out of sight.
-        if small and (top < 300 or bottom > tall - 200):
+        if bottom >= tall - 2 or small and (top < 300 or bottom > tall - 200):
             continue
         if not words:
             seen["nameless"].append(where)

@@ -378,5 +378,6 @@
   "For updates that go in by themselves. You can always start one sooner.": "Para as atualizações que se instalam sozinhas. Pode sempre iniciar uma mais cedo.",
   "Right away": "Logo",
   "Daily": "Por dia",
-  "Weekly": "Por semana"
+  "Weekly": "Por semana",
+  "Updates by itself: {0}": "Atualiza-se sozinha: {0}"
 }

@@ -1,6 +1,10 @@
 [
   {
-    "title": "Choose how often apps update",
-    "body": "Right away, daily or weekly, in Settings. Good for saving data when an app has a new build every few hours."
+    "title": "See when an app updates itself",
+    "body": "With daily or weekly updates, a waiting update now says when it goes in."
+  },
+  {
+    "title": "A cuttlefish you can see",
+    "body": "With medium or high contrast turned on in Android, it was dark on a dark sea."
   }
 ]

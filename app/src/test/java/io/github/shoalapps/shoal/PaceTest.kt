@@ -19,6 +19,7 @@ class PaceTest {
         assertTrue(Pace.DAILY.resting(last, last + 22 * hour))
         // The hourly check may come a little early.
         assertFalse(Pace.DAILY.resting(last, last + 23 * hour))
+        assertEquals(last + 24 * hour, Pace.DAILY.next(last))
         assertTrue(Pace.WEEKLY.resting(last, last + 6 * 24 * hour))
         assertFalse(Pace.WEEKLY.resting(last, last + 7 * 24 * hour))
     }

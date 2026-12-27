@@ -2,6 +2,8 @@
 
 package io.github.shoalapps.shoal.ui
 
+import io.github.shoalapps.shoal.data.Pace
+import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -199,10 +201,19 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                         is HomeItem.Row -> AppRow(
                             item.app, stateOf(item.app), item.app.packageName == highlight, item.app.packageName == beside, item.app.packageName in heldPackages,
                             showMessage = problem == null, onInstall = { download(listOf(item.app)) { Graph.startInstall(item.app, it) } }, onOpen = { onApp(item.app) }, modifier = Modifier.animateItem(),
+                            restsUntil = if (settings.autoUpdate && stateOf(item.app).updateAvailable) restsUntil(context, item.app, method, Pace.of(settings.pace)) else null,
                         )
                     }
                 }
             }
         }
     }
+}
+
+/** When an update that goes in by itself will, if the app changed too lately for the chosen [pace]. */
+private fun restsUntil(context: Context, app: ShoalApp, method: Installer.Method?, pace: Pace): Long? {
+    val last = Pace.lastChange(Graph.store.history.value, app.packageName) ?: return null
+    if (method == null || !pace.resting(last, System.currentTimeMillis())) return null
+    val byItself = method != Installer.Method.STANDARD || app != Catalog.manager && Installer.canUpdateQuietly(context, app)
+    return if (byItself) pace.next(last) else null
 }

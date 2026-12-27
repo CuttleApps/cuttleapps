@@ -1,7 +1,11 @@
 name: Check updates
 
+# Library updates merge themselves and are published, once every check on them has passed: the unit tests and the
+# app being used on each version of Android. Publishing alone only tries it on one.
 on:
-  pull_request:
+  workflow_run:
+    workflows: [Validate changes]
+    types: [completed]
 
 permissions:
   contents: write
@@ -9,22 +13,26 @@ permissions:
   actions: write
 
 jobs:
-  test:
+  merge:
     runs-on: ubuntu-latest
+    # GitHub won't let this token change workflow files, so Actions-version bumps wait for a person.
+    if: >-
+      github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.actor.login == 'dependabot[bot]'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+      && startsWith(github.event.workflow_run.head_branch, 'dependabot/gradle/')
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v6
-      - name: Build and run unit tests
-        run: ./gradlew assembleDebug testDebugUnitTest --stacktrace
       - name: Merge library update and publish
-        # GitHub won't let this token change workflow files, so Actions-version bumps wait for a person.
-        if: github.event.pull_request.user.login == 'dependabot[bot]' && !startsWith(github.head_ref, 'dependabot/github_actions')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CHECKED: ${{ github.event.workflow_run.head_sha }}
         run: |
-          gh pr merge "${{ github.event.pull_request.number }}" --squash --delete-branch
+          # Someone else may have added to the branch, which then isn't only a library update.
+          author=$(gh pr view "$BRANCH" --json author,commits --jq '[.author.login, (.commits[].authors[].login)] | unique | join(" ")')
+          echo "Written by: $author"
+          case "$author" in "app/dependabot dependabot[bot]"|"app/dependabot"|"dependabot[bot]") ;; *) echo "Left for a person"; exit 0 ;; esac
+          gh pr merge "$BRANCH" --squash --delete-branch --match-head-commit "$CHECKED"
           gh workflow run build.yml --ref main
