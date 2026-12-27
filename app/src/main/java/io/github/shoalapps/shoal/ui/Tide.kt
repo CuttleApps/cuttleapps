@@ -31,6 +31,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -87,7 +90,7 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
         Column {
             Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(tideTitle(problem, ready, Graph.checking, Graph.lastCheck > 0, everythingCurrent), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(tideTitle(problem, ready, Graph.checking, Graph.lastCheck > 0, everythingCurrent), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     val line = when {
                         problem != null -> null
                         ready > 1 -> if (wifiOnly) "Downloads on Wi-Fi, one tap for all of them" else "One tap for all of them"
