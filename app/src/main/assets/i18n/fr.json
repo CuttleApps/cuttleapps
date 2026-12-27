@@ -356,5 +356,19 @@
   "Only while charging": "Seulement en charge",
   "For updates that go in by themselves. The ones you start don't wait.": "Pour les mises à jour qui s'installent seules. Celles que vous lancez n'attendent pas.",
   "Updates wait for the charger": "Les mises à jour attendent le chargeur",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps est réglé pour ne se mettre à jour seul qu'en charge."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps est réglé pour ne se mettre à jour seul qu'en charge.",
+  "New phone": "Nouveau téléphone",
+  "Save your setup": "Enregistrer votre configuration",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "Vos applis et vos réglages, dans un fichier à ouvrir sur un autre téléphone. Vos comptes n'y sont pas.",
+  "Saved": "Enregistré",
+  "Couldn't save the file": "Impossible d'enregistrer le fichier",
+  "Bring back your setup": "Récupérer votre configuration",
+  "From a file saved on another phone": "Depuis un fichier enregistré sur un autre téléphone",
+  "That isn't a file saved by Cuttle Apps": "Ce fichier ne vient pas de Cuttle Apps",
+  "Coming from another phone?": "Vous venez d'un autre téléphone ?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Enregistrez-y votre configuration dans les paramètres de Cuttle Apps, puis ouvrez le fichier ici.",
+  "Your settings are back, and the apps you had are picked.": "Vos réglages sont de retour, et les applis que vous aviez sont sélectionnées.",
+  "Choose the file": "Choisir le fichier",
+  "Your settings are back": "Vos réglages sont de retour",
+  "You had these apps too:": "Vous aviez aussi ces applis :"
 }

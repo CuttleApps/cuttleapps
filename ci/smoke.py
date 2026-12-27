@@ -849,7 +849,22 @@ def main():
 
     waits()
 
-    # A new phone: setup installs what's picked there.
+    # What this phone has, saved to a file for the next one. Coral, to see it come back.
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    tap(wait("the settings button", lambda: find("Settings")))
+    tap(scroll_to("Coral"))
+    scroll_to("Bring back your setup")
+    tap(find("Save your setup"))
+    # Android's own file picker asks where.
+    save = wait("somewhere to save it", lambda: find("SAVE") or find("Save"))
+    shot("saving_setup")
+    tap(save)
+    wait("the file to be saved", lambda: find("Saved"))
+    shot("saved_setup")
+
+    # A new phone: the file puts the settings back and picks the apps, and setup installs what's picked.
     adb("uninstall", NOTES)
     shell(f"pm clear {PKG}")
     shell(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
@@ -862,8 +877,20 @@ def main():
             tap(button)
             return None
         return find("Pick your apps", seen=seen) and find("CuttleNotes", seen=seen)
-    tap(wait("setup to offer the apps", offered))
+    wait("setup to offer the apps", offered)
+    shot("coming_from_another")
+    tap(find("Choose the file"))
+    tap(wait("the saved file", lambda: next((n for n in nodes() if n[0].startswith("Cuttle Apps setup")), None)))
+    wait("the settings to come back", lambda: find("Your settings are back, and the apps you had are picked."))
     time.sleep(2)
+    shot("setup_back")
+    # Picked by the file; a tap leaves it out, and another picks it again.
+    tap(scroll_to("CuttleNotes"))
+    scroll_to("Finish")
+    for _ in range(4):
+        shell("input swipe 540 900 540 1900 400")
+    time.sleep(1.5)
+    tap(wait("CuttleNotes to pick again", lambda: find("CuttleNotes")))
     shot("picking")
     tap(scroll_to("Install 1 app"))
     finish_install("Install", None)

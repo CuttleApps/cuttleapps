@@ -310,5 +310,19 @@
   "Only while charging": "Yalnızca şarj olurken",
   "For updates that go in by themselves. The ones you start don't wait.": "Kendiliğinden kurulan güncellemeler için. Sizin başlattıklarınız beklemez.",
   "Updates wait for the charger": "Güncellemeler şarj cihazını bekliyor",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps yalnızca şarj olurken kendiliğinden güncelleyecek şekilde ayarlı."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps yalnızca şarj olurken kendiliğinden güncelleyecek şekilde ayarlı.",
+  "New phone": "Yeni telefon",
+  "Save your setup": "Kurulumunu kaydet",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "Uygulamaların ve ayarların, başka bir telefonda açabileceğin bir dosyada. Hesapların içinde yok.",
+  "Saved": "Kaydedildi",
+  "Couldn't save the file": "Dosya kaydedilemedi",
+  "Bring back your setup": "Kurulumunu geri getir",
+  "From a file saved on another phone": "Başka bir telefonda kaydedilen dosyadan",
+  "That isn't a file saved by Cuttle Apps": "Bu dosya Cuttle Apps'e ait değil",
+  "Coming from another phone?": "Başka bir telefondan mı geliyorsun?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Orada Cuttle Apps ayarlarından kurulumunu kaydet, sonra dosyayı burada aç.",
+  "Your settings are back, and the apps you had are picked.": "Ayarların geri geldi ve eski uygulamaların seçildi.",
+  "Choose the file": "Dosyayı seç",
+  "Your settings are back": "Ayarların geri geldi",
+  "You had these apps too:": "Şu uygulamalar da vardı:"
 }

@@ -356,5 +356,19 @@
   "Only while charging": "Só durante o carregamento",
   "For updates that go in by themselves. The ones you start don't wait.": "Para as atualizações que se instalam sozinhas. As que inicia não esperam.",
   "Updates wait for the charger": "As atualizações esperam pelo carregador",
-  "Cuttle Apps is set to update by itself only while charging.": "O Cuttle Apps está definido para atualizar sozinho só durante o carregamento."
+  "Cuttle Apps is set to update by itself only while charging.": "O Cuttle Apps está definido para atualizar sozinho só durante o carregamento.",
+  "New phone": "Telemóvel novo",
+  "Save your setup": "Guardar a sua configuração",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "As suas apps e definições, num ficheiro para abrir noutro telemóvel. As suas contas não estão incluídas.",
+  "Saved": "Guardado",
+  "Couldn't save the file": "Não foi possível guardar o ficheiro",
+  "Bring back your setup": "Recuperar a sua configuração",
+  "From a file saved on another phone": "A partir de um ficheiro guardado noutro telemóvel",
+  "That isn't a file saved by Cuttle Apps": "Esse ficheiro não é do Cuttle Apps",
+  "Coming from another phone?": "Vem de outro telemóvel?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Guarde lá a sua configuração nas definições do Cuttle Apps e depois abra o ficheiro aqui.",
+  "Your settings are back, and the apps you had are picked.": "As suas definições estão de volta e as apps que tinha estão escolhidas.",
+  "Choose the file": "Escolher o ficheiro",
+  "Your settings are back": "As suas definições estão de volta",
+  "You had these apps too:": "Também tinha estas apps:"
 }

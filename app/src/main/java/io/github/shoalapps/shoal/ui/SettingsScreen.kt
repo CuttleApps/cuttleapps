@@ -40,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import io.github.shoalapps.shoal.Graph
 import io.github.shoalapps.shoal.data.Installer
 import io.github.shoalapps.shoal.data.Releases
+import io.github.shoalapps.shoal.data.SavedSetup
 import io.github.shoalapps.shoal.data.UpdateWorker
 import io.github.shoalapps.shoal.widget.ShoalWidgetReceiver
 import io.github.shoalapps.shoal.widget.UpdateTile
@@ -76,6 +78,12 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
     var methodKey by remember { mutableIntStateOf(0) }
     val shizuku = remember(Graph.methodVersion, methodKey) { Installer.shizukuState(context) }
     val canAddWidget = remember { AppWidgetManager.getInstance(context).isRequestPinAppWidgetSupported }
+    var saved by remember { mutableStateOf<Boolean?>(null) }
+    var opened by remember { mutableStateOf<SavedSetup?>(null) }
+    var unknownFile by remember { mutableStateOf(false) }
+    val save = rememberSetupSaver { saved = it }
+    val openSetup = rememberSetupOpener { opened = it; unknownFile = it == null }
+    opened?.let { SetupBackDialog(it) { opened = null } }
     fun open(url: String) = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 
     Scaffold(topBar = { TopAppBar(title = { Text("Settings") }, navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } }) }) { pad ->
@@ -148,6 +156,17 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                     }
                 }
                 row { sh -> IconChoices(sh) }
+            }
+            group("New phone") {
+                row { sh ->
+                    val body = when (saved) {
+                        true -> "Saved"
+                        false -> "Couldn't save the file"
+                        null -> "Your apps and settings, in a file to open on another phone. Your accounts aren't in it."
+                    }
+                    Link("Save your setup", body, sh) { save() }
+                }
+                row { sh -> Link("Bring back your setup", if (unknownFile) "That isn't a file saved by Cuttle Apps" else "From a file saved on another phone", sh) { openSetup() } }
             }
             group("About") {
                 if (io.github.shoalapps.shoal.Telemetry.available) row { sh -> Toggle("Send error reports", "Anonymous crash and error reports help fix bugs. Never your accounts or history.", io.github.shoalapps.shoal.Telemetry.enabled, sh) { v -> io.github.shoalapps.shoal.Telemetry.setEnabled(context, v) } }
