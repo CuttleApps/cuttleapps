@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.selected
@@ -89,6 +90,17 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
     val postponed by Graph.store.postponed.collectAsState()
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val size = Graph.downloadSize(app)?.takeIf { !busy }?.let { Formatter.formatShortFileSize(context, it) }
+    // With large text the button would leave the words beside it no room.
+    val below = largeText()
+    val action: @Composable (Modifier) -> Unit = { place ->
+        when {
+            busy -> Unit
+            state.installed == null -> Button(onClick = onInstall, place, enabled = state.latest != null) { Text("Install") }
+            state.updateAvailable && !held -> Button(onClick = onInstall, place) { Text("Update") }
+            app == Catalog.manager -> FilledTonalButton(onClick = onOpen, place, shape = RoundedCornerShape(14.dp)) { Text("What's new") }
+            else -> FilledTonalButton(onClick = { launch(context, app) }, place, shape = RoundedCornerShape(14.dp)) { Text("Open") }
+        }
+    }
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -122,14 +134,9 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
                     if (state.updateAvailable && !held && !busy && postponed[app.packageName]?.first == state.latest?.build) Text("Updates by itself once you're not using it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     if (held) Text("Keeping this version", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 }
-                when {
-                    busy -> Unit
-                    state.installed == null -> Button(onClick = onInstall, enabled = state.latest != null) { Text("Install") }
-                    state.updateAvailable && !held -> Button(onClick = onInstall) { Text("Update") }
-                    app == Catalog.manager -> FilledTonalButton(onClick = onOpen, shape = RoundedCornerShape(14.dp)) { Text("What's new") }
-                    else -> FilledTonalButton(onClick = { launch(context, app) }, shape = RoundedCornerShape(14.dp)) { Text("Open") }
-                }
+                if (!below) action(Modifier)
             }
+            if (below) action(Modifier.fillMaxWidth().padding(top = 10.dp))
             // What the update brings, before deciding on it. The rest is on its page.
             val latest = state.latest
             if (state.updateAvailable && latest != null && !held) {
@@ -144,6 +151,10 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
         }
     }
 }
+
+/** Whether Android's text size is set so high that things side by side need to go under each other. */
+@Composable
+internal fun largeText() = LocalDensity.current.fontScale >= 1.4f
 
 internal fun launch(context: Context, app: ShoalApp) {
     context.packageManager.getLaunchIntentForPackage(app.packageName)?.let { context.startActivity(it) }

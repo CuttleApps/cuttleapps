@@ -73,6 +73,12 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
     val scope = rememberCoroutineScope()
     val card by animateColorAsState(if (problem != null) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.primaryContainer, label = "card")
     val words = if (problem != null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onPrimaryContainer
+    val below = largeText()
+    val check = @Composable {
+        TextButton(onClick = { scope.launch { Graph.check() } }, enabled = !Graph.checking, colors = ButtonDefaults.textButtonColors(contentColor = words, disabledContentColor = words.copy(alpha = .6f))) {
+            Text(if (Graph.checking) "Checking…" else if (problem != null) "Try again" else "Check now")
+        }
+    }
     Surface(shape = RoundedCornerShape(28.dp), color = card, contentColor = words, modifier = Modifier.fillMaxWidth()) {
         Column {
             Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -88,10 +94,9 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
                     line?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp)) }
                     LastChecked(Graph.lastCheck)
                 }
-                if (ready < 2) TextButton(onClick = { scope.launch { Graph.check() } }, enabled = !Graph.checking, colors = ButtonDefaults.textButtonColors(contentColor = words, disabledContentColor = words.copy(alpha = .6f))) {
-                    Text(if (Graph.checking) "Checking…" else if (problem != null) "Try again" else "Check now")
-                }
+                if (ready < 2 && !below) check()
             }
+            if (ready < 2 && below) Row(Modifier.padding(horizontal = 8.dp)) { check() }
             if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
             Sea(card, shoal, onFish)
         }
