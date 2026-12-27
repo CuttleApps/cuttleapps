@@ -48,6 +48,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -92,13 +95,18 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
     val size = Graph.downloadSize(app)?.takeIf { !busy }?.let { Formatter.formatShortFileSize(context, it) }
     // With large text the button would leave the words beside it no room.
     val below = largeText()
+    // Several rows have the same button, so to a screen reader it also says which app it's for.
+    @Composable fun Modifier.saying(label: String): Modifier {
+        val words = "${AppLanguage.text(label)}, ${app.name}"
+        return semantics { contentDescription = words }
+    }
     val action: @Composable (Modifier) -> Unit = { place ->
         when {
             busy -> Unit
-            state.installed == null -> Button(onClick = onInstall, place, enabled = state.latest != null) { Text("Install") }
-            state.updateAvailable && !held -> Button(onClick = onInstall, place) { Text("Update") }
-            app == Catalog.manager -> FilledTonalButton(onClick = onOpen, place, shape = RoundedCornerShape(14.dp)) { Text("What's new") }
-            else -> FilledTonalButton(onClick = { launch(context, app) }, place, shape = RoundedCornerShape(14.dp)) { Text("Open") }
+            state.installed == null -> Button(onClick = onInstall, place.saying("Install"), enabled = state.latest != null) { Text("Install") }
+            state.updateAvailable && !held -> Button(onClick = onInstall, place.saying("Update")) { Text("Update") }
+            app == Catalog.manager -> FilledTonalButton(onClick = onOpen, place.saying("What's new"), shape = RoundedCornerShape(14.dp)) { Text("What's new") }
+            else -> FilledTonalButton(onClick = { launch(context, app) }, place.saying("Open"), shape = RoundedCornerShape(14.dp)) { Text("Open") }
         }
     }
     Surface(
@@ -188,7 +196,8 @@ internal fun InstallMessage(state: AppState, onInstall: () -> Unit, modifier: Mo
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val message = state.message ?: return
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    // Read out when it comes up, since the finger may be anywhere by then.
+    Row(modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
         Text(message, style = MaterialTheme.typography.bodySmall, color = if (state.messageKind == AppState.MessageKind.INFO) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
         when (state.messageKind) {
             AppState.MessageKind.INSTALL -> TextButton(onClick = onInstall) { Text("Try again") }

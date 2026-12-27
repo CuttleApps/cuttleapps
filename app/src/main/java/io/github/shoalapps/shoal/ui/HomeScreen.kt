@@ -39,6 +39,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.stateDescription
+import io.github.shoalapps.shoal.AppLanguage
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -156,7 +158,8 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                 TopAppBar(
                     title = { Text("Cuttle Apps", fontWeight = FontWeight.Bold) },
                     actions = {
-                        IconButton(onClick = onChanges) {
+                        val news = AppLanguage.text("There's something new")
+                        IconButton(onClick = onChanges, modifier = if (unseen) Modifier.semantics { stateDescription = news } else Modifier) {
                             BadgedBox(badge = { if (unseen) Badge() }) { Icon(Icons.Rounded.AutoAwesome, "What's new") }
                         }
                         IconButton(onClick = onAccounts) { Icon(Icons.Rounded.AccountCircle, "Accounts") }

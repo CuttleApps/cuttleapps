@@ -326,5 +326,6 @@
   "Your settings are back": "設定が復元されました",
   "You had these apps too:": "以前は次のアプリもありました：",
   "Fewer notifications": "通知を減らす",
-  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "待機中のアップデートの通知は1日1回まで。自動でインストールされたものは音を鳴らしません。"
+  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "待機中のアップデートの通知は1日1回まで。自動でインストールされたものは音を鳴らしません。",
+  "There's something new": "新しい内容があります"
 }

@@ -628,6 +628,10 @@ def main():
         shot("carried_on")
         if carried_on >= reached:
             break
+        # A build of CuttleTube that came out meanwhile is another download. GitHub's list of them can be a few minutes behind.
+        end = time.time() + 240
+        while not attempt and newest_tube() == newest and time.time() < end:
+            time.sleep(15)
         if attempt or newest_tube() == newest:
             fail("the download started again from nothing")
         # A new build is a different file, which rightly starts from nothing.
@@ -967,6 +971,7 @@ def downloads():
     crashes()
     skies()
     readers()
+    names()
     note("Everything worked")
 
 
@@ -991,6 +996,56 @@ def skies():
     shell("cmd uimode night no")
     shell(f"cmd alarm set-timezone {zone}")
     crashes()
+
+
+def nameless(screen, seen):
+    """Adds to [seen] what can be tapped on this screen but has no words for a screen reader, and what's hard to hit."""
+    shell("uiautomator dump /sdcard/ui.xml", timeout=40)
+    try:
+        root = ET.fromstring(shell("cat /sdcard/ui.xml").strip())
+    except ET.ParseError:
+        fail(f"couldn't read what's on {screen}")
+    dp = int(re.findall(r"\d+", shell("wm density"))[-1]) / 160
+    tall = int(re.findall(r"\d+", shell("wm size"))[-1])
+    looked = 0
+    for node in root.iter("node"):
+        if node.get("package") != PKG or "true" not in (node.get("clickable"), node.get("checkable"), node.get("long-clickable")):
+            continue
+        looked += 1
+        left, top, right, bottom = (int(n) for n in re.findall(r"-?\d+", node.get("bounds")))
+        words = [w for n in node.iter("node") for w in (n.get("text"), n.get("content-desc")) if w]
+        where = f"{screen}: {node.get('class').split('.')[-1]} at {left},{top} {right - left}x{bottom - top}"
+        small = min(right - left, bottom - top) < 47 * dp
+        # Something half scrolled away looks smaller than it is, and its words may be out of sight.
+        if small and (top < 300 or bottom > tall - 200):
+            continue
+        if not words:
+            seen["nameless"].append(where)
+        elif small:
+            seen["small"].append(f"{where}, {words[0]}, {(right - left) / dp:.0f}x{(bottom - top) / dp:.0f} dp")
+    if not looked:
+        fail(f"nothing to tap on {screen}")
+
+
+def names():
+    """Goes through the screens the way TalkBack would, looking for what it couldn't read out."""
+    seen = {"nameless": [], "small": []}
+    for screen, link, pages in ("home", None, 2), ("app", f"app/{TUBE}", 4), ("accounts", "accounts", 3), ("history", "history", 1), ("changes", "changes", 2), ("checkup", "checkup", 2), ("settings", None, 7):
+        shell(f"am force-stop {PKG}")
+        open_app(*(["-a android.intent.action.VIEW", f"-d shoal://{link}"] if link else []))
+        if screen == "settings":
+            tap(wait("the settings button", lambda: find("Settings")))
+        time.sleep(3)
+        for page in range(pages):
+            nameless(f"{screen} {page + 1}", seen)
+            shell("input swipe 540 1800 540 700 500")
+            time.sleep(1)
+    for problem in dict.fromkeys(seen["small"]):
+        note(f"Small: {problem}")
+    for problem in dict.fromkeys(seen["nameless"]):
+        note(f"Nameless: {problem}")
+    if seen["nameless"]:
+        fail("some buttons have no name for a screen reader")
 
 
 def readers():
