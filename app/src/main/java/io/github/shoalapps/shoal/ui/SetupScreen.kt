@@ -126,6 +126,15 @@ fun SetupScreen(onDone: () -> Unit) {
     var picked by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val picks = offered.filter { it.packageName in picked }
     val download = rememberDownloader()
+    var broughtBack by rememberSaveable { mutableStateOf(false) }
+    var unknownFile by remember { mutableStateOf(false) }
+    val openSetup = rememberSetupOpener { setup ->
+        unknownFile = setup == null
+        if (setup != null) {
+            broughtBack = true
+            picked = missingFrom(context, setup).map { it.packageName }
+        }
+    }
     LaunchedEffect(Unit) { Graph.checkIfStale() }
     val allowed = listOf(context.packageManager.canRequestPackageInstalls(), battery(context, context.packageName), notificationsAllowed(context))
     Scaffold { padding ->
@@ -136,6 +145,15 @@ fun SetupScreen(onDone: () -> Unit) {
             Column(Modifier.widthIn(max = 620.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Set up Cuttle Apps", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                 FishBar(progress = allowed.count { it } / allowed.size.toFloat(), behind = MaterialTheme.colorScheme.background)
+                Step(
+                    "Coming from another phone?",
+                    when {
+                        broughtBack -> "Your settings are back, and the apps you had are picked."
+                        unknownFile -> "That isn't a file saved by Cuttle Apps"
+                        else -> "Save your setup in Cuttle Apps' settings there, then open the file here."
+                    },
+                    broughtBack, "Choose the file", openSetup,
+                )
                 if (offered.isNotEmpty()) Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(vertical = 16.dp)) {
                         Text("Pick your apps", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

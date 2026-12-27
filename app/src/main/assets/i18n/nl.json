@@ -359,5 +359,19 @@
   "Only while charging": "Alleen tijdens het opladen",
   "For updates that go in by themselves. The ones you start don't wait.": "Voor updates die vanzelf worden geïnstalleerd. Updates die jij start, wachten niet.",
   "Updates wait for the charger": "Updates wachten op de oplader",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps is ingesteld om alleen tijdens het opladen vanzelf bij te werken."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps is ingesteld om alleen tijdens het opladen vanzelf bij te werken.",
+  "New phone": "Nieuwe telefoon",
+  "Save your setup": "Je configuratie opslaan",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "Je apps en instellingen, in een bestand om op een andere telefoon te openen. Je accounts zitten er niet in.",
+  "Saved": "Opgeslagen",
+  "Couldn't save the file": "Kan het bestand niet opslaan",
+  "Bring back your setup": "Je configuratie terugzetten",
+  "From a file saved on another phone": "Uit een bestand van een andere telefoon",
+  "That isn't a file saved by Cuttle Apps": "Dit bestand is niet van Cuttle Apps",
+  "Coming from another phone?": "Kom je van een andere telefoon?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Sla daar je configuratie op in de instellingen van Cuttle Apps en open het bestand dan hier.",
+  "Your settings are back, and the apps you had are picked.": "Je instellingen zijn terug, en de apps die je had zijn gekozen.",
+  "Choose the file": "Bestand kiezen",
+  "Your settings are back": "Je instellingen zijn terug",
+  "You had these apps too:": "Deze apps had je ook:"
 }

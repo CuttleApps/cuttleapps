@@ -383,5 +383,19 @@
   "Only while charging": "Only while charging",
   "For updates that go in by themselves. The ones you start don't wait.": "For updates that go in by themselves. The ones you start don't wait.",
   "Updates wait for the charger": "Updates wait for the charger",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps is set to update by itself only while charging."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps is set to update by itself only while charging.",
+  "New phone": "New phone",
+  "Save your setup": "Save your setup",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.",
+  "Saved": "Saved",
+  "Couldn't save the file": "Couldn't save the file",
+  "Bring back your setup": "Bring back your setup",
+  "From a file saved on another phone": "From a file saved on another phone",
+  "That isn't a file saved by Cuttle Apps": "That isn't a file saved by Cuttle Apps",
+  "Coming from another phone?": "Coming from another phone?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Save your setup in Cuttle Apps' settings there, then open the file here.",
+  "Your settings are back, and the apps you had are picked.": "Your settings are back, and the apps you had are picked.",
+  "Choose the file": "Choose the file",
+  "Your settings are back": "Your settings are back",
+  "You had these apps too:": "You had these apps too:"
 }

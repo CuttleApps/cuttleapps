@@ -310,5 +310,19 @@
   "Only while charging": "Только во время зарядки",
   "For updates that go in by themselves. The ones you start don't wait.": "Для обновлений, которые ставятся сами. Запущенные вами не ждут.",
   "Updates wait for the charger": "Обновления ждут зарядки",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps настроено обновлять само только во время зарядки."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps настроено обновлять само только во время зарядки.",
+  "New phone": "Новый телефон",
+  "Save your setup": "Сохранить настройки в файл",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "Ваши приложения и настройки в файле, который можно открыть на другом телефоне. Аккаунтов в нём нет.",
+  "Saved": "Сохранено",
+  "Couldn't save the file": "Не удалось сохранить файл",
+  "Bring back your setup": "Вернуть настройки из файла",
+  "From a file saved on another phone": "Из файла, сохранённого на другом телефоне",
+  "That isn't a file saved by Cuttle Apps": "Это не файл Cuttle Apps",
+  "Coming from another phone?": "Переходите с другого телефона?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Сохраните там файл в настройках Cuttle Apps, а затем откройте его здесь.",
+  "Your settings are back, and the apps you had are picked.": "Ваши настройки вернулись, а прежние приложения выбраны.",
+  "Choose the file": "Выбрать файл",
+  "Your settings are back": "Ваши настройки вернулись",
+  "You had these apps too:": "У вас были и эти приложения:"
 }

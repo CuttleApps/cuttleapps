@@ -310,5 +310,19 @@
   "Only while charging": "充電中のみ",
   "For updates that go in by themselves. The ones you start don't wait.": "自動でインストールされる更新が対象です。自分で始めた更新は待ちません。",
   "Updates wait for the charger": "更新は充電を待っています",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps は充電中だけ自動で更新する設定です。"
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps は充電中だけ自動で更新する設定です。",
+  "New phone": "新しいスマートフォン",
+  "Save your setup": "設定をファイルに保存",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "アプリと設定を、別のスマートフォンで開けるファイルに保存します。アカウントは含まれません。",
+  "Saved": "保存しました",
+  "Couldn't save the file": "ファイルを保存できませんでした",
+  "Bring back your setup": "設定をファイルから復元",
+  "From a file saved on another phone": "別のスマートフォンで保存したファイルから",
+  "That isn't a file saved by Cuttle Apps": "Cuttle Apps で保存したファイルではありません",
+  "Coming from another phone?": "別のスマートフォンから移行しますか？",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "以前のスマートフォンの Cuttle Apps の設定でファイルに保存し、ここで開いてください。",
+  "Your settings are back, and the apps you had are picked.": "設定が復元され、以前のアプリが選択されました。",
+  "Choose the file": "ファイルを選択",
+  "Your settings are back": "設定が復元されました",
+  "You had these apps too:": "以前は次のアプリもありました："
 }

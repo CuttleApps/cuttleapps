@@ -310,5 +310,19 @@
   "Only while charging": "Bara under laddning",
   "For updates that go in by themselves. The ones you start don't wait.": "För uppdateringar som installeras av sig själva. De du startar väntar inte.",
   "Updates wait for the charger": "Uppdateringar väntar på laddaren",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps är inställt på att bara uppdatera av sig själv under laddning."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps är inställt på att bara uppdatera av sig själv under laddning.",
+  "New phone": "Ny telefon",
+  "Save your setup": "Spara dina val",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "Dina appar och inställningar i en fil att öppna på en annan telefon. Dina konton är inte med.",
+  "Saved": "Sparat",
+  "Couldn't save the file": "Det gick inte att spara filen",
+  "Bring back your setup": "Hämta tillbaka dina val",
+  "From a file saved on another phone": "Från en fil som sparats på en annan telefon",
+  "That isn't a file saved by Cuttle Apps": "Den filen kommer inte från Cuttle Apps",
+  "Coming from another phone?": "Kommer du från en annan telefon?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "Spara dina val i Cuttle Apps inställningar där och öppna sedan filen här.",
+  "Your settings are back, and the apps you had are picked.": "Dina inställningar är tillbaka och apparna du hade är valda.",
+  "Choose the file": "Välj filen",
+  "Your settings are back": "Dina inställningar är tillbaka",
+  "You had these apps too:": "Du hade de här apparna också:"
 }

@@ -310,5 +310,19 @@
   "Only while charging": "충전 중에만",
   "For updates that go in by themselves. The ones you start don't wait.": "자동으로 설치되는 업데이트에 적용됩니다. 직접 시작한 업데이트는 기다리지 않습니다.",
   "Updates wait for the charger": "업데이트가 충전을 기다립니다",
-  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps는 충전 중에만 자동으로 업데이트하도록 설정되어 있습니다."
+  "Cuttle Apps is set to update by itself only while charging.": "Cuttle Apps는 충전 중에만 자동으로 업데이트하도록 설정되어 있습니다.",
+  "New phone": "새 휴대전화",
+  "Save your setup": "설정을 파일로 저장",
+  "Your apps and settings, in a file to open on another phone. Your accounts aren't in it.": "앱과 설정을 다른 휴대전화에서 열 수 있는 파일로 저장합니다. 계정은 포함되지 않습니다.",
+  "Saved": "저장됨",
+  "Couldn't save the file": "파일을 저장할 수 없습니다",
+  "Bring back your setup": "파일에서 설정 복원",
+  "From a file saved on another phone": "다른 휴대전화에서 저장한 파일에서",
+  "That isn't a file saved by Cuttle Apps": "Cuttle Apps에서 저장한 파일이 아닙니다",
+  "Coming from another phone?": "다른 휴대전화에서 옮겨 오시나요?",
+  "Save your setup in Cuttle Apps' settings there, then open the file here.": "이전 휴대전화의 Cuttle Apps 설정에서 파일로 저장한 다음 여기에서 여세요.",
+  "Your settings are back, and the apps you had are picked.": "설정이 복원되었고 이전에 쓰던 앱이 선택되었습니다.",
+  "Choose the file": "파일 선택",
+  "Your settings are back": "설정이 복원되었습니다",
+  "You had these apps too:": "다음 앱도 있었습니다:"
 }
