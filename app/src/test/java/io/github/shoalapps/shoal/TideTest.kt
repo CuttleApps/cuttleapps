@@ -1,10 +1,12 @@
 package io.github.shoalapps.shoal
 
+import androidx.compose.ui.graphics.Color
 import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.ui.Swimmer
 import io.github.shoalapps.shoal.ui.followerStart
 import io.github.shoalapps.shoal.ui.lapOf
 import io.github.shoalapps.shoal.ui.leapOf
+import io.github.shoalapps.shoal.ui.seen
 import io.github.shoalapps.shoal.ui.shoalOf
 import io.github.shoalapps.shoal.ui.swimAt
 import io.github.shoalapps.shoal.ui.tideTitle
@@ -13,6 +15,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TideTest {
+    @Test fun theCuttlefishStandsOutFromTheSea() {
+        // Android 15's own colours, as they are and with medium contrast.
+        assertEquals(Color(0xFF485D92), seen(Color(0xFF485D92), Color(0xFFD9E2FF), Color(0xFF2E4578)))
+        assertEquals(Color.White, seen(Color(0xFF2A4174), Color(0xFF5E73A9), Color.White))
+    }
+
     private fun title(problem: String? = null, ready: Int = 0, checking: Boolean = false, before: Boolean = true, current: Boolean = true) = tideTitle(problem, ready, checking, before, current)
 
     @Test fun saysHowThingsStand() {
