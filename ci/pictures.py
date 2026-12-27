@@ -21,16 +21,16 @@ taken = 0
 
 # A made-up student's notes, which link to each other for the graph.
 VAULT = {
-    "Science revision": "---\npinned: true\ncolour: blue\n---\n# Science revision\n\n- [x] [[Cells]]\n- [x] [[Photosynthesis]]\n- [ ] [[Forces]]\n- [ ] [[The water cycle]]\n\nTest on **Friday**. #science\n",
-    "Photosynthesis": "---\ncolour: green\n---\n# Photosynthesis\n\nPlants make their own food from **light**, water and carbon dioxide. It happens in the chloroplasts of their [[Cells]].\n\n> Carbon dioxide + water → glucose + oxygen\n\n## What speeds it up\n\n- More light\n- More carbon dioxide\n- Warmth, up to a point\n\n## To do\n\n- [x] Draw a leaf\n- [ ] Learn the equation\n- [ ] Ask about limiting factors\n\nSee also [[The water cycle]]. #science\n",
-    "Cells": "# Cells\n\nPlant cells have a wall, a vacuole and chloroplasts. Animal cells don't.\n\nUsed in [[Photosynthesis]]. #science\n",
-    "Forces": "# Forces\n\nForce = mass × acceleration. Measured in newtons. #science\n\nSee [[Rocket project]].\n",
-    "The water cycle": "# The water cycle\n\n1. Evaporation\n2. Condensation\n3. Rain\n4. Back to the [[Coral reefs|sea]]\n\n#geography\n",
-    "Coral reefs": "# Coral reefs\n\nHome to a quarter of all sea life, on less than 1% of the sea floor.\n\nPart of [[Sea project]]. #geography\n",
-    "Cuttlefish": "---\ncolour: purple\n---\n# Cuttlefish\n\n- Three hearts\n- Blue-green blood\n- Change colour in under a second\n\nFor the [[Sea project]].\n",
-    "Sea project": "---\npinned: true\ncolour: teal\n---\n# Sea project\n\n- [x] Pick an animal: [[Cuttlefish]]\n- [x] Read about [[Coral reefs]]\n- [ ] Make the poster\n- [ ] Practise the talk\n",
-    "Rocket project": "# Rocket project\n\nA bottle, a cork and a bicycle pump. How does the angle change how far it goes?\n\n[[Forces]]\n",
-    "Shopping": "---\ncolour: yellow\n---\n# Shopping\n\n- [x] Milk\n- [ ] Bread\n- [ ] Felt-tip pens\n- [ ] Card for the poster\n",
+    "Science revision": "---\npinned: true\ncolour: blue\n---\n- [x] [[Cells]]\n- [x] [[Photosynthesis]]\n- [ ] [[Forces]]\n- [ ] [[The water cycle]]\n\nTest on **Friday**. #science\n",
+    "Photosynthesis": "---\ncolour: green\n---\nPlants make their own food from **light**, water and carbon dioxide. It happens in the chloroplasts of their [[Cells]].\n\n> Carbon dioxide + water → glucose + oxygen\n\n## What speeds it up\n\n- More light\n- More carbon dioxide\n- Warmth, up to a point\n\n## To do\n\n- [x] Draw a leaf\n- [ ] Learn the equation\n- [ ] Ask about limiting factors\n\nSee also [[The water cycle]]. #science\n",
+    "Cells": "Plant cells have a wall, a vacuole and chloroplasts. Animal cells don't.\n\nUsed in [[Photosynthesis]]. #science\n",
+    "Forces": "Force = mass × acceleration. Measured in newtons. #science\n\nSee [[Rocket project]].\n",
+    "The water cycle": "1. Evaporation\n2. Condensation\n3. Rain\n4. Back to the [[Coral reefs|sea]]\n\n#geography\n",
+    "Coral reefs": "Home to a quarter of all sea life, on less than 1% of the sea floor.\n\nPart of [[Sea project]]. #geography\n",
+    "Cuttlefish": "---\ncolour: purple\n---\n- Three hearts\n- Blue-green blood\n- Change colour in under a second\n\nFor the [[Sea project]].\n",
+    "Sea project": "---\npinned: true\ncolour: teal\n---\n- [x] Pick an animal: [[Cuttlefish]]\n- [x] Read about [[Coral reefs]]\n- [ ] Make the poster\n- [ ] Practise the talk\n",
+    "Rocket project": "A bottle, a cork and a bicycle pump. How does the angle change how far it goes?\n\n[[Forces]]\n",
+    "Shopping": "---\ncolour: yellow\n---\n- [x] Milk\n- [ ] Bread\n- [ ] Felt-tip pens\n- [ ] Card for the poster\n",
 }
 
 
@@ -124,7 +124,8 @@ def notes():
     launch(NOTES)
     clear_away("Skip", "No thanks", "Let's dive in", "Done")
     shot("notes")
-    tap("Photosynthesis")
+    # The first of these is a box to tick on another card.
+    tap("Photosynthesis", last=True)
     shot("note")
     launch(NOTES)
     tap("Graph", last=True)
@@ -150,10 +151,11 @@ def feed():
     tap("RSS")
     for address in "https://www.nasa.gov/feed/", "https://apod.nasa.gov/apod.rss", "https://www.sciencedaily.com/rss/top/science.xml":
         if tap("Website or feed address"):
+            shell("input keyevent " + "67 " * 80 + "112 " * 80)
             write(address)
             tap("Add feed")
-            time.sleep(6)
-    shot("rss_feeds")
+            time.sleep(12)
+            shot("rss_feeds")
     if tap("Find podcasts") and tap("Podcast name"):
         write("nasa")
         tap("Search", last=True)
@@ -167,19 +169,10 @@ def feed():
         shell(f"input tap {article[1]} {article[2]}")
         time.sleep(8)
         shot("article")
-    launch(FEED, f"-a android.intent.action.VIEW -d https://bsky.app/profile/nasa.gov {FEED}")
-    time.sleep(8)
-    shot("profile")
     launch(FEED)
-    tap("Lemmy")
-    time.sleep(8)
-    shot("lemmy")
     tap("All")
     time.sleep(8)
     shot("all")
-    tap("Search", last=True)
-    time.sleep(5)
-    shot("search")
 
 
 if __name__ == "__main__":
@@ -189,9 +182,11 @@ if __name__ == "__main__":
     adb("wait-for-device")
     # The clock and full bars that pictures of apps always have.
     shell("settings put global sysui_demo_allowed 1")
-    for command in "enter", "clock -e hhmm 1000", "network -e wifi show -e level 4 -e fully true", "network -e mobile show -e level 4 -e datatype none", "battery -e level 100 -e plugged false", "notifications -e visible false":
+    for command in "enter", "clock -e hhmm 1000", "network -e wifi show -e level 4 -e fully true", "network -e mobile hide", "battery -e level 100 -e plugged false", "notifications -e visible false":
         shell(f"am broadcast -a com.android.systemui.demo -e command {command}")
     shell("cmd uimode night no")
+    # Typing here doesn't need the keyboard on screen.
+    shell("settings put secure show_ime_with_hard_keyboard 0")
     for pkg, apk, pictures in (NOTES, "CuttleNotes.apk", notes), (FEED, "CuttleFeed.apk", feed):
         note(adb("install", f"latest/{apk}"))
         shell(f"pm grant {pkg} android.permission.POST_NOTIFICATIONS")
