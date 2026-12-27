@@ -315,7 +315,8 @@ object Graph {
         set(app) { it.copy(latest = release, progress = 0f, download = null, message = null) }
         val downloaded = try {
             val allowed = if (mobileData) NetworkPolicy::allowed else NetworkPolicy::downloadsAllowed
-            Result.success(Releases.download(http, release, this.app.cacheDir, allowed, onCall = { download.call = it }) { p ->
+            Result.success(Releases.download(http, release, this.app.cacheDir, allowed, onCall = { download.call = it },
+                onRetry = { e, done -> android.util.Log.i("CuttleApps", "${app.name}'s download goes on from $done bytes after: $e") }) { p ->
                 set(app) { it.copy(progress = p.fraction, download = p) }
             })
         } catch (e: Exception) {

@@ -2,5 +2,9 @@
   {
     "title": "New pictures of the apps",
     "body": "Each app's page shows how it looks today, and CuttleFeed has four pictures instead of one."
+  },
+  {
+    "title": "Downloads that don't get stuck",
+    "body": "When a connection slows to a trickle, the download carries on over a new one."
   }
 ]

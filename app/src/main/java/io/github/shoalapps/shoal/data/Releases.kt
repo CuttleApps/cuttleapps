@@ -221,6 +221,7 @@ object Releases {
         onCall: (okhttp3.Call) -> Unit = {},
         retryDelay: Long = 2_000,
         patience: Long = 20_000,
+        onRetry: (Exception, Long) -> Unit = { _, _ -> },
         onProgress: (Progress) -> Unit): File = withContext(Dispatchers.IO) {
         val out = File(dir, "${release.app.packageName}-${release.build}.apk")
         if (out.isFile && verified(out)) return@withContext out
@@ -239,7 +240,7 @@ object Releases {
         while (true) {
             val before = part.file.length()
             try {
-                fetch(impatient, urls, part, allowDownload, onCall, onProgress)
+                fetch(impatient, urls, part, allowDownload, patience, onCall, onProgress)
                 break
             } catch (e: Exception) {
                 // Only a transfer that can be carried on leaves anything behind.
@@ -248,6 +249,7 @@ object Releases {
                 if (!part.resumable || e !is java.io.IOException && e !is Paused) throw e
                 failures = if (part.file.length() > before) 1 else failures + 1
                 if (failures > MAX_FAILURES) throw e
+                onRetry(e, part.file.length())
                 // The next try gets a connection of its own.
                 http.connectionPool.evictAll()
                 delay(retryDelay * failures)
@@ -263,6 +265,9 @@ object Releases {
     }
 
     private const val MAX_FAILURES = 4
+
+    /** Fewer bytes than this in all the time it's given, and a connection isn't worth waiting for. */
+    private const val TRICKLE = 16 * 1024
 
     /** Nothing may be downloaded now; [NetworkPolicy.whyNot] says why. */
     class Paused : IllegalStateException("Download paused")
@@ -300,7 +305,7 @@ object Releases {
     }
 
     /** One go at downloading into [part], carrying on from what it holds if the server still has that same file. */
-    private suspend fun fetch(http: OkHttpClient, urls: List<String>, part: Part, allowDownload: () -> Boolean,
+    private suspend fun fetch(http: OkHttpClient, urls: List<String>, part: Part, allowDownload: () -> Boolean, patience: Long,
         onCall: (okhttp3.Call) -> Unit, onProgress: (Progress) -> Unit) = coroutineScope {
         fun get(from: Long): okhttp3.Response {
             fun ask(url: String) = http.newCall(
@@ -337,6 +342,9 @@ object Releases {
             java.io.FileOutputStream(part.file, true).use { sink ->
                 body.byteStream().use { src ->
                     val buf = ByteArray(64 * 1024)
+                    // A few bytes now and then would keep a connection that's as good as dead going for hours.
+                    var since = System.nanoTime()
+                    var had = done
                     while (true) {
                         ensureActive()
                         if (!allowDownload()) throw Paused()
@@ -345,6 +353,11 @@ object Releases {
                         sink.write(buf, 0, n)
                         done += n
                         onProgress(Progress(done, total))
+                        if (System.nanoTime() - since > patience * 1_000_000) {
+                            if (done - had < TRICKLE && part.resumable) throw java.io.IOException("The connection slowed to a trickle")
+                            since = System.nanoTime()
+                            had = done
+                        }
                     }
                 }
             }
