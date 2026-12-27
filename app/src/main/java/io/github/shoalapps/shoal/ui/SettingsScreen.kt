@@ -65,6 +65,13 @@ import io.github.shoalapps.common.expressive.SettingsToggle
 import io.github.shoalapps.common.expressive.settingsGroup
 import io.github.shoalapps.shoal.data.Channel
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Verified
@@ -229,7 +236,7 @@ private fun ChannelChoice(selected: Channel, shapes: ListItemShapes, onSelect: (
                         selected = selected == c,
                         onClick = { onSelect(c) },
                         shape = SegmentedButtonDefaults.itemShape(i, channels.size),
-                        icon = { Icon(channelIcon(c), null, Modifier.size(SegmentedButtonDefaults.IconSize)) },
+                        icon = { if (!largeText()) Icon(channelIcon(c), null, Modifier.size(SegmentedButtonDefaults.IconSize)) },
                     ) { Text(c.label, maxLines = 1) }
                 }
             }
@@ -244,4 +251,27 @@ private fun ChannelChoice(selected: Channel, shapes: ListItemShapes, onSelect: (
 
 @Composable
 private fun Choices(title: String, body: String?, labels: List<String>, selected: Int, shapes: ListItemShapes, onSelect: (Int) -> Unit) =
-    SettingsChoices(title, body, labels, selected, shapes, onSelect)
+    if (largeText()) ChoiceList(title, body, labels, selected, shapes, onSelect)
+    else SettingsChoices(title, body, labels, selected, shapes, onSelect)
+
+/** The same choices under each other, because large text cuts them off side by side. */
+@Composable
+private fun ChoiceList(title: String, body: String?, labels: List<String>, selected: Int, shapes: ListItemShapes, onSelect: (Int) -> Unit) {
+    Surface(shape = shapes.shape, color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(vertical = 16.dp)) {
+            Text(title, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyLarge)
+            if (body != null) Text(body, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.selectableGroup().padding(top = 8.dp)) {
+                labels.forEachIndexed { i, label ->
+                    Row(
+                        Modifier.fillMaxWidth().selectable(i == selected, role = Role.RadioButton) { onSelect(i) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = i == selected, onClick = null)
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        }
+    }
+}
