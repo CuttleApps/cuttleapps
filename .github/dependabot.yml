@@ -1,4 +1,4 @@
-# Weekly library updates. Each one is built and tested by "Check updates", and merged only if it passes.
+# Weekly library updates. "Validate changes" builds and tries each one, and "Check updates" merges it only if everything passed.
 version: 2
 updates:
   - package-ecosystem: gradle
@@ -15,6 +15,10 @@ updates:
       # OkHttp 5 is a rewrite of the networking YouTube playback depends on; move to it deliberately.
       - dependency-name: "com.squareup.okhttp3:*"
         update-types: ["version-update:semver-major"]
+      # These change how everything looks: Material 1.6's alpha made the cards dark in the light theme. Move to a new one
+      # deliberately, together with shoal-common, and look at the screens first.
+      - dependency-name: "androidx.compose.material3:material3"
+      - dependency-name: "androidx.compose:compose-bom"
   - package-ecosystem: github-actions
     directory: /
     schedule:

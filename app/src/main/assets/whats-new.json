@@ -2,5 +2,9 @@
   {
     "title": "See when an app updates itself",
     "body": "With daily or weekly updates, a waiting update now says when it goes in."
+  },
+  {
+    "title": "Clear colours again",
+    "body": "The last two builds had dark, murky cards in the light theme on newer phones."
   }
 ]

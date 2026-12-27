@@ -10,6 +10,7 @@ With a word after it, only a part is tried, for other Android versions: "downloa
 download, "waits" updates an app that's in use, and "old" opens every screen and installs an app.
 """
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -1023,6 +1024,16 @@ def downloads():
     note("Everything worked")
 
 
+def brightness(x, y):
+    """How bright the screen is at this spot, from 0 to 1."""
+    raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True, timeout=60).stdout
+    wide, tall = struct.unpack("<II", raw[:8])
+    # The size, format and colour space come before the pixels.
+    start = len(raw) - wide * tall * 4 + (y * wide + x) * 4
+    red, green, blue = raw[start:start + 3]
+    return (.2126 * red + .7152 * green + .0722 * blue) / 255
+
+
 def skies():
     """The sea at different hours. Changing the time zone is enough, and doesn't upset the clock."""
     zone = shell("getprop persist.sys.timezone").strip() or "GMT"
@@ -1041,6 +1052,12 @@ def skies():
         wait("the list", lambda: find("Settings"))
         time.sleep(2)
         shot("sky_" + name)
+        # A new version of Material once turned this dark by day, which hid the cuttlefish.
+        title = wait("the card's title", lambda: next((n for n in nodes() if n[0].startswith(("All your apps", "No updates", "1 update"))), None))
+        bright = brightness(60, title[2])
+        note(f"The card at {name}: {bright:.2f}")
+        if (bright > .6) != (name in ("dawn", "noon", "dusk")):
+            fail(f"the card has the wrong colour at {name}")
     shell("cmd uimode night no")
     shell(f"cmd alarm set-timezone {zone}")
     crashes()
