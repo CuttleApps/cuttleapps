@@ -327,5 +327,10 @@
   "You had these apps too:": "以前は次のアプリもありました：",
   "Fewer notifications": "通知を減らす",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "待機中のアップデートの通知は1日1回まで。自動でインストールされたものは音を鳴らしません。",
-  "There's something new": "新しい内容があります"
+  "There's something new": "新しい内容があります",
+  "How often apps update": "アプリを更新する頻度",
+  "For updates that go in by themselves. You can always start one sooner.": "自動でインストールされる更新が対象です。いつでも先に更新できます。",
+  "Right away": "すぐに",
+  "Daily": "毎日",
+  "Weekly": "毎週"
 }

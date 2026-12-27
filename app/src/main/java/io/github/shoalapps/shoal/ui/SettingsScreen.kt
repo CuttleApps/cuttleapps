@@ -64,6 +64,7 @@ import io.github.shoalapps.common.expressive.SettingsLink
 import io.github.shoalapps.common.expressive.SettingsToggle
 import io.github.shoalapps.common.expressive.settingsGroup
 import io.github.shoalapps.shoal.data.Channel
+import io.github.shoalapps.shoal.data.Pace
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -145,6 +146,12 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                         store.updateSettings { it.copy(wifiOnly = v) }
                         UpdateWorker.schedule(context)
                     }
+                }
+                if (s.autoUpdate) row { sh ->
+                    Choices(
+                        "How often apps update", "For updates that go in by themselves. You can always start one sooner.",
+                        Pace.entries.map { it.label }, Pace.of(s.pace).ordinal, sh,
+                    ) { i -> store.updateSettings { it.copy(pace = Pace.entries[i].key) } }
                 }
                 if (s.autoUpdate) row { sh ->
                     Toggle("Only while charging", "For updates that go in by themselves. The ones you start don't wait.", s.chargingOnly, sh) { v ->

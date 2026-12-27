@@ -327,5 +327,10 @@
   "You had these apps too:": "У вас были и эти приложения:",
   "Fewer notifications": "Меньше уведомлений",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Не больше одного в день об ожидающих обновлениях и без звука для тех, что установились сами.",
-  "There's something new": "Есть новое"
+  "There's something new": "Есть новое",
+  "How often apps update": "Как часто обновлять приложения",
+  "For updates that go in by themselves. You can always start one sooner.": "Для обновлений, которые устанавливаются сами. Вы всегда можете обновить раньше.",
+  "Right away": "Сразу",
+  "Daily": "Раз в день",
+  "Weekly": "Раз в неделю"
 }

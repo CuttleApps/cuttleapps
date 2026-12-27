@@ -373,5 +373,10 @@
   "You had these apps too:": "Também tinha estas apps:",
   "Fewer notifications": "Menos notificações",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "No máximo uma por dia sobre atualizações pendentes, e sem som para as que se instalaram sozinhas.",
-  "There's something new": "Há novidades"
+  "There's something new": "Há novidades",
+  "How often apps update": "Com que frequência as apps são atualizadas",
+  "For updates that go in by themselves. You can always start one sooner.": "Para as atualizações que se instalam sozinhas. Pode sempre iniciar uma mais cedo.",
+  "Right away": "Logo",
+  "Daily": "Por dia",
+  "Weekly": "Por semana"
 }

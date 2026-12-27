@@ -327,5 +327,10 @@
   "You had these apps too:": "Şu uygulamalar da vardı:",
   "Fewer notifications": "Daha az bildirim",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Bekleyen güncellemeler için günde en fazla bir bildirim; kendiliğinden yüklenenler için ses yok.",
-  "There's something new": "Yeni bir şey var"
+  "There's something new": "Yeni bir şey var",
+  "How often apps update": "Uygulamalar ne sıklıkla güncellensin",
+  "For updates that go in by themselves. You can always start one sooner.": "Kendiliğinden yüklenen güncellemeler için. İstediğinizde daha erken başlatabilirsiniz.",
+  "Right away": "Hemen",
+  "Daily": "Günlük",
+  "Weekly": "Haftalık"
 }

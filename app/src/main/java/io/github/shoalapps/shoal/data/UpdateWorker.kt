@@ -39,12 +39,18 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         if (!NetworkPolicy.online() && runAttemptCount < 3) return Result.retry().also { log("the connection isn't ready yet") }
         if (!NetworkPolicy.allowed()) return Result.success().also { log("nothing may be downloaded now") }
         if (!Graph.check() && runAttemptCount < 3) return Result.retry().also { log("GitHub didn't answer for every app") }
-        val pending = Catalog.apps.filter { Graph.eligible(it) }
-        log("updates for ${pending.map { it.name }}")
+        val found = Catalog.apps.filter { Graph.eligible(it) }
+        log("updates for ${found.map { it.name }}")
+        if (found.isEmpty()) return Result.success()
+        val method = Installer.pick(applicationContext, s.installMethod)
+        val quiet = found.filter { method != Installer.Method.STANDARD || it != Catalog.manager && Installer.canUpdateQuietly(applicationContext, it) }
+        val pace = Pace.of(s.pace)
+        val resting = quiet.filter { pace.resting(Pace.lastChange(Graph.store.history.value, it.packageName), System.currentTimeMillis()) }
+        if (resting.isNotEmpty()) log("${resting.map { it.name }} were updated lately, and wait for the next ${pace.key} one")
+        val silent = quiet - resting.toSet()
+        val pending = found - resting.toSet()
         if (pending.isEmpty()) return Result.success()
         pending.forEach { Changelog.tryLoad(it, build(it)) }
-        val method = Installer.pick(applicationContext, s.installMethod)
-        val silent = pending.filter { method != Installer.Method.STANDARD || it != Catalog.manager && Installer.canUpdateQuietly(applicationContext, it) }
         if (!NetworkPolicy.downloadsAllowed()) {
             log("${silent.map { it.name }} can go in by themselves, but not on this connection")
             // The silent ones go in once there's Wi-Fi, so there's nothing to say about them yet.

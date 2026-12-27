@@ -400,5 +400,10 @@
   "You had these apps too:": "You had these apps too:",
   "Fewer notifications": "Fewer notifications",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "At most one a day about waiting updates, and no sound for the ones that went in by themselves.",
-  "There's something new": "There's something new"
+  "There's something new": "There's something new",
+  "How often apps update": "How often apps update",
+  "For updates that go in by themselves. You can always start one sooner.": "For updates that go in by themselves. You can always start one sooner.",
+  "Right away": "Right away",
+  "Daily": "Daily",
+  "Weekly": "Weekly"
 }

@@ -8,7 +8,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class SavedSetupTest {
-    private val old = Settings(theme = 2, dynamicColor = false, colours = "CORAL", pitchBlack = true, installMethod = "root", autoUpdate = false, wifiOnly = false, chargingOnly = true, fewerNotifications = true, channel = "beta")
+    private val old = Settings(theme = 2, dynamicColor = false, colours = "CORAL", pitchBlack = true, installMethod = "root", autoUpdate = false, wifiOnly = false, chargingOnly = true, pace = "weekly", fewerNotifications = true, channel = "beta")
 
     @Test fun settingsComeAcross() {
         val setup = SavedSetup.read(SavedSetup.of(old, listOf(Catalog.manager, Catalog.video), "OCEAN").write())!!
