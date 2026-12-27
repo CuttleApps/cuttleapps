@@ -352,8 +352,25 @@ def waits(screen_off=False):
     crashes()
 
 
+def settle():
+    """A phone that has just started is so busy that Android calls an app stuck when it's only waiting its turn."""
+    def times():
+        # user, nice, system, idle, waiting for the disk, …
+        spent = [int(n) for n in shell("head -1 /proc/stat").split()[1:]]
+        return spent[3], sum(spent)
+    end = time.time() + 120
+    while time.time() < end:
+        idle, total = times()
+        time.sleep(4)
+        idle_later, total_later = times()
+        if (idle_later - idle) / max(1, total_later - total) > .6:
+            return
+    note("The emulator is still busy after two minutes")
+
+
 def main():
     if Path("apks/debug-tests.apk").exists():
+        settle()
         install("apks/debug.apk")
         install("apks/debug-tests.apk", "-t")
         said = shell(f"am instrument -w {PKG}.debug.test/androidx.test.runner.AndroidJUnitRunner", timeout=400)
