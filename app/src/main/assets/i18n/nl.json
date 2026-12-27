@@ -376,5 +376,10 @@
   "You had these apps too:": "Deze apps had je ook:",
   "Fewer notifications": "Minder meldingen",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Hooguit één per dag over wachtende updates, en geen geluid voor updates die vanzelf zijn geïnstalleerd.",
-  "There's something new": "Er is iets nieuws"
+  "There's something new": "Er is iets nieuws",
+  "How often apps update": "Hoe vaak apps worden bijgewerkt",
+  "For updates that go in by themselves. You can always start one sooner.": "Voor updates die vanzelf worden geïnstalleerd. Je kunt er altijd eerder een starten.",
+  "Right away": "Meteen",
+  "Daily": "Dagelijks",
+  "Weekly": "Wekelijks"
 }

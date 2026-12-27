@@ -314,6 +314,46 @@ def charging():
     crashes()
 
 
+def daily():
+    """After charging(): with "Daily", an app that was just updated is left alone until tomorrow. The clock is moved to get there."""
+    adb("uninstall", NOTES)
+    install("older/Squill.apk", "-i", PKG)
+    before = build_of(NOTES)
+    shell("wm dismiss-keyguard")
+    # Settings are still open where they were left.
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    tap(wait("the settings button", lambda: find("Settings")))
+    scroll_to("Daily")
+    shell("input swipe 540 1400 540 1100 400")
+    time.sleep(1.5)
+    tap(scroll_to("Daily"))
+    shot("daily")
+    shell("input keyevent HOME")
+    shell("input keyevent SLEEP")
+    shell("settings put global auto_time 0")
+
+    def later(hours):
+        shell("logcat -c")
+        shell(f"cmd alarm set-time {(int(shell('date +%s')) + hours * 3600) * 1000}")
+        time.sleep(5)
+        # Moving the clock may start it already.
+        if "Hourly check" not in shell("logcat -d -s CuttleApps"):
+            run_jobs()
+
+    later(2)
+    wait("the update to rest", lambda: "were updated lately" in shell("logcat -d -s CuttleApps"), 120)
+    time.sleep(10)
+    if build_of(NOTES) != before:
+        fail("CuttleNotes was updated twice in a day")
+    later(24)
+    after = wait("the next day's update", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
+    note(f"CuttleNotes: {before} -> {after}, the next day")
+    shell("input keyevent WAKEUP")
+    crashes()
+
+
 def waits(screen_off=False):
     """
     An update that arrives while CuttleNotes is being used waits, as it would close it. WorkManager only runs
@@ -1171,6 +1211,7 @@ if __name__ == "__main__":
         install("apks/CuttleApps.apk")
         waits(screen_off=True)
         charging()
+        daily()
         note("Everything worked")
     else:
         {"downloads": downloads, "old": old, "all": main}[part]()

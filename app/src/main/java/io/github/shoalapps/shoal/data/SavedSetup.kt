@@ -27,6 +27,7 @@ data class SavedSetup(
         autoUpdate = settings.autoUpdate,
         wifiOnly = settings.wifiOnly,
         chargingOnly = settings.chargingOnly,
+        pace = Pace.of(settings.pace).key,
         fewerNotifications = settings.fewerNotifications,
         channel = Channel.entries.firstOrNull { it.key == settings.channel }?.key ?: now.channel,
     )

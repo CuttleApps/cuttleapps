@@ -327,5 +327,10 @@
   "You had these apps too:": "Du hade de här apparna också:",
   "Fewer notifications": "Färre aviseringar",
   "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Högst en om dagen om väntande uppdateringar, och inget ljud för dem som installerades av sig själva.",
-  "There's something new": "Det finns något nytt"
+  "There's something new": "Det finns något nytt",
+  "How often apps update": "Hur ofta appar uppdateras",
+  "For updates that go in by themselves. You can always start one sooner.": "För uppdateringar som installeras av sig själva. Du kan alltid starta en tidigare.",
+  "Right away": "Direkt",
+  "Daily": "Dagligen",
+  "Weekly": "Varje vecka"
 }

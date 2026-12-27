@@ -27,6 +27,8 @@ data class Settings(
     val wifiOnly: Boolean = true,
     /** Keeps updates that go in by themselves until the phone is plugged in. */
     val chargingOnly: Boolean = false,
+    /** How often updates go in by themselves: see [Pace]. */
+    val pace: String = "now",
     /** Tells you about waiting updates at most once a day, and makes no sound for ones that went in by themselves. */
     val fewerNotifications: Boolean = false,
     /** "stable", "beta" or "nightly": see [Channel]. */
