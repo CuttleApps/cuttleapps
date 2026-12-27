@@ -56,4 +56,15 @@ class ChangelogTest {
         assertTrue(UpdateWorker.worthTrying(9 to 0L, 9, 24 * hour))
         assertTrue(UpdateWorker.worthTrying(8 to 0L, 9, hour))
     }
+
+    @Test fun fewerNotificationsMeansOneADay() {
+        val hour = 60 * 60 * 1000L
+        val last = 1000 * hour
+        assertFalse(UpdateWorker.tooSoon(false, last, last + hour))
+        assertTrue(UpdateWorker.tooSoon(true, last, last + hour))
+        assertFalse(UpdateWorker.tooSoon(true, last, last + 24 * hour))
+        // Never told before, and a clock that was set back.
+        assertFalse(UpdateWorker.tooSoon(true, 0, last))
+        assertFalse(UpdateWorker.tooSoon(true, last, last - hour))
+    }
 }

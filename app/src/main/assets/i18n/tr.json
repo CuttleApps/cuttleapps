@@ -324,5 +324,7 @@
   "Your settings are back, and the apps you had are picked.": "Ayarların geri geldi ve eski uygulamaların seçildi.",
   "Choose the file": "Dosyayı seç",
   "Your settings are back": "Ayarların geri geldi",
-  "You had these apps too:": "Şu uygulamalar da vardı:"
+  "You had these apps too:": "Şu uygulamalar da vardı:",
+  "Fewer notifications": "Daha az bildirim",
+  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Bekleyen güncellemeler için günde en fazla bir bildirim; kendiliğinden yüklenenler için ses yok."
 }

@@ -286,6 +286,7 @@ def charging():
     shell("input swipe 540 1400 540 1100 400")
     time.sleep(1.5)
     tap(scroll_to("Only while charging"))
+    tap(scroll_to("Fewer notifications"))
     shot("only_while_charging")
     shell("input keyevent HOME")
     shell("input keyevent SLEEP")
@@ -303,6 +304,12 @@ def charging():
     run_jobs()
     after = wait("the update once it's charging", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
     note(f"CuttleNotes: {before} -> {after}, once it was charging")
+    # With fewer notifications it's still said, but silently: Android groups those as "silent".
+    said = wait("a notification about that", lambda: next((n for n in re.split(r"\n\s+NotificationRecord\(", shell("dumpsys notification --noredact"))
+                                                          if f"pkg={PKG} " in n and "Updated CuttleNotes" in n), None), 120)
+    if "groupKey=silent" not in said and "mGroupKey=silent" not in said and "g:silent" not in said:
+        note(said[:3000])
+        fail("the notification wasn't silent")
     shell("dumpsys battery reset; svc data enable; input keyevent WAKEUP")
     crashes()
 

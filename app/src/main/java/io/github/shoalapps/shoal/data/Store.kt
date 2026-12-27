@@ -27,6 +27,8 @@ data class Settings(
     val wifiOnly: Boolean = true,
     /** Keeps updates that go in by themselves until the phone is plugged in. */
     val chargingOnly: Boolean = false,
+    /** Tells you about waiting updates at most once a day, and makes no sound for ones that went in by themselves. */
+    val fewerNotifications: Boolean = false,
     /** "stable", "beta" or "nightly": see [Channel]. */
     val channel: String = "nightly",
 )
@@ -67,6 +69,11 @@ class Store(context: Context) {
     var announced: Set<String>
         get() = prefs.getStringSet("announced", emptySet()).orEmpty().toSet()
         set(value) = prefs.edit().putStringSet("announced", value).apply()
+
+    /** When you were last told about waiting updates. */
+    var lastAnnounced: Long
+        get() = prefs.getLong("lastAnnounced", 0)
+        set(value) = prefs.edit().putLong("lastAnnounced", value).apply()
 
     /** The update the background check last tried to install for an app, as its build and when. */
     fun backgroundTry(packageName: String): Pair<Int, Long>? =

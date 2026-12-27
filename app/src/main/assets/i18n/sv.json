@@ -324,5 +324,7 @@
   "Your settings are back, and the apps you had are picked.": "Dina inställningar är tillbaka och apparna du hade är valda.",
   "Choose the file": "Välj filen",
   "Your settings are back": "Dina inställningar är tillbaka",
-  "You had these apps too:": "Du hade de här apparna också:"
+  "You had these apps too:": "Du hade de här apparna också:",
+  "Fewer notifications": "Färre aviseringar",
+  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Högst en om dagen om väntande uppdateringar, och inget ljud för dem som installerades av sig själva."
 }

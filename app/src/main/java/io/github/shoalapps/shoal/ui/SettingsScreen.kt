@@ -144,6 +144,11 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                         store.updateSettings { it.copy(chargingOnly = v) }
                     }
                 }
+                if (s.autoUpdate) row { sh ->
+                    Toggle("Fewer notifications", "At most one a day about waiting updates, and no sound for the ones that went in by themselves.", s.fewerNotifications, sh) { v ->
+                        store.updateSettings { it.copy(fewerNotifications = v) }
+                    }
+                }
             }
             item(key = "app-language") { io.github.shoalapps.shoal.AppLanguage.SettingsRow() }
             group("Appearance") {

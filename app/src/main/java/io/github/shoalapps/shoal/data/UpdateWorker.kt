@@ -66,7 +66,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         if (others.size > inUse.size && method == Installer.Method.STANDARD) kotlinx.coroutines.delay(45_000)
         Graph.refreshInstalled()
         val updated = others.filter { Graph.states[it.packageName]?.updateAvailable != true }
-        if (updated.isNotEmpty()) notify(UPDATED, "Updated ${updated.joinToString { it.name }}", lines(updated, changes), "shoal://changes")
+        if (updated.isNotEmpty()) notify(UPDATED, "Updated ${updated.joinToString { it.name }}", lines(updated, changes), "shoal://changes", quiet = s.fewerNotifications)
         val failed = if (method == Installer.Method.STANDARD) emptyList() else others - updated.toSet() - inUse.toSet()
         if (failed.isNotEmpty()) notify(FAILED, "Couldn't update ${failed.joinToString { it.name }}", listOf(AppLanguage.translate("Tap to try again")), null)
         val (tooLong, patient) = inUse.partition { InUse.waitedLongEnough(Graph.store.postponed.value[it.packageName]?.second, System.currentTimeMillis()) }
@@ -97,9 +97,14 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     /** Tells you about updates that need a tap, once for each build. */
     private fun announce(apps: List<ShoalApp>) {
         val keys = apps.map { "${it.packageName}:${build(it)}" }.toSet()
+        val fewer = Graph.store.settings.value.fewerNotifications
+        val now = System.currentTimeMillis()
         val isNew = !Graph.store.announced.containsAll(keys)
+        // Left unmarked, it's still news once a day has gone by.
+        if (isNew && tooSoon(fewer, Graph.store.lastAnnounced, now)) return log("already told you about updates today")
         Graph.store.announced = keys
         if (apps.isEmpty() || !isNew) return
+        Graph.store.lastAnnounced = now
         val changes = apps.associateWith { Changelog.changes(it, Graph.states[it.packageName]?.installed, build(it)) }
         notify(
             READY, if (apps.size == 1) "${apps[0].name} has an update" else "${apps.size} app updates",
@@ -113,7 +118,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         if (apps.size == 1) changes[apps[0]].orEmpty().take(6)
         else apps.mapNotNull { app -> changes[app]?.firstOrNull()?.let { "${app.name}: $it" } }
 
-    private fun notify(id: Int, title: String, lines: List<String>, opens: String?, button: String? = null) = notify(applicationContext, id, title, lines, opens, button)
+    private fun notify(id: Int, title: String, lines: List<String>, opens: String?, button: String? = null, quiet: Boolean = false) = notify(applicationContext, id, title, lines, opens, button, quiet)
 
     companion object {
         const val CHANNEL = "updates"
@@ -128,6 +133,9 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         internal fun worthTrying(last: Pair<Int, Long>?, build: Int, now: Long): Boolean =
             last == null || last.first != build || now - last.second >= DAY
 
+        /** Whether news of waiting updates should keep until a day after the [last]. A clock that was set back doesn't hold it up. */
+        internal fun tooSoon(fewer: Boolean, last: Long, now: Long): Boolean = fewer && now - last in 0 until DAY
+
         /** Takes away the "has an update" notification once nothing is waiting. */
         fun clearReady(context: Context) = NotificationManagerCompat.from(context).cancel(READY)
 
@@ -137,7 +145,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
         fun clearQuestion(context: Context) = NotificationManagerCompat.from(context).cancel(QUESTION)
 
-        internal fun notify(ctx: Context, id: Int, title: String, lines: List<String>, opens: String?, button: String? = null) {
+        internal fun notify(ctx: Context, id: Int, title: String, lines: List<String>, opens: String?, button: String? = null, quiet: Boolean = false) {
             if (android.os.Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
             val intent = Intent(ctx, CuttleActivity::class.java)
             if (opens != null) intent.setAction(Intent.ACTION_VIEW).setData(android.net.Uri.parse(opens))
@@ -156,6 +164,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                 }
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                .setSilent(quiet)
                 .build()
             NotificationManagerCompat.from(ctx).notify(id, n)
         }

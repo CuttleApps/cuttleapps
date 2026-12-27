@@ -371,5 +371,7 @@
   "Your settings are back, and the apps you had are picked.": "Le tue impostazioni sono tornate e le app che avevi sono selezionate.",
   "Choose the file": "Scegli il file",
   "Your settings are back": "Le tue impostazioni sono tornate",
-  "You had these apps too:": "Avevi anche queste app:"
+  "You had these apps too:": "Avevi anche queste app:",
+  "Fewer notifications": "Meno notifiche",
+  "At most one a day about waiting updates, and no sound for the ones that went in by themselves.": "Al massimo una al giorno per gli aggiornamenti in attesa, e nessun suono per quelli installati da soli."
 }
