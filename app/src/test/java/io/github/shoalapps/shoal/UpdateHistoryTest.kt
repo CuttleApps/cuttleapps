@@ -3,6 +3,7 @@ package io.github.shoalapps.shoal
 import io.github.shoalapps.shoal.data.Attempt
 import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.HistoryEntry.Kind
+import io.github.shoalapps.shoal.data.ShoalApp
 import io.github.shoalapps.shoal.data.UpdateHistory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -18,6 +19,13 @@ class UpdateHistoryTest {
         assertEquals(41, e.fromBuild)
         assertEquals(42, e.toBuild)
         assertEquals(true, e.background)
+    }
+
+    @Test fun whatHappenedWhileAwayIsOneStepForEachApp() {
+        fun update(from: Int, to: Int, time: Long, background: Boolean = true, of: ShoalApp = app) = UpdateHistory.success(of, Attempt(from, to, 0, background), to, time)
+        val history = listOf(update(8, 9, 50, of = Catalog.video), update(43, 44, 40), UpdateHistory.failure(app, Attempt(42, 43, 0, true), "Cancelled", 35), update(42, 43, 30), update(41, 42, 20, background = false), update(40, 41, 10))
+        assertEquals(listOf(8 to 9, 42 to 44), UpdateHistory.away(history, 10).map { it.fromBuild to it.toBuild })
+        assertEquals(emptyList<Any>(), UpdateHistory.away(history, 50))
     }
 
     @Test fun aFirstInstallIsAnInstall() {
