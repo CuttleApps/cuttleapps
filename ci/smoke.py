@@ -1011,10 +1011,13 @@ def nameless(screen, seen):
         left, top, right, bottom = (int(n) for n in re.findall(r"-?\d+", node.get("bounds")))
         words = [w for n in node.iter("node") for w in (n.get("text"), n.get("content-desc")) if w]
         where = f"{screen}: {node.get('class').split('.')[-1]} at {left},{top} {right - left}x{bottom - top}"
+        small = min(right - left, bottom - top) < 47 * dp
+        # Something half scrolled away looks smaller than it is, and its words may be out of sight.
+        if small and (top < 300 or bottom > tall - 200):
+            continue
         if not words:
             seen["nameless"].append(where)
-        # Something half scrolled away looks smaller than it is.
-        elif (min(right - left, bottom - top) < 47 * dp) and top > 300 and bottom < tall - 200:
+        elif small:
             seen["small"].append(f"{where}, {words[0]}, {(right - left) / dp:.0f}x{(bottom - top) / dp:.0f} dp")
     if not looked:
         fail(f"nothing to tap on {screen}")
