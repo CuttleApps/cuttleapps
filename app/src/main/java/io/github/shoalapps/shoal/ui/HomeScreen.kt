@@ -62,6 +62,7 @@ import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.Installer
 import io.github.shoalapps.shoal.data.NetworkPolicy
 import io.github.shoalapps.shoal.data.ShoalApp
+import io.github.shoalapps.shoal.data.UpdateHistory
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -86,6 +87,7 @@ private sealed interface HomeItem {
     data object Tide : HomeItem { override val key = "tide" }
     data object Method : HomeItem { override val key = "method" }
     data object Notice : HomeItem { override val key = "notice" }
+    data object Away : HomeItem { override val key = "away" }
     data class Header(val title: String) : HomeItem { override val key = "header-$title" }
     data class Row(val app: ShoalApp) : HomeItem { override val key = app.packageName }
 }
@@ -123,6 +125,11 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
     // Only promised when that's known for each of them.
     val current = installed.all { stateOf(it).run { latest != null && !updateAvailable } }
     val notice = rememberNotice(method)
+    val history by Graph.store.history.collectAsState()
+    val caughtUp by Graph.store.caughtUp.collectAsState()
+    val away = remember(history, caughtUp) { UpdateHistory.away(history, caughtUp) }
+        // Not what has been uninstalled or replaced since.
+        .mapNotNull { entry -> Catalog.of(entry.packageName)?.takeIf { (stateOf(it).installed ?: 0) >= (entry.toBuild ?: 1) }?.let { it to entry } }
     val items = buildList {
         fun group(title: String, apps: List<ShoalApp>) {
             if (apps.isEmpty()) return
@@ -132,6 +139,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
         add(HomeItem.Tide)
         if (methodNeedsFixing(settings.installMethod, shizuku, method)) add(HomeItem.Method)
         if (notice != null) add(HomeItem.Notice)
+        if (away.isNotEmpty()) add(HomeItem.Away)
         group("Ready to update", ready)
         group(if (current) "Up to date" else "Installed", installed)
         group("Not installed", groups[HomeGroup.NOT_INSTALLED].orEmpty())
@@ -189,6 +197,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                     when (item) {
                         HomeItem.Method -> MethodCard(settings.installMethod, shizuku, methodKey + Graph.methodVersion) { methodKey++ }
                         HomeItem.Notice -> notice?.let { NoticeCard(it, Modifier.animateItem(), onCheckUp) }
+                        HomeItem.Away -> AwayCard(away, Modifier.animateItem(), onApp) { Graph.store.catchUp(away.maxOf { it.second.time }) }
                         HomeItem.Tide -> TideCard(
                             problem, ready.size, current, settings.wifiOnly, settings.autoUpdate, silent = method != null && method != Installer.Method.STANDARD,
                             shoal = shoalOf(Catalog.apps, installed = { stateOf(it).installed != null }, ready = { it in ready }), onFish = onApp,

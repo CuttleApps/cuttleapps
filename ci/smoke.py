@@ -310,8 +310,23 @@ def charging():
     if "groupKey=silent" not in said and "mGroupKey=silent" not in said and "g:silent" not in said:
         note(said[:3000])
         fail("the notification wasn't silent")
+    caught_up("while_you_were_away")
     shell("dumpsys battery reset; svc data enable; input keyevent WAKEUP")
     crashes()
+
+
+def caught_up(name):
+    """The home screen says what was updated by itself, until told it's been read."""
+    shell("input keyevent WAKEUP; wm dismiss-keyguard")
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    wait("what happened meanwhile", lambda: find("While you were away"))
+    if not any(re.match(r"CuttleNotes · Build \d+ → \d+", n[0]) for n in nodes()):
+        fail("it doesn't say that CuttleNotes was updated")
+    shot(name)
+    tap(find("Done"))
+    wait("it to go", lambda: not find("While you were away") and find("Settings"))
 
 
 def daily():
@@ -397,6 +412,7 @@ def waits(screen_off=False):
     after = wait("the update once it's not in use", lambda: (lambda build: build != before and build)(build_of(NOTES)), 150)
     note(f"CuttleNotes: {before} -> {after}, by itself after waiting")
     shell("svc data enable")
+    caught_up("away")
     crashes()
 
 

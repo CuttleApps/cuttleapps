@@ -71,6 +71,16 @@ object UpdateHistory {
     )
 
     /**
+     * What was updated by itself after [since], newest first: one entry for each app, from the build it
+     * had then to the one it has now.
+     */
+    fun away(entries: List<HistoryEntry>, since: Long): List<HistoryEntry> = entries
+        .filter { it.time > since && it.background && it.kind == HistoryEntry.Kind.UPDATED }
+        .groupBy { it.packageName }.values
+        .map { updates -> updates.maxBy { it.time }.copy(fromBuild = updates.minBy { it.time }.fromBuild) }
+        .sortedByDescending { it.time }
+
+    /**
      * What to do with an unfinished install when Cuttle Apps starts again, for example after Cuttle Apps
      * updated itself and Android restarted it: record it as installed once the new build is on
      * the phone, give up on it after a day, and otherwise keep waiting.

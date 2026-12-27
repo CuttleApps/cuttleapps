@@ -121,6 +121,14 @@ class Store(context: Context) {
         prefs.edit().putLong("changesSeen", published).apply()
     }
 
+    /** Up to when you've been told on the home screen what was updated by itself. Starts with the first time Cuttle Apps runs. */
+    private val _caughtUp = MutableStateFlow(prefs.getLong("caughtUp", 0).takeIf { it > 0 } ?: System.currentTimeMillis().also { prefs.edit().putLong("caughtUp", it).apply() })
+    val caughtUp: StateFlow<Long> = _caughtUp
+    fun catchUp(until: Long) {
+        _caughtUp.value = until
+        prefs.edit().putLong("caughtUp", until).apply()
+    }
+
     var lastCheck: Long
         get() = prefs.getLong("lastCheck", 0)
         set(value) = prefs.edit().putLong("lastCheck", value).apply()
