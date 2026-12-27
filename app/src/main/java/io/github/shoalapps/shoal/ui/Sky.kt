@@ -64,13 +64,15 @@ internal fun DrawScope.drawSky(sky: Sky, horizon: Float, tide: Float, colour: Co
         Brush.verticalGradient(listOf(Color.Transparent, SUNSET_RED.copy(alpha = (if (light) .5f else .4f) * sky.glow)), endY = horizon + 8.dp.toPx()),
         size = Size(size.width, size.height),
     )
-    val night = if (light) colour else Color(0xFFFFF1C9)
-    if (sky.stars > 0f) STARS.forEachIndexed { i, (x, y, r) ->
-        val twinkle = .65f + .35f * sin((tide + i * .37f) * 2 * PI.toFloat())
-        drawCircle(night.copy(alpha = .75f * sky.stars * twinkle), r.dp.toPx(), Offset(size.width * x, y.dp.toPx()))
-    }
     // It comes up out of the water and goes back into it.
     val middle = Offset(size.width * (.06f + .88f * sky.across), horizon + 4.dp.toPx() - (horizon - 11.dp.toPx()) * sin(sky.across * PI.toFloat()))
+    val night = if (light) colour else Color(0xFFFFF1C9)
+    if (sky.stars > 0f) STARS.forEachIndexed { i, (x, y, r) ->
+        val star = Offset(size.width * x, y.dp.toPx())
+        if ((star - middle).getDistance() < 13.dp.toPx()) return@forEachIndexed
+        val twinkle = .65f + .35f * sin((tide + i * .37f) * 2 * PI.toFloat())
+        drawCircle(night.copy(alpha = .75f * sky.stars * twinkle), r.dp.toPx(), star)
+    }
     if (sky.day) drawSun(middle, sky.glow, light) else drawMoon(middle, sky.moon, night, path)
 }
 
