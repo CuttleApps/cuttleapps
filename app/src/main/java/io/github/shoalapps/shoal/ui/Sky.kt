@@ -23,9 +23,9 @@ import kotlinx.coroutines.delay
 /**
  * The sky over the cuttlefish. The sun, or at night the moon, is [across] the sky from 0, rising, to 1, setting.
  * [glow] is how red the horizon is and [stars] how bright they are, both up to 1. [moon] is the moon's phase:
- * 0 is new, a half is full.
+ * 0 is new, a half is full. There are [fireworks] around the New Year, and [newYear] is the day itself.
  */
-internal data class Sky(val day: Boolean, val across: Float, val glow: Float, val stars: Float, val moon: Float)
+internal data class Sky(val day: Boolean, val across: Float, val glow: Float, val stars: Float, val moon: Float, val fireworks: Boolean = false, val newYear: Boolean = false)
 
 /**
  * The sky at a [minute] of the day. It goes by the clock alone, since knowing when the sun really rises would take
@@ -55,7 +55,16 @@ internal fun rememberSky(): State<Sky> = produceState(skyNow()) {
     }
 }
 
-private fun skyNow(): Sky = Calendar.getInstance().let { skyAt(it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE), moonPhase(it.timeInMillis)) }
+private fun skyNow(): Sky = Calendar.getInstance().let {
+    val minute = it.get(Calendar.HOUR_OF_DAY) * 60 + it.get(Calendar.MINUTE)
+    val day = it.get(Calendar.DAY_OF_YEAR)
+    // The year may have 366 days.
+    skyAt(minute, moonPhase(it.timeInMillis)).copy(fireworks = fireworksAt(day, it.getActualMaximum(Calendar.DAY_OF_YEAR), minute), newYear = day == 1)
+}
+
+/** Whether there are fireworks at a [minute] of the [day]th day of a year with [days]: on New Year's Eve and the night after. */
+internal fun fireworksAt(day: Int, days: Int, minute: Int): Boolean =
+    minute >= SUNSET && (day == days || day == 1) || minute < SUNRISE && day <= 2
 
 /** Draws [sky] down to the [horizon]. [colour] is for what has no colour of its own, and [behind] is the card's. */
 internal fun DrawScope.drawSky(sky: Sky, horizon: Float, tide: Float, colour: Color, behind: Color, path: Path) {
@@ -73,6 +82,7 @@ internal fun DrawScope.drawSky(sky: Sky, horizon: Float, tide: Float, colour: Co
         val twinkle = .65f + .35f * sin((tide + i * .37f) * 2 * PI.toFloat())
         drawCircle(night.copy(alpha = .75f * sky.stars * twinkle), r.dp.toPx(), star)
     }
+    if (sky.fireworks) FIREWORKS.forEachIndexed { i, (x, y, colour) -> drawFirework(Offset(size.width * x, y.dp.toPx()), (tide + .2f + i * .23f) % 1f, if (light) night else colour) }
     if (sky.day) drawSun(middle, sky.glow, light) else drawMoon(middle, sky.moon, night, path)
 }
 
@@ -84,6 +94,20 @@ private fun DrawScope.drawSun(middle: Offset, glow: Float, light: Boolean) {
     for (i in 0 until 8) {
         val way = Offset(cos(i * PI.toFloat() / 4), sin(i * PI.toFloat() / 4))
         drawLine(sun, middle + way * 9.dp.toPx(), middle + way * 11.dp.toPx(), 1.5f.dp.toPx(), StrokeCap.Round)
+    }
+}
+
+/** One firework around its [middle], from the bang at a [life] of 0 until it has faded at 1. */
+private fun DrawScope.drawFirework(middle: Offset, life: Float, colour: Color) {
+    // Fast at first, then slowing down and sinking.
+    val out = 1 - (1 - life) * (1 - life)
+    val reach = 15.dp.toPx() * out
+    val sunk = Offset(0f, 5.dp.toPx() * life * life)
+    val faded = colour.copy(alpha = (1.4f * (1 - life)).coerceAtMost(1f))
+    for (i in 0 until 12) {
+        val way = Offset(cos(i * PI.toFloat() / 6), sin(i * PI.toFloat() / 6)) * if (i % 2 == 0) 1f else .65f
+        drawLine(faded.copy(alpha = faded.alpha * .5f), middle + sunk + way * reach * .55f, middle + sunk + way * reach, 1.dp.toPx(), StrokeCap.Round)
+        drawCircle(faded, 1.2f.dp.toPx(), middle + sunk + way * reach)
     }
 }
 
@@ -111,6 +135,10 @@ private const val SUNSET = 19 * 60
 private const val NEW_MOON = 947_182_440_000L
 private const val MOON = 29.530588853 * 24 * 60 * 60 * 1000
 private val SUNSET_RED = Color(0xFFF26B3A)
+/** Each firework's place across, its height from the top in dp and its colour. */
+private val FIREWORKS = listOf(
+    Triple(.12f, 17f, Color(0xFFFFD166)), Triple(.31f, 13f, Color(0xFFFF8FA3)), Triple(.5f, 18f, Color(0xFF7FE7D6)), Triple(.7f, 12f, Color(0xFFFFFFFF)), Triple(.9f, 17f, Color(0xFFC7A6FF)),
+)
 /** Each star's place across, its height from the top in dp and its size in dp. */
 private val STARS = listOf(
     Triple(.05f, 9f, 1.3f), Triple(.14f, 22f, 1f), Triple(.23f, 6f, 1f), Triple(.33f, 17f, 1.5f), Triple(.42f, 5f, 1f), Triple(.52f, 13f, 1.2f),

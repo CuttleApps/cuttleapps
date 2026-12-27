@@ -93,6 +93,7 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
                     Text(tideTitle(problem, ready, Graph.checking, Graph.lastCheck > 0, everythingCurrent), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     val line = when {
                         problem != null -> null
+                        ready == 0 && sky.newYear -> "Happy New Year!"
                         ready > 1 -> if (wifiOnly) "Downloads on Wi-Fi, one tap for all of them" else "One tap for all of them"
                         ready == 1 || !autoUpdate -> null
                         silent -> "Updates install by themselves."
@@ -118,6 +119,7 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
  * update waits. Touching one of those calls [onFish].
  *
  * The sky over them follows the clock, with a sun by day and the moon in its real phase by night.
+ * At the New Year there are fireworks.
  */
 @Composable
 private fun Sea(behind: Color, colour: Color, sky: Sky, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
