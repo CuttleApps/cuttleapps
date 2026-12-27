@@ -175,6 +175,38 @@ class DownloadTest {
         assertEquals(listOf(result.name), dir.root.list()!!.toList())
     }
 
+    @Test fun aConnectionThatGoesQuietIsTriedAgain() = runBlocking {
+        val asked = java.util.Collections.synchronizedList(mutableListOf<String?>())
+        java.net.ServerSocket(0, 5, java.net.InetAddress.getLoopbackAddress()).use { server ->
+            val quiet = mutableListOf<java.net.Socket>()
+            kotlin.concurrent.thread(isDaemon = true) {
+                runCatching {
+                    while (true) {
+                        val socket = server.accept()
+                        val lines = generateSequence(socket.getInputStream().bufferedReader()::readLine).takeWhile { it.isNotEmpty() }.toList()
+                        val range = lines.firstOrNull { it.startsWith("Range:", ignoreCase = true) }?.substringAfter(':')?.trim()
+                        asked += range
+                        val out = socket.getOutputStream()
+                        if (range == null) {
+                            // Half of it, then not another word.
+                            out.write("HTTP/1.1 200 OK\r\nContent-Length: 10\r\nAccept-Ranges: bytes\r\nETag: \"one\"\r\n\r\n01234".toByteArray())
+                            out.flush()
+                            quiet += socket
+                        } else {
+                            out.write("HTTP/1.1 206 Partial Content\r\nContent-Length: 5\r\nContent-Range: bytes 5-9/10\r\nETag: \"one\"\r\nConnection: close\r\n\r\n56789".toByteArray())
+                            socket.close()
+                        }
+                    }
+                }
+            }
+            val local = release.copy(apkUrl = "http://${server.inetAddress.hostAddress}:${server.localPort}/file.apk")
+            val file = Releases.download(OkHttpClient(), local, dir.root, allowDownload = { true }, abi = null, verified = { false }, retryDelay = 1, patience = 300) { }
+            assertEquals("0123456789", file.readText())
+            quiet.forEach { it.close() }
+        }
+        assertEquals(listOf(null, "bytes=5-"), asked)
+    }
+
     @Test fun aLaterTryCarriesOnFromWhatWasKept() = runBlocking {
         val asked = mutableListOf<String?>()
         try {

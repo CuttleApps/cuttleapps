@@ -220,6 +220,7 @@ object Releases {
         verified: (File) -> Boolean = { verify(io.github.shoalapps.shoal.Graph.app, it, release.app) == null },
         onCall: (okhttp3.Call) -> Unit = {},
         retryDelay: Long = 2_000,
+        patience: Long = 20_000,
         onProgress: (Progress) -> Unit): File = withContext(Dispatchers.IO) {
         val out = File(dir, "${release.app.packageName}-${release.build}.apk")
         if (out.isFile && verified(out)) return@withContext out
@@ -229,6 +230,8 @@ object Releases {
             if (online() || ++waits > 5) throw Paused()
             delay(retryDelay)
         }
+        // A connection can go quiet without ending, often on mobile data. Asking again soon beats waiting on it.
+        val impatient = http.newBuilder().readTimeout(patience, java.util.concurrent.TimeUnit.MILLISECONDS).build()
         val part = Part(dir, release)
         part.forgetOthers()
         val urls = downloadUrls(release, abi)
@@ -236,7 +239,7 @@ object Releases {
         while (true) {
             val before = part.file.length()
             try {
-                fetch(http, urls, part, allowDownload, onCall, onProgress)
+                fetch(impatient, urls, part, allowDownload, onCall, onProgress)
                 break
             } catch (e: Exception) {
                 // Only a transfer that can be carried on leaves anything behind.
@@ -245,6 +248,8 @@ object Releases {
                 if (!part.resumable || e !is java.io.IOException && e !is Paused) throw e
                 failures = if (part.file.length() > before) 1 else failures + 1
                 if (failures > MAX_FAILURES) throw e
+                // The next try gets a connection of its own.
+                http.connectionPool.evictAll()
                 delay(retryDelay * failures)
                 // Moving between networks takes a moment.
                 for (wait in 1..10) if (!allowDownload()) delay(retryDelay)
