@@ -924,6 +924,7 @@ def downloads():
         seen = nodes()
         # Tapped between two networks, it waits for the next one, then says it's mobile data.
         if button := find("Download", seen=seen) or find("Try again", seen=seen):
+            note(f"{button[0]}, after: " + " | ".join(n[0] for n in seen if "%" in n[0] or "onnection" in n[0] or "mobile data" in n[0]))
             tap(button)
         return any((match := re.match(r"Downloading (\d+)%", n[0])) and int(match.group(1)) >= 15 for n in seen)
     wait("part of CuttleTube", under_way, 120)

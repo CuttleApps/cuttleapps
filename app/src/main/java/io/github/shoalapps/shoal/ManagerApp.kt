@@ -321,6 +321,7 @@ object Graph {
         } catch (e: Exception) {
             // A cancelled download fails with a network error, or simply stops.
             currentCoroutineContext().ensureActive()
+            android.util.Log.w("CuttleApps", "${app.name}'s download stopped at ${state(app).progress} (online ${NetworkPolicy.online()}, mobile data allowed $mobileData)", e)
             Result.failure(if (e is Releases.Paused) IllegalStateException(NetworkPolicy.whyNot()) else e)
         }
         currentCoroutineContext().ensureActive()
