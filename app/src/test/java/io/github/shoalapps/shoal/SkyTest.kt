@@ -1,5 +1,6 @@
 package io.github.shoalapps.shoal
 
+import io.github.shoalapps.shoal.ui.fireworksAt
 import io.github.shoalapps.shoal.ui.moonPhase
 import io.github.shoalapps.shoal.ui.skyAt
 import java.time.Instant
@@ -35,6 +36,15 @@ class SkyTest {
 
     @Test fun everyMinuteHasASky() {
         for (minute in 0 until 24 * 60) skyAt(minute, 0f).run { assertTrue(across in 0f..1f && glow in 0f..1f && stars in 0f..1f) }
+    }
+
+    @Test fun fireworksAreForTheNewYear() {
+        val evening = 22 * 60
+        for (days in listOf(365, 366)) {
+            assertTrue(fireworksAt(days, days, evening) && fireworksAt(1, days, 0) && fireworksAt(1, days, evening) && fireworksAt(2, days, 60))
+            assertFalse(fireworksAt(days, days, 12 * 60) || fireworksAt(days, days, 60) || fireworksAt(1, days, 12 * 60) || fireworksAt(2, days, evening) || fireworksAt(days - 1, days, evening))
+        }
+        assertFalse(fireworksAt(365, 366, evening))
     }
 
     /** Two eclipses: the sun's needs a new moon, and the moon's a full one. */

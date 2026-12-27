@@ -2,6 +2,8 @@
 
 package io.github.shoalapps.shoal.ui
 
+import io.github.shoalapps.shoal.data.UpdateHistory
+import android.text.format.Formatter
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
@@ -148,8 +150,11 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                     }
                 }
                 if (s.autoUpdate) row { sh ->
+                    val history by store.history.collectAsState()
+                    val bytes = remember(history) { UpdateHistory.week(history, System.currentTimeMillis()).sumOf { it.bytes } }
                     Choices(
-                        "How often apps update", "For updates that go in by themselves. You can always start one sooner.",
+                        "How often apps update",
+                        if (bytes > 0) "For updates that go in by themselves. Downloads came to ${Formatter.formatShortFileSize(context, bytes)} in the last 7 days." else "For updates that go in by themselves. You can always start one sooner.",
                         Pace.entries.map { it.label }, Pace.of(s.pace).ordinal, sh,
                     ) { i -> store.updateSettings { it.copy(pace = Pace.entries[i].key) } }
                 }

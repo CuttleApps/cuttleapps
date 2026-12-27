@@ -384,5 +384,8 @@
   "Daily": "Täglich",
   "Weekly": "Wöchentlich",
   "Updates by itself: {0}": "Wird von selbst aktualisiert: {0}",
-  "While you were away": "Während du weg warst"
+  "While you were away": "Während du weg warst",
+  "The last 7 days": "Die letzten 7 Tage",
+  "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "Für Updates, die von selbst installiert werden. In den letzten 7 Tagen wurden {0} heruntergeladen.",
+  "Happy New Year!": "Frohes neues Jahr!"
 }

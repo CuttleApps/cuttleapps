@@ -28,6 +28,16 @@ class UpdateHistoryTest {
         assertEquals(emptyList<Any>(), UpdateHistory.away(history, 50))
     }
 
+    @Test fun aWeekHasSevenDaysAndLeavesOutFailures() {
+        val hours = 60 * 60 * 1000L
+        val now = 20 * 24 * hours + 1 // Just after midnight.
+        fun update(ago: Long, bytes: Long?) = UpdateHistory.success(app, Attempt(1, 2, 0, bytes = bytes), 2, now - ago * hours)
+        val history = listOf(update(0, 5), UpdateHistory.failure(app, Attempt(1, 2, 0, bytes = 9), "Cancelled", now), update(1, 7), update(2, null), update(6 * 24, 3), update(6 * 24 + 1, 100))
+        val week = UpdateHistory.week(history, now, java.time.ZoneOffset.UTC)
+        assertEquals(listOf(1, 0, 0, 0, 0, 2, 1), week.map { it.count })
+        assertEquals(15L, week.sumOf { it.bytes })
+    }
+
     @Test fun aFirstInstallIsAnInstall() {
         assertEquals(Kind.INSTALLED, UpdateHistory.success(app, Attempt(null, 7, 0), 7, 10).kind)
         assertEquals(Kind.INSTALLED, UpdateHistory.success(app, null, 7, 10).kind)

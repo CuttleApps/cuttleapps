@@ -579,6 +579,8 @@ def main():
         open_app("-a android.intent.action.VIEW", f"-d shoal://{host}")
         wait(host, lambda: any(words in n[0] for n in nodes()))
         shot(host)
+        if host == "history" and not find("The last 7 days"):
+            fail("the history doesn't say how the week went")
 
     # Searches for a word that's on the screen, then for one that no notes have.
     seen = [n[0] for n in nodes()]
@@ -1036,6 +1038,7 @@ def downloads():
     skies()
     readers()
     names()
+    new_year()
     note("Everything worked")
 
 
@@ -1059,6 +1062,25 @@ def skies():
         shot("sky_" + name)
     shell("cmd uimode night no")
     shell(f"cmd alarm set-timezone {zone}")
+    crashes()
+
+
+def new_year():
+    """Fireworks on New Year's Eve, and a greeting the day after. Last, because it moves the clock."""
+    shell("settings put global auto_time 0")
+    year = int(shell("date +%Y"))
+    for name, date in ("eve", f"{year}-12-31 22:00"), ("day", f"{year + 1}-01-01 12:00"):
+        seconds = int(shell(f"date -d '{date}' +%s"))
+        shell(f"cmd alarm set-time {seconds * 1000}")
+        if not shell("date '+%Y-%m-%d'").startswith(date[:10]):
+            fail(f"the clock didn't move to {date}")
+        shell(f"am force-stop {PKG}")
+        open_app()
+        wait("the list", lambda: find("Settings"))
+        time.sleep(2)
+        shot("new_year_" + name)
+        if name == "day":
+            wait("the greeting", lambda: find("Happy New Year!"))
     crashes()
 
 
