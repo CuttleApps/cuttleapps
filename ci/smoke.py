@@ -1038,7 +1038,7 @@ def skies():
     """The sea at different hours. Changing the time zone is enough, and doesn't upset the clock."""
     zone = shell("getprop persist.sys.timezone").strip() or "GMT"
     now = int(shell("date -u +%H"))
-    for name, hour in ("dawn", 6), ("noon", 12), ("dusk", 18), ("night", 22), ("late_night_dark", 2):
+    for name, hour in ("dawn", 7), ("noon", 12), ("dusk", 18), ("night", 22), ("late_night_dark", 2):
         ahead = (hour - now + 12) % 24 - 12
         # In these names the sign is the other way round: Etc/GMT-3 is three hours ahead.
         shell(f"cmd alarm set-timezone Etc/GMT{-ahead:+d}")
