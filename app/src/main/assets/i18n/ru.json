@@ -253,7 +253,7 @@
   "A feed just for learning": "Лента только для учёбы",
   "Choose what gets skipped": "Выберите, что пропускать",
   "Save whole playlists to your phone": "Сохраняйте целые плейлисты на телефон",
-  "Bluesky, RSS and X in one place": "Bluesky, RSS и X в одном месте",
+  "Bluesky, RSS and X": "Bluesky, RSS и X",
   "Every update in one tap": "Все обновления одним нажатием",
   "Updates on your home screen": "Обновления на главном экране",
   "See what changed in every app": "Узнайте, что изменилось в каждом приложении",
@@ -343,7 +343,7 @@
   "Read articles without the clutter": "Читайте статьи без лишнего",
   "Look up podcasts by name": "Ищите подкасты по названию",
   "What's new since you last looked": "Что нового с прошлого раза",
-  "Dressed in the colours of the sea": "В цветах моря",
+  "Colour themes": "Цветовые темы",
   "Take a break from updates": "Сделать перерыв в обновлениях",
   "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "До конца перерыва ничего не обновляется само и уведомления не приходят. Обновления по-прежнему можно запускать вручную.",
   "Off": "Нет",
@@ -360,5 +360,6 @@
   "A newer version is already installed": "Более новая версия уже установлена",
   "This version doesn't work on this phone": "Эта версия не работает на этом телефоне",
   "The download was damaged. Trying again gets a new one.": "Загруженный файл повреждён. При новой попытке он загрузится заново.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Установку остановили настройки безопасности телефона. Это может быть Play Защита или Auto Blocker на телефоне Samsung."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Установку остановили настройки безопасности телефона. Это может быть Play Защита или Auto Blocker на телефоне Samsung.",
+  "Shorts, TikTok and Reels": "Shorts, TikTok и Reels"
 }

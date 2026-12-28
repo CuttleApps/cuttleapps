@@ -253,7 +253,7 @@
   "A feed just for learning": "Ett flöde bara för lärande",
   "Choose what gets skipped": "Välj vad som hoppas över",
   "Save whole playlists to your phone": "Spara hela spellistor på telefonen",
-  "Bluesky, RSS and X in one place": "Bluesky, RSS och X på ett ställe",
+  "Bluesky, RSS and X": "Bluesky, RSS och X",
   "Every update in one tap": "Alla uppdateringar med ett tryck",
   "Updates on your home screen": "Uppdateringar på hemskärmen",
   "See what changed in every app": "Se vad som ändrats i varje app",
@@ -343,7 +343,7 @@
   "Read articles without the clutter": "Läs artiklar utan allt runtomkring",
   "Look up podcasts by name": "Sök poddar efter namn",
   "What's new since you last looked": "Nyheter sedan du tittade senast",
-  "Dressed in the colours of the sea": "I havets färger",
+  "Colour themes": "Färgteman",
   "Take a break from updates": "Ta en paus från uppdateringar",
   "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Inget uppdateras av sig självt eller skickar aviseringar förrän den är över. Du kan fortfarande starta uppdateringar själv.",
   "Off": "Av",
@@ -360,5 +360,6 @@
   "A newer version is already installed": "En nyare version är redan installerad",
   "This version doesn't work on this phone": "Den här versionen fungerar inte på den här telefonen",
   "The download was damaged. Trying again gets a new one.": "Nedladdningen var skadad. Om du försöker igen hämtas en ny.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Telefonens säkerhetsinställningar stoppade det. Det kan vara Play Protect, eller Auto Blocker på en Samsung-telefon."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Telefonens säkerhetsinställningar stoppade det. Det kan vara Play Protect, eller Auto Blocker på en Samsung-telefon.",
+  "Shorts, TikTok and Reels": "Shorts, TikTok och Reels"
 }

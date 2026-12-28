@@ -253,7 +253,7 @@
   "A feed just for learning": "학습 전용 피드",
   "Choose what gets skipped": "건너뛸 항목 선택",
   "Save whole playlists to your phone": "재생목록 전체를 휴대전화에 저장",
-  "Bluesky, RSS and X in one place": "Bluesky, RSS, X를 한곳에서",
+  "Bluesky, RSS and X": "Bluesky, RSS, X",
   "Every update in one tap": "한 번의 탭으로 모두 업데이트",
   "Updates on your home screen": "홈 화면에서 업데이트 확인",
   "See what changed in every app": "모든 앱의 변경 사항 보기",
@@ -343,7 +343,7 @@
   "Read articles without the clutter": "군더더기 없이 기사 읽기",
   "Look up podcasts by name": "이름으로 팟캐스트 찾기",
   "What's new since you last looked": "지난번 이후 새로운 점",
-  "Dressed in the colours of the sea": "바다의 색을 입다",
+  "Colour themes": "색상 테마",
   "Take a break from updates": "업데이트 잠시 쉬기",
   "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "끝날 때까지 자동 업데이트와 알림이 없습니다. 직접 업데이트를 시작할 수는 있습니다.",
   "Off": "끔",
@@ -360,5 +360,6 @@
   "A newer version is already installed": "더 새로운 버전이 이미 설치되어 있습니다",
   "This version doesn't work on this phone": "이 버전은 이 휴대전화에서 작동하지 않습니다",
   "The download was damaged. Trying again gets a new one.": "다운로드한 파일이 손상되었습니다. 다시 시도하면 새로 받습니다.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "이 휴대전화의 보안 설정이 설치를 막았습니다. Play 프로텍트나 삼성 휴대전화의 Auto Blocker일 수 있습니다."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "이 휴대전화의 보안 설정이 설치를 막았습니다. Play 프로텍트나 삼성 휴대전화의 Auto Blocker일 수 있습니다.",
+  "Shorts, TikTok and Reels": "Shorts, TikTok, Reels"
 }

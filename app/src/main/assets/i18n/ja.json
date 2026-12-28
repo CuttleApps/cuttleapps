@@ -253,7 +253,7 @@
   "A feed just for learning": "学習専用のフィード",
   "Choose what gets skipped": "スキップするものを選ぶ",
   "Save whole playlists to your phone": "再生リストを丸ごと端末に保存",
-  "Bluesky, RSS and X in one place": "Bluesky、RSS、X をひとつに",
+  "Bluesky, RSS and X": "Bluesky、RSS、X",
   "Every update in one tap": "すべての更新をワンタップで",
   "Updates on your home screen": "ホーム画面で更新を確認",
   "See what changed in every app": "各アプリの変更点を見る",
@@ -343,7 +343,7 @@
   "Read articles without the clutter": "記事をすっきり読む",
   "Look up podcasts by name": "ポッドキャストを名前で探す",
   "What's new since you last looked": "前回見てからの新しい点",
-  "Dressed in the colours of the sea": "海の色をまとって",
+  "Colour themes": "カラーテーマ",
   "Take a break from updates": "アップデートを休む",
   "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "終わるまで自動アップデートも通知もありません。自分でアップデートを始めることはできます。",
   "Off": "オフ",
@@ -360,5 +360,6 @@
   "A newer version is already installed": "新しいバージョンがすでにインストールされています",
   "This version doesn't work on this phone": "このバージョンはこのスマートフォンでは動きません",
   "The download was damaged. Trying again gets a new one.": "ダウンロードしたファイルが壊れていました。もう一度試すと新しくダウンロードします。",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "このスマートフォンのセキュリティ設定がインストールを止めました。Play プロテクトか、Samsung の場合は Auto Blocker かもしれません。"
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "このスマートフォンのセキュリティ設定がインストールを止めました。Play プロテクトか、Samsung の場合は Auto Blocker かもしれません。",
+  "Shorts, TikTok and Reels": "Shorts、TikTok、Reels"
 }

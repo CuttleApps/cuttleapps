@@ -253,7 +253,7 @@
   "A feed just for learning": "Yalnızca öğrenmek için bir akış",
   "Choose what gets skipped": "Neyin atlanacağını seçin",
   "Save whole playlists to your phone": "Tüm oynatma listelerini telefonunuza kaydedin",
-  "Bluesky, RSS and X in one place": "Bluesky, RSS ve X tek yerde",
+  "Bluesky, RSS and X": "Bluesky, RSS ve X",
   "Every update in one tap": "Tüm güncellemeler tek dokunuşla",
   "Updates on your home screen": "Güncellemeler ana ekranınızda",
   "See what changed in every app": "Her uygulamada neyin değiştiğini görün",
@@ -343,7 +343,7 @@
   "Read articles without the clutter": "Makaleleri sade bir şekilde okuyun",
   "Look up podcasts by name": "Podcast'leri adıyla arayın",
   "What's new since you last looked": "Son bakışınızdan bu yana yenilikler",
-  "Dressed in the colours of the sea": "Denizin renkleriyle",
+  "Colour themes": "Renk temaları",
   "Take a break from updates": "Güncellemelere ara ver",
   "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Ara bitene kadar hiçbir şey kendiliğinden güncellenmez ve bildirim gelmez. Güncellemeleri yine de kendin başlatabilirsin.",
   "Off": "Kapalı",
@@ -360,5 +360,6 @@
   "A newer version is already installed": "Daha yeni bir sürüm zaten yüklü",
   "This version doesn't work on this phone": "Bu sürüm bu telefonda çalışmıyor",
   "The download was damaged. Trying again gets a new one.": "İndirilen dosya bozuktu. Yeniden denersen yenisi indirilir.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Bu telefonun güvenlik ayarları bunu durdurdu. Play Protect veya Samsung telefonlarda Auto Blocker olabilir."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Bu telefonun güvenlik ayarları bunu durdurdu. Play Protect veya Samsung telefonlarda Auto Blocker olabilir.",
+  "Shorts, TikTok and Reels": "Shorts, TikTok ve Reels"
 }
