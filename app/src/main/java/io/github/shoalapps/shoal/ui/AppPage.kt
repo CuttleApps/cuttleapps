@@ -13,9 +13,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -24,7 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButton
@@ -57,6 +57,8 @@ import io.github.shoalapps.shoal.AppState
 import io.github.shoalapps.shoal.Graph
 import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.Feedback
+import io.github.shoalapps.shoal.data.Checksum
+import io.github.shoalapps.shoal.data.HistoryEntry
 import io.github.shoalapps.shoal.data.ShoalApp
 import java.io.File
 
@@ -68,6 +70,9 @@ fun AppPage(app: ShoalApp, onBack: () -> Unit) {
     val heldPackages by Graph.store.heldPackages.collectAsState()
     val held = app.packageName in heldPackages
     val busy = state.progress != null
+    val history by Graph.store.history.collectAsState()
+    // Of the build that's installed now, if Cuttle Apps put it there.
+    val checksum = history.filter { it.packageName == app.packageName && it.kind != HistoryEntry.Kind.FAILED }.maxByOrNull { it.time }?.takeIf { it.toBuild == state.installed }?.checksum
     val download = rememberDownloader()
     val install = { download(listOf(app)) { Graph.startInstall(app, it) } }
     var sharing by rememberSaveable { mutableStateOf(false) }
@@ -86,34 +91,34 @@ fun AppPage(app: ShoalApp, onBack: () -> Unit) {
             contentPadding = PaddingValues(bottom = 96.dp),
         ) {
             item(key = "header") {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    BubblingIcon(app, 96.dp, Modifier.flyingIcon(app))
-                    Column(Modifier.weight(1f)) {
-                        Text(app.name, Modifier.semantics { heading() }, localise = false, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                        app.formerly?.let { Text("Formerly $it", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Surface(shape = BigPanel, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE)) {
+                    Column(Modifier.padding(24.dp)) {
+                        BubblingIcon(app, 80.dp, Modifier.flyingIcon(app))
+                        Text(app.name, Modifier.padding(top = 20.dp).semantics { heading() }, localise = false, style = MaterialTheme.typography.displaySmall)
+                        app.formerly?.let { Text("Formerly $it", style = MaterialTheme.typography.bodyMedium) }
+                        Text(app.description, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
+                        Spacer(Modifier.height(24.dp))
+                        val wide = Modifier.fillMaxWidth()
+                        when {
+                            busy -> InstallProgress(app, state, behind = MaterialTheme.colorScheme.primaryContainer)
+                            state.installed == null -> Pill(install, wide, enabled = state.latest != null, height = BIG) { Text("Install", style = MaterialTheme.typography.titleMedium) }
+                            state.updateAvailable -> Pill(install, wide, height = BIG) { Text("Update", style = MaterialTheme.typography.titleMedium) }
+                            app != Catalog.manager -> Pill({ launch(context, app) }, wide, height = BIG) { Text("Open", style = MaterialTheme.typography.titleMedium) }
+                        }
+                        // On a card of its own, as its red wouldn't show on the panel in every palette.
+                        if (state.message != null) Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.padding(top = 12.dp).fillMaxWidth()) {
+                            InstallMessage(app, state, install, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                        }
                     }
-                }
-            }
-            item(key = "description") { Text(app.description, Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp), style = MaterialTheme.typography.bodyLarge) }
-            item(key = "action") {
-                Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
-                    val wide = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-                    when {
-                        busy -> InstallProgress(app, state)
-                        state.installed == null -> Button(onClick = install, wide, enabled = state.latest != null) { Text("Install") }
-                        state.updateAvailable -> Button(onClick = install, wide) { Text("Update") }
-                        app != Catalog.manager -> Button(onClick = { launch(context, app) }, wide) { Text("Open") }
-                    }
-                    InstallMessage(app, state, install, Modifier.padding(top = 8.dp))
                 }
             }
             item(key = "facts") { Facts(app, state) }
-            item(key = "pictures") { PictureRow(app, Modifier.padding(top = 20.dp)) }
+            item(key = "pictures") { PictureRow(app, Modifier.padding(top = GAP)) }
             item(key = "new") {
-                Column(Modifier.padding(horizontal = 16.dp).padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("What's new", Modifier.padding(start = 4.dp).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
-                        ReleaseNotes(app, state.latest?.build, Modifier.padding(16.dp), installedBuild = state.installed)
+                Surface(shape = BigPanel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE).padding(top = GAP)) {
+                    Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Text("What's new", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+                        ReleaseNotes(app, state.latest?.build, Modifier, installedBuild = state.installed)
                     }
                 }
             }
@@ -121,6 +126,13 @@ fun AppPage(app: ShoalApp, onBack: () -> Unit) {
                 if (state.installed != null || held) row { sh ->
                     val warning = if (app == Catalog.manager) "Keeping Cuttle Apps on this version means it won't get fixes." else "Updates wait until you turn this off or tap Update here"
                     SettingsToggle("Keep this version", warning, held, sh) { Graph.store.setHeld(app.packageName, it) }
+                }
+                if (checksum != null) row { sh ->
+                    // To compare by eye with the ones listed there.
+                    val said = if (checksum.matched) "Build ${state.installed} is the same file as on GitHub" else "GitHub's couldn't be read, so only the app's signature was checked"
+                    SettingsLink(if (checksum.matched) "Checksum matched" else "Checksum not compared", "${AppLanguage.text(said)}\n${Checksum.grouped(checksum.sum)}", sh) {
+                        open(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${app.repo}/releases/tag/build-${state.installed}")))
+                    }
                 }
                 row { sh ->
                     SettingsLink("Report a problem", "Starts a GitHub issue with your phone and versions filled in", sh) {
@@ -157,7 +169,7 @@ private fun Facts(app: ShoalApp, state: AppState) {
     if (facts.isEmpty()) return
     // With large text they don't fit beside each other.
     if (largeText()) {
-        Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+        Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth().padding(horizontal = EDGE).padding(top = GAP)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 facts.forEach { (name, value) ->
                     Column {
@@ -169,10 +181,10 @@ private fun Facts(app: ShoalApp, state: AppState) {
         }
         return
     }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = EDGE).padding(top = GAP), horizontalArrangement = Arrangement.spacedBy(GAP)) {
         facts.forEach { (name, value) ->
-            Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.weight(1f)) {
-                Column(Modifier.padding(horizontal = 8.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.weight(1f)) {
+                Column(Modifier.padding(horizontal = 8.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(value, localise = false, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1)
                     Text(name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 }

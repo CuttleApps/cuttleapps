@@ -1,18 +1,14 @@
 [
   {
-    "title": "Moving to Cuttle",
-    "body": "Angelfish, Butterflyfish and Squill become CuttleTube, CuttleFeed and CuttleNotes with everything in them kept. A new screen moves them over in one go and shows how far each has got. It's in Settings too."
+    "title": "A new look",
+    "body": "Cuttle Apps now looks like its website, with bigger words, rounder panels and more colour."
   },
   {
-    "title": "Cuttle file names",
-    "body": "Updates are downloaded under their Cuttle names now, because the old ones won't be published any more."
+    "title": "App pictures that match your phone",
+    "body": "The screens on each app's page are drawn in your own colours, with your phone's time, battery and signal."
   },
   {
-    "title": "One channel for now",
-    "body": "Stable, Beta and Nightly all get every build as soon as it's published. Your choice is kept for when they differ again."
-  },
-  {
-    "title": "Clearer words when an install fails",
-    "body": "Instead of a code, Cuttle Apps says why Android refused it, such as too little space or a security setting, with a button to the right page."
+    "title": "Every download is checked",
+    "body": "Before installing, Cuttle Apps compares the file with the checksum on GitHub. One that doesn't match is deleted, and the app's page shows the result."
   }
 ]

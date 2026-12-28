@@ -175,7 +175,7 @@ private fun Change(app: ShoalApp, note: Releases.Note, changes: List<NoteBlock>,
     val state = Graph.states[app.packageName]
     val held by Graph.store.heldPackages.collectAsState()
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
         Column(
             Modifier
                 .clickable(onClickLabel = AppLanguage.text(if (open) "Show less" else "Show more")) { open = !open }

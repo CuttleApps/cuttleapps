@@ -48,7 +48,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -171,7 +170,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
         topBar = {
             Column {
                 TopAppBar(
-                    title = { Text("Cuttle Apps", fontWeight = FontWeight.Bold) },
+                    title = { Text("Cuttle Apps", style = MaterialTheme.typography.headlineSmall) },
                     actions = {
                         val news = AppLanguage.text("There's something new")
                         IconButton(onClick = onChanges, modifier = if (unseen) Modifier.semantics { stateDescription = news } else Modifier) {
@@ -195,8 +194,8 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
             LazyColumn(
                 Modifier.fillMaxSize().wrapContentWidth().widthIn(max = 720.dp),
                 state = listState,
-                contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 96.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(EDGE, 4.dp, EDGE, 96.dp),
+                verticalArrangement = Arrangement.spacedBy(GAP),
             ) {
                 items(items, key = { it.key }, contentType = { it::class }) { item ->
                     when (item) {
@@ -210,8 +209,8 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                             onUpdateAll = { download(ready) { Graph.startUpdateAll(it) } },
                         )
                         is HomeItem.Header -> Text(
-                            item.title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.animateItem().padding(top = 8.dp).semantics { heading() },
+                            item.title, style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.animateItem().padding(start = 12.dp, top = 20.dp, bottom = 4.dp).semantics { heading() },
                         )
                         is HomeItem.Row -> AppRow(
                             item.app, stateOf(item.app), item.app.packageName == highlight, item.app.packageName == beside, item.app.packageName in heldPackages,

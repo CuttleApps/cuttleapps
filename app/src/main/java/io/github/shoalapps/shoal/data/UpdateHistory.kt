@@ -22,13 +22,15 @@ data class HistoryEntry(
     val background: Boolean = false,
     /** How much was downloaded for it, if that's known. */
     val bytes: Long? = null,
+    /** How the download compared with the one on GitHub. */
+    val checksum: Checksum.Result? = null,
 ) {
     enum class Kind { INSTALLED, UPDATED, FAILED }
 }
 
 /** An install that has started but not yet finished, kept so its result can still be recorded if Cuttle Apps restarts. */
 @Serializable
-data class Attempt(val fromBuild: Int?, val toBuild: Int?, val started: Long, val background: Boolean = false, val bytes: Long? = null)
+data class Attempt(val fromBuild: Int?, val toBuild: Int?, val started: Long, val background: Boolean = false, val bytes: Long? = null, val checksum: Checksum.Result? = null)
 
 /** How many installs and updates went in on a day, and what they were to download. */
 data class UpdateDay(val day: LocalDate, val count: Int, val bytes: Long)
@@ -66,6 +68,7 @@ object UpdateHistory {
         toBuild = installedBuild ?: attempt?.toBuild,
         background = attempt?.background ?: false,
         bytes = attempt?.bytes,
+        checksum = attempt?.checksum,
     )
 
     fun failure(app: ShoalApp, attempt: Attempt?, message: String, now: Long) = HistoryEntry(

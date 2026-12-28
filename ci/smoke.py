@@ -255,7 +255,18 @@ def moving():
 
 def keep_cuttle_apps():
     """Keeps Cuttle Apps on the build being tried, or updating everything would replace it with the last release."""
-    if find("Keeping this version"):
+    def kept():
+        """Its row may be below the edge of the screen. The list is left at its start."""
+        if find("Keeping this version"):
+            return True
+        shell("input swipe 540 1600 540 1000 500")
+        time.sleep(1)
+        found = find("Keeping this version")
+        shell("input swipe 540 1000 540 1650 500")
+        time.sleep(1)
+        return found
+
+    if kept():
         return
 
     def opened():
@@ -270,7 +281,7 @@ def keep_cuttle_apps():
     wait("Cuttle Apps' page", opened)
     tap(scroll_to("Keep this version"))
     shell("input keyevent BACK")
-    wait("Cuttle Apps to be kept", lambda: find("Keeping this version"))
+    wait("Cuttle Apps to be kept", kept)
 
 
 def scroll_to(text):
@@ -653,6 +664,8 @@ def main():
     shot("picture_larger")
     shell("input keyevent BACK")
     time.sleep(1)
+    scroll_to("Checksum matched")
+    shot("checksum")
     scroll_to("Uninstall")
     shot("app_page_end")
     # A problem goes to GitHub's form, in the browser.
@@ -739,20 +752,23 @@ def main():
     button = wait("CuttleTube to be offered", lambda: find("Install", near="CuttleTube"))
     time.sleep(3)
     button = find("Install", near="CuttleTube") or button
+    # The sea begins 48 dp under the middle of the home card's button, and is 96 dp high.
+    card = wait("the home card's button", lambda: find("Check now") or find("Update all"))
+    sea = card[2] + round((24 + 48) * int(re.findall(r"density: (\d+)", shell("wm density"))[-1]) / 160)
     shell("settings put global animator_duration_scale 1")
     shell(f"am force-stop {PKG}")
     open_app()
     shot("sea")
     shell("settings put global animator_duration_scale 5")
-    shell("input tap 250 720")
+    shell(f"input tap 250 {sea}")
     time.sleep(3)
     shot("lap")
     shell("settings put global animator_duration_scale 1")
-    shell("input tap 250 720")
+    shell(f"input tap 250 {sea}")
     # CuttleNotes is the only other app here, so its cuttlefish is a little right of the middle. The tide has settled first.
     time.sleep(16)
     shot("shoal")
-    shell("input tap 590 720")
+    shell(f"input tap 590 {sea}")
     time.sleep(2)
     shot("fish_tapped")
     wait("CuttleNotes' page from its cuttlefish", lambda: find("Version"))

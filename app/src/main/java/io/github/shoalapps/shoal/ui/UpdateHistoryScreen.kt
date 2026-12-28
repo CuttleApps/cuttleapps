@@ -119,7 +119,7 @@ private fun WeekCard(week: List<UpdateDay>) {
     val most = week.maxOf { it.count }.coerceAtLeast(1)
     val bytes = week.sumOf { it.bytes }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("The last 7 days", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
@@ -180,7 +180,7 @@ private fun HistoryCard(entry: HistoryEntry) {
     var open by rememberSaveable { mutableStateOf(false) }
     val more = changes.size > FEW
 
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
         Column(
             Modifier
                 .then(if (more) Modifier.clickable(onClickLabel = AppLanguage.text(if (open) "Show less" else "Show more")) { open = !open } else Modifier)

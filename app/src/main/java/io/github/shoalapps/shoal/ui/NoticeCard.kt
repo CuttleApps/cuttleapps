@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -59,7 +58,7 @@ internal fun rememberNotice(method: Installer.Method?): CheckUp.Finding? {
 /** Says what keeps updates away, and leads to where it can be put right. */
 @Composable
 internal fun NoticeCard(notice: CheckUp.Finding, modifier: Modifier, onCheckUp: () -> Unit) {
-    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.secondaryContainer, modifier = modifier.fillMaxWidth()) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.secondaryContainer, modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(20.dp)) {
             Text(notice.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             notice.detail?.let { Text(it, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium) }

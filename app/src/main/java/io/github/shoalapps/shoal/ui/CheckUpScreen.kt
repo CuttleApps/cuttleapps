@@ -158,7 +158,7 @@ fun CheckUpScreen(onBack: () -> Unit) {
 
 @Composable
 private fun FindingRow(finding: CheckUp.Finding, modifier: Modifier, onFix: () -> Unit) {
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = modifier.fillMaxWidth()) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Icon(
                 if (finding.fine) Icons.Rounded.CheckCircle else Icons.Rounded.Error, if (finding.fine) "Fine" else "Needs a look", Modifier.size(24.dp),
