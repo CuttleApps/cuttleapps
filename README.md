@@ -1,62 +1,81 @@
-<p align="center"><a href="https://shoalapps.github.io/"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal.svg" alt="Cuttle Apps - a Cuttle app, with the rest of the Cuttle family" width="100%"></a></p>
+<a href="https://shoalapps.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal-dark.svg">
+  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal.svg" alt="Cuttle Apps" width="100%">
+</picture></a>
 
-Cuttle Apps, formerly Shoal, installs and updates the [Cuttle](https://shoalapps.github.io) apps (CuttleNotes, CuttleTube and CuttleFeed) from
-their GitHub releases, and keeps itself up to date too.
+Cuttle Apps installs [CuttleTube](https://github.com/ShoalApps/angelfish), [CuttleFeed](https://github.com/ShoalApps/butterflyfish)
+and [CuttleNotes](https://github.com/ShoalApps/squill) from their GitHub releases, then keeps them and itself up to date.
+It used to be called Shoal.
 
-- **One place for every app**: what's installed, what's new, install, update, open or uninstall.
-- **Silent updates with Shizuku or root**: once an hour it checks for new versions and installs them in
-  the background. Without either, Android asks before each install, except that on Android 12 and
-  later, apps it installed can update without asking.
-- **Only the Cuttle apps**: every download is checked for the right package name and the Cuttle Apps
-  release signature before anything installs it, so a tampered file is refused even with root.
-- **Set up once**: a setup screen covers installing, battery optimisation, notifications and background updates.
-- **One tap to update**: the notification and the home-screen widget can both start every update that's ready. Settings → Add the widget puts it on the home screen.
-- **Keep a version**: hold any app on the version it's on while the others update.
-- **Release channels**: Settings → Release channel picks Nightly (every build, the default), Beta (builds out for two days) or Stable (builds out for a week). Mark a GitHub release as a pre-release to keep it off Beta and Stable. A slower channel never downgrades; apps wait until it catches up.
-- **Your data, your say**: each download's size is shown first, and downloads wait for Wi-Fi unless you agree to use mobile data, and can be cancelled part-way. If the connection drops, they carry on from where they stopped.
-- **Update history**: Settings → Update history lists every install, update and failure on the phone, with builds, reasons and which ones the daily check did by itself.
-- **Sign in once**: sign-ins can be shared with the other Cuttle apps on the phone.
-- The other Cuttle apps' **Check for updates** opens Cuttle Apps.
+<p>
+  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/shots/shoal-apps.webp" alt="The list of apps, with an update ready" width="32%">
+  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/shots/shoal-blue.webp" alt="The same list in light blue" width="32%">
+  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/shots/shoal-orange.webp" alt="The same list in orange" width="32%">
+</p>
 
-## Getting it
+## Install
 
-Every push to `main` builds a signed release. Install `CuttleApps.apk` from the newest
-[release](https://github.com/ShoalApps/shoal/releases/latest).
+Download `CuttleApps.apk` from the [latest release](../../releases/latest) and open it on your phone. You need Android 8 or newer.
+The [help page](https://shoalapps.github.io/help.html#install) goes through it step by step.
 
-## Shevery (or Shizuku)
+You can also get it through [Obtainium](https://obtainium.imranr.dev):
 
-[Shevery](https://github.com/HmnDev-Tech/shevery) is recommended: a Material 3 fork of Shizuku with the same API, so it works the same way. Uninstall Shizuku before installing it (they conflict).
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.shoalapps.shoal%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FShoalApps%2Fshoal%22%2C%22author%22%3A%22Cuttle%20Apps%22%2C%22name%22%3A%22Cuttle%20Apps%22%2C%22additionalSettings%22%3A%22%7B%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22build%20%5C%5C%5C%5Cd%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECuttleApps%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22build-%28%5C%5C%5C%5Cd%2B%29%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%220.1.%241%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/obtainium.png" alt="Get Cuttle Apps on Obtainium" height="48"></a>
 
+## What it does
 
-[Shizuku](https://shizuku.rikka.app) lets apps use system features without root. Start it (wireless
-debugging on Android 11+, or adb), tap **Allow Shizuku** in Cuttle Apps, and updates become silent.
+- Checks for new versions every hour and shows what changed in each one
+- Updates apps without asking each time if you use Shevery, Shizuku or root. On Android 12 and later it can often do this
+  for apps it installed itself, even without them
+- Refuses any download that has the wrong package name or isn't signed by us
+- Has a notification and a home screen widget that update everything
+- Can hold an app on one version, or pause all updates for a few days
+- Shows download sizes, waits for Wi-Fi unless you say otherwise, and carries on where it stopped if the connection drops
+- Can share your sign-ins with the other apps on the phone
+
+Settings has three release channels. Nightly is every build and is the default. Beta builds have been out for two days, and Stable
+ones for a week. Moving to a slower channel never takes an app back a version.
+
+### Shevery and Shizuku
+
+[Shevery](https://github.com/HmnDev-Tech/shevery) and [Shizuku](https://shizuku.rikka.app) let apps use some system features without
+root. We suggest Shevery, which is a fork of Shizuku with the same API. They conflict, so uninstall one before installing the other.
+Start it with wireless debugging or adb, then allow it in Cuttle Apps.
+
+## How releases work
+
+Every push to `main` builds a signed release. `ci/smoke.py` first installs that APK over the previous release on an emulator, uses it to
+install and update CuttleNotes, and opens every screen. The release is only published if that passes. Pull requests get the same
+run, and the latest screenshots are on the `ci-shots` branch.
+
+Put changes people would notice in `app/src/main/assets/whats-new.json` before a release. `ci/release_notes.py` copies them to GitHub, or
+lists the commit titles if the file hasn't changed. Marking a GitHub release as a pre-release keeps it off Beta and Stable.
+
+A release can also hold smaller APKs for one type of processor, such as `CuttleTube-arm64-v8a.apk`. Cuttle Apps picks the right one,
+or the full APK if there isn't one.
+
+## Languages
+
+The app follows Android's language, or you can pick one in Settings. Most translations were done by machine and some
+are incomplete, so missing phrases show in British English. Corrections are welcome: see [tools/README.md](tools/README.md).
+
+## AI disclosure
+
+This app was mostly made by AI. Claude, from Anthropic, wrote most of the code, the tests, the release notes and
+this README, and drew the icon. By 28 December 2026 it was credited on 83 of the 91 changes in this repository, not
+counting automatic updates. Many of the translations are by machine too.
+
+[calamityCocoa](https://github.com/calamityCocoa) decides what the app should do. Each release is tested
+automatically on an emulator first, but nobody has read every line of the code, and some features haven't been
+tried on a real phone. If something looks wrong, please [open an issue](../../issues).
+The app has no AI features and doesn't send anything to an AI company.
+
+## Privacy, licence and support
+
+There are no ads and no tracking. Error reports are off unless you agree to send them. The
+[privacy policy](https://shoalapps.github.io/privacy.html) lists everything the app connects to.
+
+Cuttle Apps is free software under the GNU General Public License, version 3 or later.
 Shizuku's API is used under the Apache License 2.0.
 
-## Licence
-
-Free software under the **GNU General Public License v3.0 or later**.
-
-## Privacy and legal
-
-No ads, no tracking, nothing sent to us unless you agree to anonymous error reports. See the [privacy policy](https://shoalapps.github.io/privacy.html) and [legal notices](https://shoalapps.github.io/legal.html).
-
-## Support
-
-Cuttle Apps is free, open source and has no ads. If you'd like to help it keep going, you can [support Cuttle Apps on Liberapay](https://liberapay.com/ShoalApps).
-
-## Release notes
-
-Tap an app in Cuttle Apps and open **What's new** to read its GitHub release notes in place. Cuttle Apps shows the newest stable APK build first, with older entries from the recent releases behind **Show more history**. Before a release, put user-facing changes in `app/src/main/assets/whats-new.json`; `ci/release_notes.py` writes them to the GitHub release, or lists the commit titles if that file hasn't changed. Empty notes and standard install text display **Minor bug fixes**.
-
-## App language
-
-The apps follow Android's system language by default, with an App language picker in Settings and right-to-left layout support. Translations are bundled and work offline. Coverage varies: many phrases are automatically translated, community catalogues may be partial, and missing strings fall back to British English. See `tools/README.md` and `app/src/main/assets/i18n/coverage.json` for maintenance and actual coverage.
-
-## How a release is made
-
-The release build leaves out unused code (R8), so it's run before anyone gets it: `ci/smoke.py` installs that
-same APK over the last release on an emulator, updates and installs CuttleNotes with it, and opens each screen.
-Only then is it published. Pull requests get the same run; screenshots of the latest one are on the `ci-shots` branch.
-
-An app's release can carry smaller APKs for one processor each, named after its main one, such as
-`CuttleTube-arm64-v8a.apk`. Cuttle Apps downloads the one for the phone's processor, or else the full APK.
+If you'd like to give something, there's a [Liberapay page](https://liberapay.com/ShoalApps). It doesn't unlock anything.
