@@ -113,7 +113,10 @@ object PrivateApps {
         return found
     }
 
-    internal fun read(file: ByteArray, packageName: String, key: String): Manifest {
+    /** The manifest is best published in Base64: GitHub's API takes some encrypted files for text, and changes them. */
+    internal fun read(published: ByteArray, packageName: String, key: String): Manifest {
+        val file = if (published.size >= MAGIC.size && published.copyOf(MAGIC.size).contentEquals(MAGIC)) published
+            else runCatching { Base64.getMimeDecoder().decode(published) }.getOrDefault(ByteArray(0))
         check(file.size > MAGIC.size + 12 + 16 && file.copyOf(MAGIC.size).contentEquals(MAGIC)) { "The release information can't be read" }
         val iv = file.copyOfRange(MAGIC.size, MAGIC.size + 12)
         val plain = unseal(Base64.getDecoder().decode(key), iv, MAGIC + packageName.toByteArray(), file.copyOfRange(MAGIC.size + 12, file.size))

@@ -53,6 +53,9 @@ class PrivateAppsTest {
         assertEquals("- Films\n- Shows", Releases.releaseMessage(found.notes!!))
     }
 
+    @Test fun aManifestCanBePublishedAsText() =
+        assertEquals(PrivateApps.read(manifest, app, key), PrivateApps.read((Base64.getEncoder().encodeToString(manifest) + "\n").toByteArray(), app, key))
+
     @Test fun aChangedOrSwappedManifestIsTurnedDown() {
         val changed = manifest.clone().also { it[40] = (it[40] + 1).toByte() }
         assertThrows(java.security.GeneralSecurityException::class.java) { PrivateApps.read(changed, app, key) }
