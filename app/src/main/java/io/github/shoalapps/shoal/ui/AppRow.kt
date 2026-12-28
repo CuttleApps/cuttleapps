@@ -291,6 +291,10 @@ internal fun cuttleIcon(app: ShoalApp): Pair<Int, Int> = when (app) {
 @Composable
 internal fun BubblingIcon(app: ShoalApp, side: Dp = 52.dp, modifier: Modifier = Modifier) {
     val (tile, cuttlefish) = cuttleIcon(app)
+    val context = LocalContext.current
+    val own = if (!app.isPrivate) null else remember(app, Graph.states[app.packageName]?.installed) {
+        runCatching { context.packageManager.getApplicationIcon(app.packageName).toBitmap(192, 192).asImageBitmap() }.getOrNull()
+    }
     val moves = remember { android.animation.ValueAnimator.areAnimatorsEnabled() }
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
@@ -334,8 +338,12 @@ internal fun BubblingIcon(app: ShoalApp, side: Dp = 52.dp, modifier: Modifier = 
             },
             contentAlignment = Alignment.Center,
         ) {
-            Image(painterResource(tile), null, Modifier.requiredSize(side * (76f / 52f)))
-            Image(painterResource(cuttlefish), null, Modifier.requiredSize(side * (76f / 52f)))
+            // A private app brings its own icon, once it's on the phone.
+            if (own != null) Image(own, null, Modifier.matchParentSize())
+            else {
+                Image(painterResource(tile), null, Modifier.requiredSize(side * (76f / 52f)))
+                Image(painterResource(cuttlefish), null, Modifier.requiredSize(side * (76f / 52f)))
+            }
         }
         Canvas(Modifier.matchParentSize()) {
             val t = time.value

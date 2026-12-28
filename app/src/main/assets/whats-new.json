@@ -1,14 +1,6 @@
 [
   {
-    "title": "A new look",
-    "body": "Cuttle Apps now looks like its website, with bigger words, rounder panels and more colour."
-  },
-  {
-    "title": "App pictures that match your phone",
-    "body": "The screens on each app's page are drawn in your own colours, with your phone's time, battery and signal."
-  },
-  {
-    "title": "Every download is checked",
-    "body": "Before installing, Cuttle Apps compares the file with the checksum on GitHub. One that doesn't match is deleted, and the app's page shows the result."
+    "title": "Add a private app",
+    "body": "Settings can add a Cuttle app that isn't public, with a code from whoever makes it. It then updates like the others."
   }
 ]

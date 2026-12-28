@@ -29,6 +29,7 @@ object Checksum {
     /** Compares [apk] with what's published. Throws [Mismatch] if it's none of the release's files. */
     suspend fun check(http: OkHttpClient, release: Releases.Release, apk: File): Result = withContext(Dispatchers.IO) {
         val sum = of(apk)
+        release.sha256?.let { if (sum != it) throw Mismatch() else return@withContext Result(sum, matched = true) }
         val known = published(http, release)
         if (known.isNotEmpty() && sum !in known) {
             Log.w("CuttleApps", "${release.app.name}'s download has the checksum $sum, which isn't one of build ${release.build}'s")
