@@ -22,6 +22,15 @@ object Channels {
     private const val DAY = 24 * 60 * 60 * 1000L
 
     /**
+     * Whether Beta and Stable offer every build at once, as Nightly does. Aaron asked for this for
+     * now, on 2026-12-28. What people chose stays saved, so false brings the slower channels back.
+     */
+    const val TOGETHER = true
+
+    /** The channel whose builds are offered to someone who chose [chosen]. */
+    fun offered(chosen: Channel, together: Boolean = TOGETHER): Channel = if (together) Channel.NIGHTLY else chosen
+
+    /**
      * The build a channel offers: the newest one old enough for it. If every build in the list is
      * too new (a busy week), the oldest listed one is offered, so the channel never stalls.
      */

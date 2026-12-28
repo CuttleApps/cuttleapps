@@ -34,7 +34,7 @@ object Changelog {
     }
 
     /** An app's builds, newest first, or null if they haven't been read yet. Pre-releases are only for those on Nightly. */
-    fun of(app: ShoalApp, channel: Channel = Channel.of(Graph.store.settings.value.channel)): List<Releases.Note>? =
+    fun of(app: ShoalApp, channel: Channel = Channels.offered(Channel.of(Graph.store.settings.value.channel))): List<Releases.Note>? =
         notes[app.packageName]?.filter { channel == Channel.NIGHTLY || !it.prerelease }
 
     /** What an update from [installed] to [latest] brings, one line for each change. */

@@ -44,4 +44,11 @@ class ChannelTest {
         assertEquals(Channel.NIGHTLY, Channel.of("canary"))
         assertEquals(Channel.STABLE, Channel.of("stable"))
     }
+
+    @Test fun `every channel offers the newest build while they are together`() {
+        for (chosen in Channel.entries) {
+            assertEquals(Channel.NIGHTLY, Channels.offered(chosen, together = true))
+            assertEquals(chosen, Channels.offered(chosen, together = false))
+        }
+    }
 }

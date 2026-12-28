@@ -124,7 +124,8 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                     MethodCard(s.installMethod, shizuku, methodKey + Graph.methodVersion) { methodKey++ }
                 }
             }
-            group("Release channel") {
+            // While every channel offers the same builds there is nothing to choose.
+            if (!io.github.shoalapps.shoal.data.Channels.TOGETHER) group("Release channel") {
                 row { sh ->
                     val channel = io.github.shoalapps.shoal.data.Channel.of(s.channel)
                     ChannelChoice(channel, sh) { picked ->

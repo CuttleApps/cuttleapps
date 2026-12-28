@@ -6,5 +6,13 @@
   {
     "title": "Cuttle file names",
     "body": "Updates are downloaded under their Cuttle names now, because the old ones won't be published any more."
+  },
+  {
+    "title": "One channel for now",
+    "body": "Stable, Beta and Nightly all get every build as soon as it's published. Your choice is kept for when they differ again."
+  },
+  {
+    "title": "Clearer words when an install fails",
+    "body": "Instead of a code, Cuttle Apps says why Android refused it, such as too little space or a security setting, with a button to the right page."
   }
 ]

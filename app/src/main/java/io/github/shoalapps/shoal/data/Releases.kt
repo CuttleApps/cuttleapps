@@ -24,7 +24,7 @@ object Releases {
         val fraction get() = if (total != null) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
     }
 
-    private val chosenChannel get() = Channel.of(io.github.shoalapps.shoal.Graph.store.settings.value.channel)
+    private val chosenChannel get() = Channels.offered(Channel.of(io.github.shoalapps.shoal.Graph.store.settings.value.channel))
 
     /**
      * Where an app's releases are now. GitHub sends old addresses on after an organisation or

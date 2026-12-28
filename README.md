@@ -33,8 +33,8 @@ You can also get it through [Obtainium](https://obtainium.imranr.dev):
 - Shows download sizes, waits for Wi-Fi unless you say otherwise, and carries on where it stopped if the connection drops
 - Can share your sign-ins with the other apps on the phone
 
-Settings has three release channels. Nightly is every build and is the default. Beta builds have been out for two days, and Stable
-ones for a week. Moving to a slower channel never takes an app back a version.
+For now everyone gets every build as soon as it's published. The slower channels, Beta and Stable, are switched off in
+`Channel.kt` (`Channels.TOGETHER`), and what people chose is kept for when they return.
 
 ### Shevery and Shizuku
 
@@ -49,7 +49,7 @@ install and update CuttleNotes, and opens every screen. The release is only publ
 run, and the latest screenshots are on the `ci-shots` branch.
 
 Put changes people would notice in `app/src/main/assets/whats-new.json` before a release. `ci/release_notes.py` copies them to GitHub, or
-lists the commit titles if the file hasn't changed. Marking a GitHub release as a pre-release keeps it off Beta and Stable.
+lists the commit titles if the file hasn't changed. A GitHub release marked as a pre-release isn't offered to anyone.
 
 A release can also hold smaller APKs for one type of processor, such as `CuttleTube-arm64-v8a.apk`. Cuttle Apps picks the right one,
 or the full APK if there isn't one.

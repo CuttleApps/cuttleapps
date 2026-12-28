@@ -37,6 +37,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import io.github.shoalapps.shoal.data.Channel
+import io.github.shoalapps.shoal.data.Channels
 import io.github.shoalapps.shoal.data.NetworkPolicy
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
@@ -164,7 +165,8 @@ object Graph {
                 } }
                 return@withLock false
             }
-            val channel = Channel.of(store.settings.value.channel)
+            val chosen = store.settings.value.channel
+            val channel = Channels.offered(Channel.of(chosen))
             val results = coroutineScope {
                 Catalog.apps.map { a ->
                     async(Dispatchers.IO) {
@@ -176,7 +178,7 @@ object Graph {
                 }.awaitAll()
             }
             // The channel changed meanwhile: these builds are for the old one, and another check follows.
-            if (channel.key != store.settings.value.channel) return@withLock false
+            if (chosen != store.settings.value.channel) return@withLock false
             results.forEach { (a, r) ->
                 set(a) { state -> r.fold(
                     { release -> if (release == null && channel != Channel.NIGHTLY) state.copy(latest = null, message = "No ${channel.label} build yet. New builds arrive after ${channel.minAgeDays} days.", messageKind = AppState.MessageKind.INFO)
