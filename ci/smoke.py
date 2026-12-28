@@ -164,7 +164,7 @@ def get_home():
 
 def newest_tube():
     """The newest CuttleTube release's address, which changes when one is published."""
-    with urllib.request.urlopen("https://github.com/ShoalApps/angelfish/releases.atom", timeout=30) as feed:
+    with urllib.request.urlopen("https://github.com/ShoalApps/cuttletube/releases.atom", timeout=30) as feed:
         return re.search(r"/releases/tag/[^\"<]+", feed.read().decode())[0]
 
 
