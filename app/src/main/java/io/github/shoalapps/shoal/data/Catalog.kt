@@ -12,6 +12,8 @@ data class ShoalApp(
     val oldAsset: String? = null,
     /** What the app was called before, so people recognise it. */
     val formerly: String? = null,
+    /** Added on this phone with a code: see [PrivateApps]. It has no public repository or page. */
+    val isPrivate: Boolean = false,
 )
 
 object Catalog {
@@ -24,7 +26,10 @@ object Catalog {
     val manager = ShoalApp("Cuttle Apps", "io.github.shoalapps.shoal", "ShoalApps/cuttleapps", "CuttleApps.apk", "Installs and updates the Cuttle apps", "Shoal.apk", "Shoal")
 
     // Clownfish, Pufferfish and Anglerfish are archived for now, so they aren't listed.
-    val apps = listOf(reminders, video, social, manager)
+    val public = listOf(reminders, video, social, manager)
+
+    /** Those, and any added on this phone. */
+    val apps: List<ShoalApp> get() = PrivateApps.apps.let { added -> if (added.isEmpty()) public else public - manager + added + manager }
 
     fun of(packageName: String) = apps.firstOrNull { it.packageName == packageName }
 

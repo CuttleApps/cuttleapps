@@ -446,5 +446,19 @@
   "Checksum matched": "Checksum matched",
   "Build {0} is the same file as on GitHub": "Build {0} is the same file as on GitHub",
   "Checksum not compared": "Checksum not compared",
-  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub's couldn't be read, so only the app's signature was checked"
+  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub's couldn't be read, so only the app's signature was checked",
+  "Add a private app": "Add a private app",
+  "With a code from whoever makes it": "With a code from whoever makes it",
+  "Paste the code you were given and type its passphrase. The app must be signed by Cuttle Apps.": "Paste the code you were given and type its passphrase. The app must be signed by Cuttle Apps.",
+  "Code": "Code",
+  "Passphrase": "Passphrase",
+  "Add": "Add",
+  "Added with a private code": "Added with a private code",
+  "That isn't a code for a private app": "That isn't a code for a private app",
+  "The passphrase doesn't open this code": "The passphrase doesn't open this code",
+  "This code isn't for a Cuttle app": "This code isn't for a Cuttle app",
+  "This app's code has expired. Add it again with a new one.": "This app's code has expired. Add it again with a new one.",
+  "Build {0} is the file its maker published": "Build {0} is the file its maker published",
+  "Stop following this app": "Stop following this app",
+  "Takes it off this list, with no more updates. The app stays on your phone.": "Takes it off this list, with no more updates. The app stays on your phone."
 }

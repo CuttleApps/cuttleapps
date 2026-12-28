@@ -59,6 +59,7 @@ import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.Feedback
 import io.github.shoalapps.shoal.data.Checksum
 import io.github.shoalapps.shoal.data.HistoryEntry
+import io.github.shoalapps.shoal.data.PrivateApps
 import io.github.shoalapps.shoal.data.ShoalApp
 import java.io.File
 
@@ -83,7 +84,7 @@ fun AppPage(app: ShoalApp, onBack: () -> Unit) {
         TopAppBar(
             title = {},
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
-            actions = { IconButton(onClick = { sharing = true }) { Icon(Icons.Rounded.Share, "Share") } },
+            actions = { if (!app.isPrivate) IconButton(onClick = { sharing = true }) { Icon(Icons.Rounded.Share, "Share") } },
         )
     }) { pad ->
         LazyColumn(
@@ -130,18 +131,22 @@ fun AppPage(app: ShoalApp, onBack: () -> Unit) {
                 if (checksum != null) row { sh ->
                     // To compare by eye with the ones listed there.
                     val said = if (checksum.matched) "Build ${state.installed} is the same file as on GitHub" else "GitHub's couldn't be read, so only the app's signature was checked"
-                    SettingsLink(if (checksum.matched) "Checksum matched" else "Checksum not compared", "${AppLanguage.text(said)}\n${Checksum.grouped(checksum.sum)}", sh) {
-                        open(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${app.repo}/releases/tag/build-${state.installed}")))
+                    val same = if (app.isPrivate) "Build ${state.installed} is the file its maker published" else said
+                    SettingsLink(if (checksum.matched) "Checksum matched" else "Checksum not compared", "${AppLanguage.text(same)}\n${Checksum.grouped(checksum.sum)}", sh) {
+                        if (!app.isPrivate) open(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${app.repo}/releases/tag/build-${state.installed}")))
                     }
                 }
-                row { sh ->
+                if (!app.isPrivate) row { sh ->
                     SettingsLink("Report a problem", "Starts a GitHub issue with your phone and versions filled in", sh) {
                         val failure = Feedback.lastFailure(app, Graph.store.history.value)
                         open(Intent(Intent.ACTION_VIEW, Uri.parse(Feedback.problem(app, state.installed, Build.VERSION.RELEASE, Feedback.phone(Build.MANUFACTURER, Build.MODEL), failure))))
                     }
                 }
-                row { sh -> SettingsLink("Suggest an idea", "Something new, or a better way to do something", sh) { open(Intent(Intent.ACTION_VIEW, Uri.parse(Feedback.idea(app)))) } }
-                row { sh -> SettingsLink("Source code", "See how it's made on GitHub", sh) { open(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${app.repo}"))) } }
+                if (!app.isPrivate) row { sh -> SettingsLink("Suggest an idea", "Something new, or a better way to do something", sh) { open(Intent(Intent.ACTION_VIEW, Uri.parse(Feedback.idea(app)))) } }
+                if (!app.isPrivate) row { sh -> SettingsLink("Source code", "See how it's made on GitHub", sh) { open(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${app.repo}"))) } }
+                if (app.isPrivate) row { sh ->
+                    SettingsLink("Stop following this app", "Takes it off this list, with no more updates. The app stays on your phone.", sh) { onBack(); PrivateApps.remove(app) }
+                }
                 if (state.installed != null) {
                     row { sh -> SettingsLink("App info", "Permissions, storage and notifications in Android's settings", sh) { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))) } }
                     if (app != Catalog.manager) row { sh -> SettingsLink("Uninstall", "Removes the app and what it keeps on this phone", sh) { open(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}"))) } }

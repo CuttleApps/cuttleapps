@@ -29,6 +29,10 @@
         <package android:name="io.github.shoalapps.squill" />
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.hamondev.shevery" />
+        <!-- Cuttle apps that were added with a code (PrivateApps.kt), which aren't named here. -->
+        <intent>
+            <action android:name="io.github.shoalapps.action.PRIVATE_UPDATES" />
+        </intent>
     </queries>
 
     <!-- Reading the Tintloom version's data once, after the rename. Signature-only: both apps share the release key. -->

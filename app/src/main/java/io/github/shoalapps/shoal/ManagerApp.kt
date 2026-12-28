@@ -51,6 +51,7 @@ class ManagerApp : Application() {
         Telemetry.init(this)
         DataMover.run(this)
         Graph.app = this
+        io.github.shoalapps.shoal.data.PrivateApps.init(this)
         Graph.restoreLastCheck()
         io.github.shoalapps.shoal.data.Accounts.init(this)
         getSystemService(NotificationManager::class.java).createNotificationChannel(
@@ -184,7 +185,7 @@ object Graph {
                 set(a) { state -> r.fold(
                     { release -> if (release == null && channel != Channel.NIGHTLY) state.copy(latest = null, message = "No ${channel.label} build yet. New builds arrive after ${channel.minAgeDays} days.", messageKind = AppState.MessageKind.INFO)
                         else if (release == null) state.copy(messageKind = AppState.MessageKind.CHECK, message = if (state.latest == null) "Couldn't find a release" else "Couldn't find a release; showing the last checked version") else state.copy(latest = release, message = null) },
-                    { state.copy(messageKind = AppState.MessageKind.CHECK, message = if (state.latest == null) "Couldn't reach GitHub" else "Couldn't reach GitHub; showing the last checked version") },
+                    { state.copy(messageKind = AppState.MessageKind.CHECK, message = if (it is io.github.shoalapps.shoal.data.PrivateApps.Locked) it.message else if (state.latest == null) "Couldn't reach GitHub" else "Couldn't reach GitHub; showing the last checked version") },
                 ) }
             }
             val answered = results.all { it.second.isSuccess }

@@ -17,7 +17,9 @@ import java.security.MessageDigest
 
 /** Finding, downloading and checking Cuttle Apps releases on GitHub. */
 object Releases {
-    data class Release(val app: ShoalApp, val build: Int, val apkUrl: String, val pageUrl: String, val channel: Channel = Channel.NIGHTLY)
+    data class Release(val app: ShoalApp, val build: Int, val apkUrl: String, val pageUrl: String, val channel: Channel = Channel.NIGHTLY,
+        /** The APK's checksum, when the release itself says it. */
+        val sha256: String? = null)
 
     /** How much of a download has arrived; [total] is null when the server doesn't say. */
     data class Progress(val done: Long, val total: Long?) {
@@ -49,11 +51,11 @@ object Releases {
     /** The release found by the last check, if that was for the channel chosen now. */
     fun cached(app: ShoalApp, channel: Channel = chosenChannel): Release? = runCatching {
         val o = org.json.JSONObject(saved.getString(app.packageName, null) ?: return null)
-        Release(app, o.getInt("build"), o.getString("apk"), o.getString("page"), Channel.of(o.optString("channel")))
+        Release(app, o.getInt("build"), o.getString("apk"), o.getString("page"), Channel.of(o.optString("channel")), o.optString("sha256").ifEmpty { null })
     }.getOrNull()?.takeIf { it.channel == channel }
     private fun remember(release: Release) {
         saved.edit().putString(release.app.packageName, org.json.JSONObject().put("build", release.build)
-            .put("apk", release.apkUrl).put("page", release.pageUrl).put("channel", release.channel.key).toString()).apply()
+            .put("apk", release.apkUrl).put("page", release.pageUrl).put("channel", release.channel.key).put("sha256", release.sha256).toString()).apply()
     }
 
     /** The build number in a release tag like "build-23", or null for anything else. */
@@ -69,6 +71,8 @@ object Releases {
         channel: Channel = chosenChannel,
     ): Release? = withContext(Dispatchers.IO) {
         if (!NetworkPolicy.allowed()) return@withContext cached(app, channel)
+        // A private app has one line of releases, whatever the channel.
+        if (app.isPrivate) return@withContext PrivateApps.latest(http, app).let { Release(app, it.versionCode, it.apkUrl, "", channel, it.apkSha256.lowercase()) }.also(::remember)
         if (channel != Channel.NIGHTLY) return@withContext forChannel(http, app, channel)?.also(::remember)
         val (tag, page) = (latestTag(http, repoOf(app)) ?: latestTag(http, app.repo)) ?: return@withContext null
         val build = buildOf(tag) ?: return@withContext null
@@ -138,6 +142,7 @@ object Releases {
     /** The notes of an app's recent builds. [Changelog] keeps them, so this isn't asked at every check. */
     suspend fun notes(http: OkHttpClient, app: ShoalApp): List<Note> = withContext(Dispatchers.IO) {
         check(NetworkPolicy.allowed()) { "Release notes need an allowed network" }
+        if (app.isPrivate) return@withContext PrivateApps.latest(http, app).let { listOf(Note(it.versionCode, it.notes?.let(::releaseMessage), it.published)) }
         try {
             listed(http, app)
         } catch (e: java.io.IOException) {
@@ -204,6 +209,7 @@ object Releases {
      * ones, releases from before the rename only have the old name, and those after it stop having it.
      */
     internal fun downloadUrls(release: Release, abi: String?): List<String> {
+        if (release.app.isPrivate) return listOf(release.apkUrl)
         val folder = release.apkUrl.substringBeforeLast('/')
         val small = if (abi.isNullOrEmpty()) emptyList() else listOfNotNull(release.app.asset, release.app.oldAsset).map { "$folder/${it.removeSuffix(".apk")}-$abi.apk" }
         return (small + release.apkUrl + listOfNotNull(release.app.asset, release.app.oldAsset).map { "$folder/$it" }).distinct()
@@ -212,7 +218,7 @@ object Releases {
     /** How big a release's download is for this phone, or null if that can't be told. Asks for its first byte only. */
     suspend fun size(http: OkHttpClient, release: Release, abi: String? = Build.SUPPORTED_ABIS?.firstOrNull()): Long? = withContext(Dispatchers.IO) {
         for (url in downloadUrls(release, abi)) {
-            http.newCall(Request.Builder().url(url).header("Range", "bytes=0-0").build()).execute().use { answer ->
+            http.newCall(PrivateApps.request(release.app, url).header("Range", "bytes=0-0").build()).execute().use { answer ->
                 if (answer.code != 404) {
                     val total = if (answer.code == 206) answer.header("Content-Range")?.substringAfterLast('/') else answer.header("Content-Length").takeIf { answer.isSuccessful }
                     return@withContext total?.toLongOrNull()?.takeIf { it > 0 }
@@ -253,7 +259,7 @@ object Releases {
         while (true) {
             val before = part.file.length()
             try {
-                fetch(impatient, urls, part, allowDownload, patience, onCall, onProgress)
+                fetch(impatient, release.app, urls, part, allowDownload, patience, onCall, onProgress)
                 break
             } catch (e: Exception) {
                 // Only a transfer that can be carried on leaves anything behind.
@@ -318,11 +324,11 @@ object Releases {
     }
 
     /** One go at downloading into [part], carrying on from what it holds if the server still has that same file. */
-    private suspend fun fetch(http: OkHttpClient, urls: List<String>, part: Part, allowDownload: () -> Boolean, patience: Long,
+    private suspend fun fetch(http: OkHttpClient, app: ShoalApp, urls: List<String>, part: Part, allowDownload: () -> Boolean, patience: Long,
         onCall: (okhttp3.Call) -> Unit, onProgress: (Progress) -> Unit) = coroutineScope {
         fun get(from: Long): okhttp3.Response {
             fun ask(url: String) = http.newCall(
-                Request.Builder().url(url).apply { if (from > 0) header("Range", "bytes=$from-") }.build(),
+                PrivateApps.request(app, url).apply { if (from > 0) header("Range", "bytes=$from-") }.build(),
             ).also(onCall).execute()
             var answer = ask(urls.first())
             for (next in urls.drop(1)) {

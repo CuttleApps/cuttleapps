@@ -38,7 +38,7 @@ internal fun rememberSetupSaver(onDone: (saved: Boolean) -> Unit): () -> Unit {
         // Nothing chosen, nothing to say.
         if (uri != null) scope.launch {
             onDone(attempt("save") {
-                val setup = SavedSetup.of(Graph.store.settings.value, Catalog.apps.filter { installed(context, it) }, (IconChoice.picked ?: IconChoice.current(context)).name)
+                val setup = SavedSetup.of(Graph.store.settings.value, Catalog.public.filter { installed(context, it) }, (IconChoice.picked ?: IconChoice.current(context)).name)
                 // "wt" also clears what was in a file that's replaced.
                 (context.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("Nothing to write to")).use { it.write(setup.write().toByteArray()) }
             } != null)
