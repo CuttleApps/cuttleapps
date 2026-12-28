@@ -93,14 +93,29 @@ object Releases {
         return null
     }
 
+    /**
+     * A repository's releases from GitHub's API as JSON, and which repository that was. The API knows nothing of an
+     * organisation's old name, unlike github.com, so that's asked where the [known] one went, or else the [original].
+     */
+    internal fun askApi(http: OkHttpClient, known: String, original: String, perPage: Int): Pair<String, String> {
+        fun ask(repo: String) = http.newCall(Request.Builder().url("https://api.github.com/repos/$repo/releases?per_page=$perPage").build()).execute()
+            .use { it.code to if (it.isSuccessful) it.body?.string() else null }
+        val (code, answer) = ask(known)
+        if (answer != null) return known to answer
+        // Too many questions from this address, which another name doesn't change.
+        if (code != 403 && code != 429) {
+            val moved = (latestTag(http, known) ?: latestTag(http, original))?.let { (_, page) -> repoIn(page) }
+            if (moved != null && moved != known) ask(moved).second?.let { return moved to it }
+        }
+        throw java.io.IOException("GitHub's API answered $code")
+    }
+
     private const val LISTED = 100
 
     /** Beta and Stable need each build's age, which only the API gives. */
     private fun forChannel(http: OkHttpClient, app: ShoalApp, channel: Channel): Release? {
-        val request = Request.Builder().url("https://api.github.com/repos/${repoOf(app)}/releases?per_page=$LISTED").build()
-        val builds = http.newCall(request).execute().use { response ->
-            check(response.isSuccessful) { "Couldn't reach GitHub" }
-            val entries = org.json.JSONArray(response.body?.string() ?: error("Couldn't reach GitHub"))
+        val (repo, answer) = askApi(http, repoOf(app), app.repo, LISTED)
+        val builds = org.json.JSONArray(answer).let { entries ->
             (0 until entries.length()).mapNotNull { i ->
                 val e = entries.getJSONObject(i)
                 val build = e.optString("tag_name").takeIf { it.matches(Regex("build-[0-9]+")) }?.let(::buildOf) ?: return@mapNotNull null
@@ -112,7 +127,7 @@ object Releases {
             }
         }
         val pick = Channels.pick(builds, channel, System.currentTimeMillis(), listIsFull = builds.size >= LISTED) ?: return null
-        val apk = pick.apkUrl ?: "https://github.com/${app.repo}/releases/download/build-${pick.build}/${app.asset}"
+        val apk = pick.apkUrl ?: "https://github.com/$repo/releases/download/build-${pick.build}/${app.asset}"
         return Release(app, pick.build, apk, pick.pageUrl, channel)
     }
 
@@ -133,9 +148,7 @@ object Releases {
 
     /** From GitHub's API, which says the most about each build. */
     private fun listed(http: OkHttpClient, app: ShoalApp): List<Note> =
-        http.newCall(Request.Builder().url("https://api.github.com/repos/${repoOf(app)}/releases?per_page=30").build()).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("Answer ${response.code}")
-            val entries = org.json.JSONArray(response.body?.string() ?: error("Missing release notes"))
+        org.json.JSONArray(askApi(http, repoOf(app), app.repo, perPage = 30).second).let { entries ->
             (0 until entries.length()).mapNotNull { index ->
                 val entry = entries.getJSONObject(index)
                 val build = notedBuild(entry.optString("tag_name"), entry.optBoolean("draft")) ?: return@mapNotNull null
