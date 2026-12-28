@@ -107,8 +107,9 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
         if (!busy || !tapped) return@LaunchedEffect
         // Once the row has grown.
         delay(300)
-        tapped = false
         inView.bringIntoView(Rect(0f, 0f, room.width.toFloat(), room.height + margin))
+        // Only now, as this starts the effect again and would stop the scrolling.
+        tapped = false
     }
     val postponed by Graph.store.postponed.collectAsState()
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
