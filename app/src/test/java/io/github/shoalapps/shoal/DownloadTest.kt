@@ -207,6 +207,33 @@ class DownloadTest {
         assertEquals(listOf(null, "bytes=5-"), asked)
     }
 
+    @Test fun aConnectionThatTricklesIsLeftForAnother() = runBlocking {
+        val asked = mutableListOf<String?>()
+        val http = server(asked, mutableListOf()).newBuilder().apply { interceptors().add(0) { chain ->
+            val answer = chain.proceed(chain.request())
+            if (asked.size > 1) return@add answer
+            val whole = answer.body!!
+            val drops = object : Source {
+                override fun read(sink: Buffer, byteCount: Long): Long {
+                    Thread.sleep(20)
+                    return whole.source().read(sink, 1)
+                }
+                override fun timeout(): Timeout = Timeout.NONE
+                override fun close() = Unit
+            }.buffer()
+            answer.newBuilder().body(object : ResponseBody() {
+                override fun contentType(): MediaType? = null
+                override fun contentLength(): Long = whole.contentLength()
+                override fun source(): BufferedSource = drops
+            }).build()
+        } }.build()
+        val retried = mutableListOf<Long>()
+        val file = Releases.download(http, release, dir.root, allowDownload = { true }, abi = null, verified = { false }, retryDelay = 0, patience = 200, onRetry = { _, done -> retried += done }) { }
+        assertEquals(apk, file.readText())
+        assertEquals(1, retried.size)
+        assertEquals(listOf(null, "bytes=${retried.single()}-"), asked)
+    }
+
     @Test fun aLaterTryCarriesOnFromWhatWasKept() = runBlocking {
         val asked = mutableListOf<String?>()
         try {

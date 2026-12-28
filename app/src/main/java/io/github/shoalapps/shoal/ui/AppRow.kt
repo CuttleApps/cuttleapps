@@ -163,7 +163,7 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
 }
 
 /** "in 5 hours", or "tomorrow". Never less than an hour, as that's how often Cuttle Apps looks. */
-private fun fromNow(time: Long): String {
+internal fun fromNow(time: Long): String {
     val now = System.currentTimeMillis()
     return DateUtils.getRelativeTimeSpanString(maxOf(time, now + DateUtils.HOUR_IN_MILLIS), now, DateUtils.HOUR_IN_MILLIS).toString().replaceFirstChar { it.lowercase() }
 }

@@ -75,6 +75,7 @@ private fun pictures(app: ShoalApp): List<Picture> = when (app) {
     Catalog.reminders -> listOf(
         Picture(R.drawable.shot_cuttlenotes_1, "Your notes, side by side"),
         Picture(R.drawable.shot_cuttlenotes_2, "Plain Markdown files you keep"),
+        Picture(R.drawable.shot_cuttlenotes_4, "Lists, drawings, paintings and slides too"),
         Picture(R.drawable.shot_cuttlenotes_3, "See how your notes join up"),
     )
     Catalog.video -> listOf(
@@ -83,11 +84,18 @@ private fun pictures(app: ShoalApp): List<Picture> = when (app) {
         Picture(R.drawable.shot_cuttletube_2, "Choose what gets skipped"),
         Picture(R.drawable.shot_cuttletube_4, "Save whole playlists to your phone"),
     )
-    Catalog.social -> listOf(Picture(R.drawable.shot_cuttlefeed_1, "Bluesky, RSS and X in one place"))
+    Catalog.social -> listOf(
+        Picture(R.drawable.shot_cuttlefeed_1, "Bluesky, RSS and X in one place"),
+        Picture(R.drawable.shot_cuttlefeed_2, "Find feeds for what you love"),
+        Picture(R.drawable.shot_cuttlefeed_3, "Read articles without the clutter"),
+        Picture(R.drawable.shot_cuttlefeed_4, "Look up podcasts by name"),
+    )
     Catalog.manager -> listOf(
         Picture(R.drawable.shot_cuttleapps_1, "Every update in one tap"),
+        Picture(R.drawable.shot_cuttleapps_5, "What's new since you last looked"),
         Picture(R.drawable.shot_cuttleapps_2, "Updates on your home screen"),
         Picture(R.drawable.shot_cuttleapps_3, "See what changed in every app"),
+        Picture(R.drawable.shot_cuttleapps_6, "Dressed in the colours of the sea"),
         Picture(R.drawable.shot_cuttleapps_4, "Pick your apps and go"),
     )
     else -> emptyList()

@@ -382,5 +382,20 @@
   "While you were away": "Mientras no estabas",
   "The last 7 days": "Los últimos 7 días",
   "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "Para las actualizaciones que se instalan solas. En los últimos 7 días se han descargado {0}.",
-  "Happy New Year!": "¡Feliz Año Nuevo!"
+  "Happy New Year!": "¡Feliz Año Nuevo!",
+  "Lists, drawings, paintings and slides too": "También listas, dibujos, pinturas y diapositivas",
+  "Find feeds for what you love": "Encuentra canales sobre lo que te gusta",
+  "Read articles without the clutter": "Lee artículos sin distracciones",
+  "Look up podcasts by name": "Busca pódcasts por su nombre",
+  "What's new since you last looked": "Lo nuevo desde tu última visita",
+  "Dressed in the colours of the sea": "Con los colores del mar",
+  "Take a break from updates": "Tomar un descanso de las actualizaciones",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Nada se actualiza solo ni envía notificaciones hasta que termine. Puedes seguir iniciando actualizaciones.",
+  "Off": "No",
+  "3 days": "3 días",
+  "1 week": "1 semana",
+  "2 weeks": "2 semanas",
+  "Updates start again: {0}": "Las actualizaciones vuelven: {0}",
+  "End the break": "Terminar el descanso",
+  "Updates are taking a break": "Las actualizaciones están en pausa"
 }

@@ -121,6 +121,8 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
     val groups = Catalog.apps.groupBy { groupOf(stateOf(it), it.packageName in heldPackages) }
     val ready = groups[HomeGroup.READY].orEmpty()
     val installed = groups[HomeGroup.INSTALLED].orEmpty()
+    val pause by Graph.store.pause.collectAsState()
+    val resumes = pause.until.takeIf { settings.autoUpdate && pause.isOn(System.currentTimeMillis()) }
     val problem = sharedProblem(Catalog.apps.map(::stateOf))
     // Only promised when that's known for each of them.
     val current = installed.all { stateOf(it).run { latest != null && !updateAvailable } }
@@ -199,7 +201,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                         HomeItem.Notice -> notice?.let { NoticeCard(it, Modifier.animateItem(), onCheckUp) }
                         HomeItem.Away -> AwayCard(away, Modifier.animateItem(), onApp) { Graph.store.catchUp(away.maxOf { it.second.time }) }
                         HomeItem.Tide -> TideCard(
-                            problem, ready.size, current, settings.wifiOnly, settings.autoUpdate, silent = method != null && method != Installer.Method.STANDARD,
+                            problem, ready.size, current, settings.wifiOnly, settings.autoUpdate, silent = method != null && method != Installer.Method.STANDARD, resumes = resumes,
                             shoal = shoalOf(Catalog.apps, installed = { stateOf(it).installed != null }, ready = { it in ready }), onFish = onApp,
                             onUpdateAll = { download(ready) { Graph.startUpdateAll(it) } },
                         )
@@ -210,7 +212,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                         is HomeItem.Row -> AppRow(
                             item.app, stateOf(item.app), item.app.packageName == highlight, item.app.packageName == beside, item.app.packageName in heldPackages,
                             showMessage = problem == null, onInstall = { download(listOf(item.app)) { Graph.startInstall(item.app, it) } }, onOpen = { onApp(item.app) }, modifier = Modifier.animateItem(),
-                            restsUntil = if (settings.autoUpdate && stateOf(item.app).updateAvailable) restsUntil(context, item.app, method, Pace.of(settings.pace)) else null,
+                            restsUntil = if (settings.autoUpdate && stateOf(item.app).updateAvailable) restsUntil(context, item.app, method, Pace.of(settings.pace), resumes) else null,
                         )
                     }
                 }
@@ -219,10 +221,12 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
     }
 }
 
-/** When an update that goes in by itself will, if the app changed too lately for the chosen [pace]. */
-private fun restsUntil(context: Context, app: ShoalApp, method: Installer.Method?, pace: Pace): Long? {
-    val last = Pace.lastChange(Graph.store.history.value, app.packageName) ?: return null
-    if (method == null || !pace.resting(last, System.currentTimeMillis())) return null
+/** When an update that goes in by itself will, if the app changed too lately for the chosen [pace] or there's a break until [resumes]. */
+private fun restsUntil(context: Context, app: ShoalApp, method: Installer.Method?, pace: Pace, resumes: Long?): Long? {
+    val last = Pace.lastChange(Graph.store.history.value, app.packageName)
+    val rested = last?.takeIf { pace.resting(it, System.currentTimeMillis()) }?.let(pace::next)
+    val until = listOfNotNull(rested, resumes).maxOrNull()
+    if (method == null || until == null) return null
     val byItself = method != Installer.Method.STANDARD || app != Catalog.manager && Installer.canUpdateQuietly(context, app)
-    return if (byItself) pace.next(last) else null
+    return if (byItself) until else null
 }

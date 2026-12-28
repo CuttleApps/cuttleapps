@@ -329,6 +329,16 @@ def caught_up(name):
     wait("it to go", lambda: not find("While you were away") and find("Settings"))
 
 
+def later(hours):
+    """Moves the clock on, and starts the hourly check."""
+    shell("logcat -c")
+    shell(f"cmd alarm set-time {(int(shell('date +%s')) + hours * 3600) * 1000}")
+    time.sleep(5)
+    # Moving the clock may start it already.
+    if "Hourly check" not in shell("logcat -d -s CuttleApps"):
+        run_jobs()
+
+
 def daily():
     """After charging(): with "Daily", an app that was just updated is left alone until tomorrow. The clock is moved to get there."""
     adb("uninstall", NOTES)
@@ -349,14 +359,6 @@ def daily():
     shell("input keyevent SLEEP")
     shell("settings put global auto_time 0")
 
-    def later(hours):
-        shell("logcat -c")
-        shell(f"cmd alarm set-time {(int(shell('date +%s')) + hours * 3600) * 1000}")
-        time.sleep(5)
-        # Moving the clock may start it already.
-        if "Hourly check" not in shell("logcat -d -s CuttleApps"):
-            run_jobs()
-
     later(2)
     wait("the update to rest", lambda: "were updated lately" in shell("logcat -d -s CuttleApps"), 120)
     time.sleep(10)
@@ -373,6 +375,47 @@ def daily():
     later(24)
     after = wait("the next day's update", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
     note(f"CuttleNotes: {before} -> {after}, the next day")
+    shell("input keyevent WAKEUP")
+    crashes()
+
+
+def on_break():
+    """After daily(): during a break nothing goes in by itself, however long ago the last update was, and ending it brings updates back."""
+    adb("uninstall", NOTES)
+    install("older/Squill.apk", "-i", PKG)
+    before = build_of(NOTES)
+    shell("wm dismiss-keyguard")
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    tap(wait("the settings button", lambda: find("Settings")))
+    scroll_to("Take a break")
+    shell("input swipe 540 1400 540 1000 400")
+    time.sleep(1.5)
+    tap(wait("a week to choose", lambda: find("1 week")))
+    wait("Settings to say until when", lambda: any(n[0].startswith("Updates start again: ") for n in nodes()))
+    shot("break_chosen")
+    shell("input keyevent HOME")
+    shell("input keyevent SLEEP")
+    later(48)
+    wait("the hourly check to leave it", lambda: "taking a break" in shell("logcat -d -s CuttleApps"), 120)
+    time.sleep(10)
+    if build_of(NOTES) != before:
+        fail("CuttleNotes was updated during a break")
+    shell("input keyevent WAKEUP; wm dismiss-keyguard")
+    shell(f"am force-stop {PKG}")
+    open_app()
+    get_home()
+    end = wait("the button to end it", lambda: find("End the break"))
+    time.sleep(3)
+    shot("break")
+    tap(end)
+    wait("the break to be over", lambda: not find("End the break"))
+    shell("input keyevent HOME")
+    shell("input keyevent SLEEP")
+    later(24)
+    after = wait("updates to start again", lambda: (lambda build: build != before and build)(build_of(NOTES)), 180)
+    note(f"CuttleNotes: {before} -> {after}, after the break")
     shell("input keyevent WAKEUP")
     crashes()
 
@@ -1258,6 +1301,7 @@ if __name__ == "__main__":
         waits(screen_off=True)
         charging()
         daily()
+        on_break()
         note("Everything worked")
     else:
         {"downloads": downloads, "old": old, "all": main}[part]()

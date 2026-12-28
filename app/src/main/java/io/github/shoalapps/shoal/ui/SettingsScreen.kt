@@ -65,6 +65,7 @@ import io.github.shoalapps.common.expressive.SettingsGroupBuilder
 import io.github.shoalapps.common.expressive.SettingsLink
 import io.github.shoalapps.common.expressive.SettingsToggle
 import io.github.shoalapps.common.expressive.settingsGroup
+import io.github.shoalapps.shoal.data.Break
 import io.github.shoalapps.shoal.data.Channel
 import io.github.shoalapps.shoal.data.Pace
 import androidx.compose.foundation.layout.size
@@ -157,6 +158,18 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                         if (bytes > 0) "For updates that go in by themselves. Downloads came to ${Formatter.formatShortFileSize(context, bytes)} in the last 7 days." else "For updates that go in by themselves. You can always start one sooner.",
                         Pace.entries.map { it.label }, Pace.of(s.pace).ordinal, sh,
                     ) { i -> store.updateSettings { it.copy(pace = Pace.entries[i].key) } }
+                }
+                if (s.autoUpdate) row { sh ->
+                    val pause by store.pause.collectAsState()
+                    val on = pause.isOn(System.currentTimeMillis())
+                    Choices(
+                        "Take a break from updates",
+                        if (on) "Updates start again: ${fromNow(pause.until)}" else "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.",
+                        listOf("Off", "3 days", "1 week", "2 weeks"), if (on) Break.LENGTHS.indexOf(pause.days) + 1 else 0, sh,
+                    ) { i ->
+                        store.takeBreak(if (i == 0) 0 else Break.LENGTHS[i - 1])
+                        if (i > 0) UpdateWorker.clearReady(context)
+                    }
                 }
                 if (s.autoUpdate) row { sh ->
                     Toggle("Only while charging", "For updates that go in by themselves. The ones you start don't wait.", s.chargingOnly, sh) { v ->

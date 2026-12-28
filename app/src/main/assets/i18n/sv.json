@@ -337,5 +337,20 @@
   "While you were away": "Medan du var borta",
   "The last 7 days": "De senaste 7 dagarna",
   "For updates that go in by themselves. Downloads came to {0} in the last 7 days.": "För uppdateringar som installeras av sig själva. De senaste 7 dagarna laddades {0} ner.",
-  "Happy New Year!": "Gott nytt år!"
+  "Happy New Year!": "Gott nytt år!",
+  "Lists, drawings, paintings and slides too": "Även listor, teckningar, målningar och bilder",
+  "Find feeds for what you love": "Hitta flöden om det du gillar",
+  "Read articles without the clutter": "Läs artiklar utan allt runtomkring",
+  "Look up podcasts by name": "Sök poddar efter namn",
+  "What's new since you last looked": "Nyheter sedan du tittade senast",
+  "Dressed in the colours of the sea": "I havets färger",
+  "Take a break from updates": "Ta en paus från uppdateringar",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Inget uppdateras av sig självt eller skickar aviseringar förrän den är över. Du kan fortfarande starta uppdateringar själv.",
+  "Off": "Av",
+  "3 days": "3 dagar",
+  "1 week": "1 vecka",
+  "2 weeks": "2 veckor",
+  "Updates start again: {0}": "Uppdateringar börjar igen: {0}",
+  "End the break": "Avsluta pausen",
+  "Updates are taking a break": "Uppdateringarna har paus"
 }

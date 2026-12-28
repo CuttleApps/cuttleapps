@@ -57,6 +57,17 @@ class Store(context: Context) {
         prefs.edit().putStringSet("heldPackages", _heldPackages.value).apply()
     }
 
+    private val _pause = MutableStateFlow(Break(prefs.getLong("breakUntil", 0), prefs.getInt("breakDays", 0)))
+    /** The break from updates, if there is one. It stays on this phone, so it isn't among the [settings]. */
+    val pause: StateFlow<Break> = _pause
+    fun takeBreak(days: Int) {
+        val chosen = Break.of(days, System.currentTimeMillis())
+        _pause.value = chosen
+        prefs.edit().putLong("breakUntil", chosen.until).putInt("breakDays", chosen.days).apply()
+        // Whatever still waits afterwards is news again.
+        if (days > 0) announced = emptySet()
+    }
+
     /** Set once root worked, so automatic mode doesn't ask the root manager on every check. */
     var rootGranted: Boolean
         get() = prefs.getBoolean("rootGranted", false)
