@@ -392,5 +392,14 @@
   "Read articles without the clutter": "Lees artikelen zonder poespas",
   "Look up podcasts by name": "Zoek podcasts op naam",
   "What's new since you last looked": "Wat er nieuw is sinds je laatste bezoek",
-  "Dressed in the colours of the sea": "In de kleuren van de zee"
+  "Dressed in the colours of the sea": "In de kleuren van de zee",
+  "Take a break from updates": "Even pauze van updates",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Tot de pauze voorbij is, wordt niets vanzelf bijgewerkt en krijg je geen meldingen. Je kunt updates nog wel zelf starten.",
+  "Off": "Uit",
+  "3 days": "3 dagen",
+  "1 week": "1 week",
+  "2 weeks": "2 weken",
+  "Updates start again: {0}": "Updates gaan verder: {0}",
+  "End the break": "Pauze beëindigen",
+  "Updates are taking a break": "Updates hebben pauze"
 }

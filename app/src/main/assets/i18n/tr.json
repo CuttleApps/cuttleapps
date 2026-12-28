@@ -343,5 +343,14 @@
   "Read articles without the clutter": "Makaleleri sade bir şekilde okuyun",
   "Look up podcasts by name": "Podcast'leri adıyla arayın",
   "What's new since you last looked": "Son bakışınızdan bu yana yenilikler",
-  "Dressed in the colours of the sea": "Denizin renkleriyle"
+  "Dressed in the colours of the sea": "Denizin renkleriyle",
+  "Take a break from updates": "Güncellemelere ara ver",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Ara bitene kadar hiçbir şey kendiliğinden güncellenmez ve bildirim gelmez. Güncellemeleri yine de kendin başlatabilirsin.",
+  "Off": "Kapalı",
+  "3 days": "3 gün",
+  "1 week": "1 hafta",
+  "2 weeks": "2 hafta",
+  "Updates start again: {0}": "Güncellemeler yeniden başlıyor: {0}",
+  "End the break": "Arayı bitir",
+  "Updates are taking a break": "Güncellemelere ara verildi"
 }

@@ -41,6 +41,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
@@ -70,9 +72,9 @@ internal fun tideTitle(problem: String?, ready: Int, checking: Boolean, checkedB
     else -> "No updates waiting"
 }
 
-/** How things stand, in words and with the cuttlefish at sea. */
+/** How things stand, in words and with the cuttlefish at sea. It's asleep during a break from updates, which is over when it [resumes]. */
 @Composable
-internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, wifiOnly: Boolean, autoUpdate: Boolean, silent: Boolean, shoal: List<Swimmer> = emptyList(), onFish: (ShoalApp) -> Unit = {}, onUpdateAll: () -> Unit) {
+internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, wifiOnly: Boolean, autoUpdate: Boolean, silent: Boolean, resumes: Long? = null, shoal: List<Swimmer> = emptyList(), onFish: (ShoalApp) -> Unit = {}, onUpdateAll: () -> Unit) {
     val scope = rememberCoroutineScope()
     val colours = MaterialTheme.colorScheme
     val sky by rememberSky()
@@ -93,6 +95,7 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
                     Text(tideTitle(problem, ready, Graph.checking, Graph.lastCheck > 0, everythingCurrent), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     val line = when {
                         problem != null -> null
+                        resumes != null -> "Updates start again: ${fromNow(resumes)}"
                         ready == 0 && sky.newYear -> "Happy New Year!"
                         ready > 1 -> if (wifiOnly) "Downloads on Wi-Fi, one tap for all of them" else "One tap for all of them"
                         ready == 1 || !autoUpdate -> null
@@ -105,8 +108,9 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
                 if (ready < 2 && !below) check()
             }
             if (ready < 2 && below) Row(Modifier.padding(horizontal = 8.dp)) { check() }
+            if (resumes != null && problem == null) TextButton(onClick = { Graph.store.takeBreak(0) }, Modifier.padding(horizontal = 8.dp), colors = ButtonDefaults.textButtonColors(contentColor = words)) { Text("End the break") }
             if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, colors = if (night) ButtonDefaults.buttonColors(words, card, words.copy(alpha = .3f), words.copy(alpha = .6f)) else ButtonDefaults.buttonColors(), modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
-            Sea(card, seen(if (night) colours.inversePrimary else colours.primary, card, words), sky, shoal, onFish)
+            Sea(card, seen(if (night) colours.inversePrimary else colours.primary, card, words), sky, resumes != null && problem == null, shoal, onFish)
         }
     }
 }
@@ -119,10 +123,10 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
  * update waits. Touching one of those calls [onFish].
  *
  * The sky over them follows the clock, with a sun by day and the moon in its real phase by night.
- * At the New Year there are fireworks.
+ * At the New Year there are fireworks. While it's [asleep], the cuttlefish says so.
  */
 @Composable
-private fun Sea(behind: Color, colour: Color, sky: Sky, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
+private fun Sea(behind: Color, colour: Color, sky: Sky, asleep: Boolean, shoal: List<Swimmer>, onFish: (ShoalApp) -> Unit) {
     val fish = remember { SwimmingCuttlefish() }
     val emblems = remember { Emblems() }
     val swimmers by rememberUpdatedState(shoal)
@@ -180,6 +184,7 @@ private fun Sea(behind: Color, colour: Color, sky: Sky, shoal: List<Swimmer>, on
         }
         val slope = 7f * cos((x / 150.dp.toPx() - tide.value) * turn)
         drawCuttlefish(fish, Offset(x, surface(x) + 2.dp.toPx()), length, slope, sin(beat * turn), colour, behind)
+        if (asleep && !swimming) for (i in 0 until 3) drawZ((tide.value * .5f + .1f + i / 3f) % 1f, Offset(x + length * .3f, surface(x) - 14.dp.toPx()), colour, water)
         if (swimming) for (i in 0 until 5) {
             val life = (beat + i / 5f) % 1f
             drawCircle(
@@ -256,6 +261,19 @@ private fun DrawScope.drawEmblem(emblem: Path, middle: Offset, length: Float, ti
         scale(unit, unit, Offset.Zero)
         translate(-54f, -45.8f)
     }) { drawPath(emblem, colour) }
+}
+
+/** One of a sleeper's Zs, [life] of the way from its beginning at [from] to its end higher up. */
+private fun DrawScope.drawZ(life: Float, from: Offset, colour: Color, path: Path) {
+    val wide = (4 + 5 * life).dp.toPx()
+    val middle = from + Offset(16.dp.toPx() * life + 2.dp.toPx() * sin(life * 6), -22.dp.toPx() * life)
+    path.rewind()
+    path.moveTo(middle.x - wide / 2, middle.y - wide / 2)
+    path.relativeLineTo(wide, 0f)
+    path.relativeLineTo(-wide, wide)
+    path.relativeLineTo(wide, 0f)
+    // It comes and goes softly.
+    drawPath(path, colour.copy(alpha = sin(life * PI.toFloat()).pow(.6f)), style = Stroke(1.8f.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
 }
 
 /** Water from [top] down to the bottom. */

@@ -30,6 +30,8 @@ object CheckUp {
         val notifications: Boolean = true,
         val automatic: Boolean = true,
         val waitsForCharger: Boolean = false,
+        /** When the break from updates is over, or 0 without one. */
+        val breakUntil: Long = 0,
         /** When the hourly check last ran, or 0, and how long this version has been installed: updating it starts the count again. */
         val lastHourly: Long = 0,
         val installedFor: Long = 0,
@@ -58,6 +60,7 @@ object CheckUp {
             notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
             automatic = settings.autoUpdate,
             waitsForCharger = settings.chargingOnly && !Charger.pluggedIn(context),
+            breakUntil = Graph.store.pause.value.takeIf { it.isOn(now) }?.until ?: 0,
             lastHourly = Graph.store.lastHourly,
             installedFor = runCatching { now - context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime }.getOrDefault(0),
             space = context.cacheDir.usableSpace,
@@ -96,6 +99,7 @@ object CheckUp {
                     else -> add(Finding("The hourly check is planned", "It starts by itself."))
                 }
                 // Chosen in Settings, so there's nothing to put right.
+                if (breakUntil > 0) add(Finding("Updates are taking a break", "Updates start again: ${ago(breakUntil).replaceFirstChar { it.lowercase() }}"))
                 if (waitsForCharger) add(Finding("Updates wait for the charger", "Cuttle Apps is set to update by itself only while charging."))
             }
             add(if (notifications) Finding("Notifications are on") else Finding("Notifications are off", "You won't hear about updates that need a tap.", Fix.NOTIFICATIONS))
@@ -110,7 +114,7 @@ object CheckUp {
      * and a new install still has its questions to ask. What's in [aside] isn't brought up.
      */
     fun notice(facts: Facts, now: Long, silent: Boolean, aside: Set<String>, ago: (Long) -> String, amount: (Long) -> String): Finding? {
-        if (!facts.automatic) return null
+        if (!facts.automatic || facts.breakUntil > 0) return null
         val settled = facts.installedFor > DAY
         val worth = buildList {
             if (facts.backgroundBlocked || (settled && now - facts.lastHourly > DAY)) add(Fix.APP_PAGE)

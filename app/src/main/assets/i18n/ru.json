@@ -343,5 +343,14 @@
   "Read articles without the clutter": "Читайте статьи без лишнего",
   "Look up podcasts by name": "Ищите подкасты по названию",
   "What's new since you last looked": "Что нового с прошлого раза",
-  "Dressed in the colours of the sea": "В цветах моря"
+  "Dressed in the colours of the sea": "В цветах моря",
+  "Take a break from updates": "Сделать перерыв в обновлениях",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "До конца перерыва ничего не обновляется само и уведомления не приходят. Обновления по-прежнему можно запускать вручную.",
+  "Off": "Нет",
+  "3 days": "3 дня",
+  "1 week": "1 неделя",
+  "2 weeks": "2 недели",
+  "Updates start again: {0}": "Обновления возобновятся: {0}",
+  "End the break": "Закончить перерыв",
+  "Updates are taking a break": "В обновлениях перерыв"
 }

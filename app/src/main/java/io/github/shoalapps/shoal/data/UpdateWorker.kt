@@ -35,6 +35,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         val s = Graph.store.settings.value
         if (!s.autoUpdate) return Result.success()
         if (!isLater) Graph.store.lastHourly = System.currentTimeMillis()
+        if (Graph.store.pause.value.isOn(System.currentTimeMillis())) return Result.success().also { log("updates are taking a break") }
         // Android counts a connection before it has made sure it reaches the internet, just after the phone wakes for example.
         if (!NetworkPolicy.online() && runAttemptCount < 3) return Result.retry().also { log("the connection isn't ready yet") }
         if (!NetworkPolicy.allowed()) return Result.success().also { log("nothing may be downloaded now") }

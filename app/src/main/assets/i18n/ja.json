@@ -343,5 +343,14 @@
   "Read articles without the clutter": "記事をすっきり読む",
   "Look up podcasts by name": "ポッドキャストを名前で探す",
   "What's new since you last looked": "前回見てからの新しい点",
-  "Dressed in the colours of the sea": "海の色をまとって"
+  "Dressed in the colours of the sea": "海の色をまとって",
+  "Take a break from updates": "アップデートを休む",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "終わるまで自動アップデートも通知もありません。自分でアップデートを始めることはできます。",
+  "Off": "オフ",
+  "3 days": "3日",
+  "1 week": "1週間",
+  "2 weeks": "2週間",
+  "Updates start again: {0}": "アップデートの再開: {0}",
+  "End the break": "休みを終える",
+  "Updates are taking a break": "アップデートはお休み中です"
 }

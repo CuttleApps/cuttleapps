@@ -393,5 +393,14 @@
   "Read articles without the clutter": "Artikel lesen ohne Drumherum",
   "Look up podcasts by name": "Podcasts nach Namen suchen",
   "What's new since you last looked": "Was neu ist, seit du zuletzt da warst",
-  "Dressed in the colours of the sea": "In den Farben des Meeres"
+  "Dressed in the colours of the sea": "In den Farben des Meeres",
+  "Take a break from updates": "Pause von Updates",
+  "Nothing updates by itself or sends notifications until it's over. You can still start updates yourself.": "Bis sie vorbei ist, wird nichts von selbst aktualisiert und du bekommst keine Benachrichtigungen. Du kannst Updates weiterhin selbst starten.",
+  "Off": "Aus",
+  "3 days": "3 Tage",
+  "1 week": "1 Woche",
+  "2 weeks": "2 Wochen",
+  "Updates start again: {0}": "Updates gehen weiter: {0}",
+  "End the break": "Pause beenden",
+  "Updates are taking a break": "Updates machen Pause"
 }
