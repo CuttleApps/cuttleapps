@@ -104,7 +104,7 @@ fun AppPage(app: ShoalApp, onBack: () -> Unit) {
                         state.updateAvailable -> Button(onClick = install, wide) { Text("Update") }
                         app != Catalog.manager -> Button(onClick = { launch(context, app) }, wide) { Text("Open") }
                     }
-                    InstallMessage(state, install, Modifier.padding(top = 8.dp))
+                    InstallMessage(app, state, install, Modifier.padding(top = 8.dp))
                 }
             }
             item(key = "facts") { Facts(app, state) }

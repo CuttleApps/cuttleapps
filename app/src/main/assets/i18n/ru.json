@@ -352,5 +352,13 @@
   "2 weeks": "2 недели",
   "Updates start again: {0}": "Обновления возобновятся: {0}",
   "End the break": "Закончить перерыв",
-  "Updates are taking a break": "В обновлениях перерыв"
+  "Updates are taking a break": "В обновлениях перерыв",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "Android остановил установку, потому что разработчик не зарегистрирован в Google. Чтобы разрешить её, включите параметры разработчика, а затем «Разрешить приложения от непроверенных разработчиков». Сначала Android заставит подождать день.",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "Android не смог проверить, кто создал приложение. Подключитесь к интернету и попробуйте снова.",
+  "There isn't enough space on this phone": "На этом телефоне недостаточно места",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "Мешает приложение с чужой подписью. Сначала удалите его; вместе с ним удалится и то, что оно хранит на этом телефоне.",
+  "A newer version is already installed": "Более новая версия уже установлена",
+  "This version doesn't work on this phone": "Эта версия не работает на этом телефоне",
+  "The download was damaged. Trying again gets a new one.": "Загруженный файл повреждён. При новой попытке он загрузится заново.",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Установку остановили настройки безопасности телефона. Это может быть Play Защита или Auto Blocker на телефоне Samsung."
 }

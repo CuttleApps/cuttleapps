@@ -401,5 +401,13 @@
   "2 weeks": "2 weken",
   "Updates start again: {0}": "Updates gaan verder: {0}",
   "End the break": "Pauze beëindigen",
-  "Updates are taking a break": "Updates hebben pauze"
+  "Updates are taking a break": "Updates hebben pauze",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "Android hield het tegen omdat de ontwikkelaar niet bij Google is geregistreerd. Zet om het toe te staan Ontwikkelaarsopties aan en daarna 'Apps van niet-geverifieerde ontwikkelaars toestaan'. Android laat je eerst een dag wachten.",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "Android kon niet nagaan wie de app heeft gemaakt. Maak verbinding met internet en probeer het opnieuw.",
+  "There isn't enough space on this phone": "Er is niet genoeg ruimte op deze telefoon",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "Een app die door iemand anders is ondertekend, zit in de weg. Verwijder die eerst; daarmee verdwijnt ook wat die app op deze telefoon bewaart.",
+  "A newer version is already installed": "Er is al een nieuwere versie geïnstalleerd",
+  "This version doesn't work on this phone": "Deze versie werkt niet op deze telefoon",
+  "The download was damaged. Trying again gets a new one.": "De download was beschadigd. Opnieuw proberen haalt een nieuwe op.",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "De beveiligingsinstellingen van deze telefoon hielden het tegen. Dat kan Play Protect zijn, of Auto Blocker op een Samsung-telefoon."
 }

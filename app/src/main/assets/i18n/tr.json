@@ -352,5 +352,13 @@
   "2 weeks": "2 hafta",
   "Updates start again: {0}": "Güncellemeler yeniden başlıyor: {0}",
   "End the break": "Arayı bitir",
-  "Updates are taking a break": "Güncellemelere ara verildi"
+  "Updates are taking a break": "Güncellemelere ara verildi",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "Geliştirici Google'a kayıtlı olmadığı için Android bunu durdurdu. İzin vermek için Geliştirici seçeneklerini, ardından \"Doğrulanmamış geliştiricilerin uygulamalarına izin ver\" seçeneğini aç. Android önce bir gün bekletir.",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "Android uygulamayı kimin yaptığını kontrol edemedi. İnternete bağlanıp yeniden dene.",
+  "There isn't enough space on this phone": "Bu telefonda yeterli yer yok",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "Başkasının imzaladığı bir uygulama engel oluyor. Önce onu kaldır; bu, uygulamanın bu telefonda sakladıklarını da siler.",
+  "A newer version is already installed": "Daha yeni bir sürüm zaten yüklü",
+  "This version doesn't work on this phone": "Bu sürüm bu telefonda çalışmıyor",
+  "The download was damaged. Trying again gets a new one.": "İndirilen dosya bozuktu. Yeniden denersen yenisi indirilir.",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Bu telefonun güvenlik ayarları bunu durdurdu. Play Protect veya Samsung telefonlarda Auto Blocker olabilir."
 }

@@ -401,5 +401,13 @@
   "2 weeks": "2 tygodnie",
   "Updates start again: {0}": "Aktualizacje wrócą: {0}",
   "End the break": "Zakończ przerwę",
-  "Updates are taking a break": "Aktualizacje mają przerwę"
+  "Updates are taking a break": "Aktualizacje mają przerwę",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "Android to zablokował, bo deweloper nie jest zarejestrowany w Google. Aby zezwolić, włącz Opcje programisty, a potem „Zezwalaj na aplikacje od niezweryfikowanych deweloperów”. Android każe najpierw odczekać dzień.",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "Android nie mógł sprawdzić, kto stworzył aplikację. Połącz się z internetem i spróbuj ponownie.",
+  "There isn't enough space on this phone": "Na tym telefonie nie ma dość miejsca",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "Przeszkadza aplikacja podpisana przez kogoś innego. Najpierw ją odinstaluj, co usunie też to, co przechowuje na tym telefonie.",
+  "A newer version is already installed": "Nowsza wersja jest już zainstalowana",
+  "This version doesn't work on this phone": "Ta wersja nie działa na tym telefonie",
+  "The download was damaged. Trying again gets a new one.": "Pobrany plik był uszkodzony. Ponowna próba pobierze nowy.",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Zablokowały to ustawienia zabezpieczeń tego telefonu. Może to być Play Protect albo Auto Blocker na telefonie Samsung."
 }

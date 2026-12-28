@@ -771,7 +771,8 @@ def main():
         wait("the list to show it", lambda: find("Open", near="CuttleTube"))
     else:
         # A pull request's build isn't signed with the release key, so Android refuses to have both: they share a permission.
-        wait("Android's answer about CuttleTube", lambda: any("DUPLICATE_PERMISSION" in n[0] for n in nodes()), 120)
+        wait("Android's answer about CuttleTube", lambda: any(n[0].startswith("An app signed by someone else") for n in nodes()), 120)
+        shot("refused")
     crashes()
     if "DownloadService" in shell(f"dumpsys activity services {PKG}"):
         fail("the download's service is still running")

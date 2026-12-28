@@ -398,5 +398,13 @@
   "2 weeks": "2 semaines",
   "Updates start again: {0}": "Reprise des mises à jour : {0}",
   "End the break": "Terminer la pause",
-  "Updates are taking a break": "Les mises à jour sont en pause"
+  "Updates are taking a break": "Les mises à jour sont en pause",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "Android l'a empêché car le développeur n'est pas enregistré auprès de Google. Pour l'autoriser, activez les options pour les développeurs, puis « Autoriser les applis de développeurs non validés ». Android vous fait d'abord attendre un jour.",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "Android n'a pas pu vérifier qui a créé l'appli. Connectez-vous à Internet et réessayez.",
+  "There isn't enough space on this phone": "Il n'y a pas assez d'espace sur ce téléphone",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "Une appli signée par quelqu'un d'autre bloque l'installation. Désinstallez-la d'abord, ce qui supprime aussi ce qu'elle garde sur ce téléphone.",
+  "A newer version is already installed": "Une version plus récente est déjà installée",
+  "This version doesn't work on this phone": "Cette version ne fonctionne pas sur ce téléphone",
+  "The download was damaged. Trying again gets a new one.": "Le téléchargement était endommagé. Réessayer en récupère un nouveau.",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Les paramètres de sécurité de ce téléphone l'ont empêché. Il peut s'agir de Play Protect, ou d'Auto Blocker sur un téléphone Samsung."
 }

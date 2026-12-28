@@ -398,5 +398,13 @@
   "2 weeks": "2 semanas",
   "Updates start again: {0}": "As atualizações recomeçam: {0}",
   "End the break": "Terminar a pausa",
-  "Updates are taking a break": "As atualizações estão em pausa"
+  "Updates are taking a break": "As atualizações estão em pausa",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "O Android impediu-o porque o programador não está registado na Google. Para permitir, ative as opções de programador e depois «Permitir apps de programadores não validados». O Android faz esperar um dia primeiro.",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "O Android não conseguiu verificar quem fez a app. Ligue-se à Internet e tente novamente.",
+  "There isn't enough space on this phone": "Não há espaço suficiente neste telemóvel",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "Uma app assinada por outra pessoa está a impedir. Desinstale-a primeiro, o que também remove o que guarda neste telemóvel.",
+  "A newer version is already installed": "Já está instalada uma versão mais recente",
+  "This version doesn't work on this phone": "Esta versão não funciona neste telemóvel",
+  "The download was damaged. Trying again gets a new one.": "A transferência estava danificada. Tentar novamente obtém uma nova.",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "As definições de segurança deste telemóvel impediram-no. Pode ser o Play Protect, ou o Auto Blocker num telemóvel Samsung."
 }

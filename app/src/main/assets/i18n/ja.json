@@ -352,5 +352,13 @@
   "2 weeks": "2週間",
   "Updates start again: {0}": "アップデートの再開: {0}",
   "End the break": "休みを終える",
-  "Updates are taking a break": "アップデートはお休み中です"
+  "Updates are taking a break": "アップデートはお休み中です",
+  "Android stopped it because the developer isn't registered with Google. To allow it, turn on Developer options, then \"Allow apps from unverified developers\". Android makes you wait a day first.": "開発者が Google に登録されていないため、Android がインストールを止めました。許可するには、開発者向けオプションをオンにしてから「未確認のデベロッパーのアプリを許可」をオンにしてください。その前に1日待つ必要があります。",
+  "Android couldn't check who made the app. Connect to the internet and try again.": "Android がアプリの作成者を確認できませんでした。インターネットに接続して、もう一度お試しください。",
+  "There isn't enough space on this phone": "このスマートフォンの空き容量が足りません",
+  "An app signed by someone else is in the way. Uninstall that one first, which also removes what it keeps on this phone.": "別の人が署名したアプリが妨げになっています。先にそのアプリをアンインストールしてください。このスマートフォンに保存されているそのアプリのデータも削除されます。",
+  "A newer version is already installed": "新しいバージョンがすでにインストールされています",
+  "This version doesn't work on this phone": "このバージョンはこのスマートフォンでは動きません",
+  "The download was damaged. Trying again gets a new one.": "ダウンロードしたファイルが壊れていました。もう一度試すと新しくダウンロードします。",
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "このスマートフォンのセキュリティ設定がインストールを止めました。Play プロテクトか、Samsung の場合は Auto Blocker かもしれません。"
 }

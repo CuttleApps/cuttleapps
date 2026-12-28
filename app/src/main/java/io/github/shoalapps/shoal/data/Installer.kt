@@ -176,8 +176,23 @@ class InstallResultReceiver : BroadcastReceiver() {
                 if (!Graph.askLater(pkg, confirm)) context.startActivity(confirm)
             }
             PackageInstaller.STATUS_SUCCESS -> Installer.report(pkg, Installer.Outcome.Installed)
-            PackageInstaller.STATUS_FAILURE_ABORTED -> Installer.report(pkg, Installer.Outcome.Failed("Cancelled"))
-            else -> Installer.report(pkg, Installer.Outcome.Failed(intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "Install failed"))
+            else -> {
+                // Only there when it was about who made the app, which older Android doesn't check.
+                val verification = PackageInstaller.EXTRA_DEVELOPER_VERIFICATION_FAILURE_REASON.let { if (intent.hasExtra(it)) intent.getIntExtra(it, 0) else null }
+                Installer.report(pkg, Installer.Outcome.Failed(
+                    if (status == PackageInstaller.STATUS_FAILURE_ABORTED && verification == null) "Cancelled"
+                    else Refusal.failure(nameOf(status), intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE), verification),
+                ))
+            }
         }
+    }
+
+    private fun nameOf(status: Int): String? = when (status) {
+        PackageInstaller.STATUS_FAILURE_BLOCKED -> "STATUS_FAILURE_BLOCKED"
+        PackageInstaller.STATUS_FAILURE_CONFLICT -> "STATUS_FAILURE_CONFLICT"
+        PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "STATUS_FAILURE_INCOMPATIBLE"
+        PackageInstaller.STATUS_FAILURE_INVALID -> "STATUS_FAILURE_INVALID"
+        PackageInstaller.STATUS_FAILURE_STORAGE -> "STATUS_FAILURE_STORAGE"
+        else -> null
     }
 }

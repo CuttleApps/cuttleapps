@@ -54,6 +54,7 @@ import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.HistoryEntry
 import io.github.shoalapps.shoal.data.UpdateDay
+import io.github.shoalapps.shoal.data.Refusal
 import io.github.shoalapps.shoal.data.UpdateHistory
 import java.time.Instant
 import java.time.ZoneId
@@ -198,7 +199,7 @@ private fun HistoryCard(entry: HistoryEntry) {
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            entry.message?.let { Text(AppLanguage.text(it), localise = false, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
+            entry.message?.let { Text(AppLanguage.text(Refusal.words(it)), localise = false, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
             if (changes.isNotEmpty()) ChangeList(if (open) changes else changes.take(FEW))
             if (more && !open) Text("Show ${changes.size - FEW} more", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }

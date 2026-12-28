@@ -12,6 +12,7 @@ import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.DownloadService
 import io.github.shoalapps.shoal.data.InUse
 import io.github.shoalapps.shoal.data.Installer
+import io.github.shoalapps.shoal.data.Refusal
 import io.github.shoalapps.shoal.data.Releases
 import io.github.shoalapps.shoal.data.Store
 import io.github.shoalapps.shoal.data.ShoalApp
@@ -369,9 +370,10 @@ object Graph {
             }
             is Installer.Outcome.Failed -> {
                 waiting.remove(pkg)
+                android.util.Log.w("CuttleApps", "${app.name} didn't go in: ${outcome.message}")
                 recordFailure(app, outcome.message)
                 // Android couldn't read the file, so trying again needs a new one.
-                if ("INSTALL_PARSE_FAILED" in outcome.message || "INSTALL_FAILED_INVALID_APK" in outcome.message) {
+                if (Refusal.of(outcome.message) == Refusal.DAMAGED) {
                     this.app.cacheDir.listFiles { f -> f.name.startsWith("$pkg-") }?.forEach { it.delete() }
                 }
                 set(app) { it.copy(progress = null, download = null, message = outcome.message, messageKind = AppState.MessageKind.INSTALL) }
