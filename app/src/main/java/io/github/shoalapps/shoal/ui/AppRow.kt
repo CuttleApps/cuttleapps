@@ -23,6 +23,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -81,6 +82,7 @@ import io.github.shoalapps.shoal.Graph
 import io.github.shoalapps.shoal.R
 import io.github.shoalapps.shoal.data.Catalog
 import io.github.shoalapps.shoal.data.Changelog
+import io.github.shoalapps.shoal.data.Refusal
 import io.github.shoalapps.shoal.data.ShoalApp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -157,7 +159,7 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
                 }
             }
             if (busy) InstallProgress(app, state, Modifier.padding(top = 12.dp))
-            if (showMessage) InstallMessage(state, onInstall, Modifier.padding(top = 8.dp))
+            if (showMessage) InstallMessage(app, state, onInstall, Modifier.padding(top = 8.dp))
         }
     }
 }
@@ -200,10 +202,12 @@ internal fun InstallProgress(app: ShoalApp, state: AppState, modifier: Modifier 
 
 /** What went wrong, with the button that puts it right. */
 @Composable
-internal fun InstallMessage(state: AppState, onInstall: () -> Unit, modifier: Modifier = Modifier) {
+internal fun InstallMessage(app: ShoalApp, state: AppState, onInstall: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val message = state.message ?: return
+    val refusal = if (state.messageKind == AppState.MessageKind.INSTALL) Refusal.of(message) else null
+    if (refusal != null) return RefusalMessage(refusal, app, state.installed != null, onInstall, modifier)
     // Read out when it comes up, since the finger may be anywhere by then.
     Row(modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
         Text(message, style = MaterialTheme.typography.bodySmall, color = if (state.messageKind == AppState.MessageKind.INFO) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
@@ -214,6 +218,30 @@ internal fun InstallMessage(state: AppState, onInstall: () -> Unit, modifier: Mo
                 runCatching { context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))) }
             }) { Text("Allow") }
             AppState.MessageKind.INFO -> Unit
+        }
+    }
+}
+
+/** Why Android turned an install down, over the buttons that may help. */
+@Composable
+private fun RefusalMessage(refusal: Refusal, app: ShoalApp, installed: Boolean, onInstall: () -> Unit, modifier: Modifier) {
+    val context = LocalContext.current
+    val page = when (refusal) {
+        Refusal.SPACE -> Settings.ACTION_INTERNAL_STORAGE_SETTINGS
+        Refusal.BLOCKED -> Settings.ACTION_SECURITY_SETTINGS
+        // Developer options come with tapping the build number, which is on the page about the phone.
+        Refusal.DEVELOPER -> if (Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1) Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS else Settings.ACTION_DEVICE_INFO_SETTINGS
+        else -> null
+    }
+    Column(modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        Text(refusal.words, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (page != null) TextButton(onClick = { openFirst(context, Intent(page)) }) { Text("Open Android's settings") }
+            if (refusal == Refusal.OTHER_SIGNER && installed) TextButton(onClick = {
+                runCatching { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))) }
+            }) { Text("App info") }
+            // Nothing changes by trying these again.
+            if (refusal != Refusal.OLDER && refusal != Refusal.UNSUITED) TextButton(onClick = onInstall) { Text("Try again") }
         }
     }
 }

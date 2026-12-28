@@ -54,6 +54,37 @@ class ReleasesTest {
         assertEquals("build-66", Releases.latestTag(http, "ShoalApps/swordfish")?.first)
     }
 
+    /** GitHub after ShoalApps became NewName: its API only knows the new name, and answers the old one with [forOld]. */
+    private fun renamed(asked: MutableList<String>, forOld: Int = 404) = okhttp3.OkHttpClient.Builder().addInterceptor { chain ->
+        val request = chain.request()
+        val url = request.url.toString().also { asked += it }
+        val answer = okhttp3.Response.Builder().request(request).protocol(okhttp3.Protocol.HTTP_2).message("")
+        when {
+            url.startsWith("https://api.github.com/repos/NewName/angelfish/") -> answer.code(200).body("[]".toResponseBody())
+            url == "https://github.com/ShoalApps/angelfish/releases/latest" -> answer.code(301).header("Location", "https://github.com/NewName/angelfish/releases/latest").body("".toResponseBody())
+            url == "https://github.com/NewName/angelfish/releases/latest" -> answer.code(302).header("Location", "https://github.com/NewName/angelfish/releases/tag/build-5").body("".toResponseBody())
+            else -> answer.code(if ("api.github.com" in url) forOld else 404).body("".toResponseBody())
+        }.build()
+    }.build()
+
+    @Test fun theApiIsAskedAgainByARenamedOrganisationsNewName() {
+        val asked = mutableListOf<String>()
+        assertEquals("NewName/angelfish" to "[]", Releases.askApi(renamed(asked), "ShoalApps/angelfish", "ShoalApps/angelfish", 100))
+        assertEquals("https://api.github.com/repos/NewName/angelfish/releases?per_page=100", asked.last())
+        // Once the new name is known, that's all it takes.
+        asked.clear()
+        Releases.askApi(renamed(asked), "NewName/angelfish", "ShoalApps/angelfish", 100)
+        assertEquals(1, asked.size)
+        // A name that no longer leads anywhere falls back to the one the app came with.
+        assertEquals("NewName/angelfish", Releases.askApi(renamed(asked), "Between/angelfish", "ShoalApps/angelfish", 100).first)
+    }
+
+    @Test fun beingTurnedAwayForAskingTooOftenIsNoRename() {
+        val asked = mutableListOf<String>()
+        org.junit.Assert.assertThrows(java.io.IOException::class.java) { Releases.askApi(renamed(asked, forOld = 403), "ShoalApps/angelfish", "ShoalApps/angelfish", 100) }
+        assertEquals(1, asked.size)
+    }
+
     @Test fun aRenamedOrganisationIsFollowed() {
         assertEquals("NewName/cuttletube", Releases.repoIn("https://github.com/NewName/cuttletube/releases/tag/build-5"))
         assertNull(Releases.repoIn("https://example.com/NewName/cuttletube/releases/tag/build-5"))

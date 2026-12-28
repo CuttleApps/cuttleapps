@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir older
           # Any CuttleNotes with a newer release will do: Cuttle Apps updates it to the newest.
-          gh release download build-40 --repo "$GITHUB_REPOSITORY_OWNER/squill" --pattern Squill.apk --dir older
+          gh release download build-40 --repo "$GITHUB_REPOSITORY_OWNER/cuttlenotes" --pattern Squill.apk --dir older
           if ${{ inputs.over-last-release }}; then gh release download --repo "$GITHUB_REPOSITORY" --pattern CuttleApps.apk --dir older; fi
 
       - name: Check what shrinking must leave in

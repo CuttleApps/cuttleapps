@@ -1,14 +1,18 @@
 [
   {
-    "title": "Take a break from updates",
-    "body": "For 3 days, a week or two, nothing updates by itself and no notifications arrive, for a holiday or exams. It's in Settings, and the cuttlefish sleeps until it's over."
+    "title": "Moving to Cuttle",
+    "body": "Angelfish, Butterflyfish and Squill become CuttleTube, CuttleFeed and CuttleNotes with everything in them kept. A new screen moves them over in one go and shows how far each has got. It's in Settings too."
   },
   {
-    "title": "New pictures of the apps",
-    "body": "Each app's page shows how it looks today, and CuttleFeed has four pictures instead of one."
+    "title": "Cuttle file names",
+    "body": "Updates are downloaded under their Cuttle names now, because the old ones won't be published any more."
   },
   {
-    "title": "Downloads that don't get stuck",
-    "body": "When a connection slows to a trickle, the download carries on over a new one."
+    "title": "One channel for now",
+    "body": "Stable, Beta and Nightly all get every build as soon as it's published. Your choice is kept for when they differ again."
+  },
+  {
+    "title": "Clearer words when an install fails",
+    "body": "Instead of a code, Cuttle Apps says why Android refused it, such as too little space or a security setting, with a button to the right page."
   }
 ]

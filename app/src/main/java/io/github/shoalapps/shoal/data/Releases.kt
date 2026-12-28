@@ -24,7 +24,7 @@ object Releases {
         val fraction get() = if (total != null) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
     }
 
-    private val chosenChannel get() = Channel.of(io.github.shoalapps.shoal.Graph.store.settings.value.channel)
+    private val chosenChannel get() = Channels.offered(Channel.of(io.github.shoalapps.shoal.Graph.store.settings.value.channel))
 
     /**
      * Where an app's releases are now. GitHub sends old addresses on after an organisation or
@@ -35,7 +35,7 @@ object Releases {
         runCatching { org.json.JSONObject(saved.getString(app.packageName, null) ?: "").getString("page") }.getOrNull()?.let(::repoIn) ?: app.repo
 
     /** Downloads the app's newest release in any browser. */
-    fun shareLink(app: ShoalApp) = "https://github.com/${repoOf(app)}/releases/latest/download/${app.newAsset ?: app.asset}"
+    fun shareLink(app: ShoalApp) = "https://github.com/${repoOf(app)}/releases/latest/download/${app.asset}"
 
     /** "owner/name" from a release page's address, or null if it isn't one. */
     internal fun repoIn(page: String): String? =
@@ -93,26 +93,41 @@ object Releases {
         return null
     }
 
+    /**
+     * A repository's releases from GitHub's API as JSON, and which repository that was. The API knows nothing of an
+     * organisation's old name, unlike github.com, so that's asked where the [known] one went, or else the [original].
+     */
+    internal fun askApi(http: OkHttpClient, known: String, original: String, perPage: Int): Pair<String, String> {
+        fun ask(repo: String) = http.newCall(Request.Builder().url("https://api.github.com/repos/$repo/releases?per_page=$perPage").build()).execute()
+            .use { it.code to if (it.isSuccessful) it.body?.string() else null }
+        val (code, answer) = ask(known)
+        if (answer != null) return known to answer
+        // Too many questions from this address, which another name doesn't change.
+        if (code != 403 && code != 429) {
+            val moved = (latestTag(http, known) ?: latestTag(http, original))?.let { (_, page) -> repoIn(page) }
+            if (moved != null && moved != known) ask(moved).second?.let { return moved to it }
+        }
+        throw java.io.IOException("GitHub's API answered $code")
+    }
+
     private const val LISTED = 100
 
     /** Beta and Stable need each build's age, which only the API gives. */
     private fun forChannel(http: OkHttpClient, app: ShoalApp, channel: Channel): Release? {
-        val request = Request.Builder().url("https://api.github.com/repos/${repoOf(app)}/releases?per_page=$LISTED").build()
-        val builds = http.newCall(request).execute().use { response ->
-            check(response.isSuccessful) { "Couldn't reach GitHub" }
-            val entries = org.json.JSONArray(response.body?.string() ?: error("Couldn't reach GitHub"))
+        val (repo, answer) = askApi(http, repoOf(app), app.repo, LISTED)
+        val builds = org.json.JSONArray(answer).let { entries ->
             (0 until entries.length()).mapNotNull { i ->
                 val e = entries.getJSONObject(i)
                 val build = e.optString("tag_name").takeIf { it.matches(Regex("build-[0-9]+")) }?.let(::buildOf) ?: return@mapNotNull null
                 if (e.optBoolean("draft")) return@mapNotNull null
                 val published = runCatching { java.time.Instant.parse(e.optString("published_at")).toEpochMilli() }.getOrNull() ?: return@mapNotNull null
                 val assets = e.optJSONArray("assets")
-                val apk = assets?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.firstOrNull { it.optString("name") in listOf(app.asset, app.newAsset) }?.optString("browser_download_url") }
+                val apk = assets?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.firstOrNull { it.optString("name") in listOf(app.asset, app.oldAsset) }?.optString("browser_download_url") }
                 PublishedBuild(build, published, e.optBoolean("prerelease"), apk, e.optString("html_url"))
             }
         }
         val pick = Channels.pick(builds, channel, System.currentTimeMillis(), listIsFull = builds.size >= LISTED) ?: return null
-        val apk = pick.apkUrl ?: "https://github.com/${app.repo}/releases/download/build-${pick.build}/${app.asset}"
+        val apk = pick.apkUrl ?: "https://github.com/$repo/releases/download/build-${pick.build}/${app.asset}"
         return Release(app, pick.build, apk, pick.pageUrl, channel)
     }
 
@@ -133,9 +148,7 @@ object Releases {
 
     /** From GitHub's API, which says the most about each build. */
     private fun listed(http: OkHttpClient, app: ShoalApp): List<Note> =
-        http.newCall(Request.Builder().url("https://api.github.com/repos/${repoOf(app)}/releases?per_page=30").build()).execute().use { response ->
-            if (!response.isSuccessful) throw java.io.IOException("Answer ${response.code}")
-            val entries = org.json.JSONArray(response.body?.string() ?: error("Missing release notes"))
+        org.json.JSONArray(askApi(http, repoOf(app), app.repo, perPage = 30).second).let { entries ->
             (0 until entries.length()).mapNotNull { index ->
                 val entry = entries.getJSONObject(index)
                 val build = notedBuild(entry.optString("tag_name"), entry.optBoolean("draft")) ?: return@mapNotNull null
@@ -188,12 +201,12 @@ object Releases {
     /**
      * Where a release's APK may be, best first: the small one for this phone's processor, named like
      * CuttleTube-arm64-v8a.apk, then the one for every phone. Not every app or release has the small
-     * ones, and releases from before the rename only have the old name.
+     * ones, releases from before the rename only have the old name, and those after it stop having it.
      */
     internal fun downloadUrls(release: Release, abi: String?): List<String> {
         val folder = release.apkUrl.substringBeforeLast('/')
-        val small = if (abi.isNullOrEmpty()) emptyList() else listOfNotNull(release.app.newAsset, release.app.asset).map { "$folder/${it.removeSuffix(".apk")}-$abi.apk" }
-        return (small + release.apkUrl + listOfNotNull(release.app.newAsset?.let { "$folder/$it" })).distinct()
+        val small = if (abi.isNullOrEmpty()) emptyList() else listOfNotNull(release.app.asset, release.app.oldAsset).map { "$folder/${it.removeSuffix(".apk")}-$abi.apk" }
+        return (small + release.apkUrl + listOfNotNull(release.app.asset, release.app.oldAsset).map { "$folder/$it" }).distinct()
     }
 
     /** How big a release's download is for this phone, or null if that can't be told. Asks for its first byte only. */

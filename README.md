@@ -3,8 +3,8 @@
   <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal.svg" alt="Cuttle Apps" width="100%">
 </picture></a>
 
-Cuttle Apps installs [CuttleTube](https://github.com/ShoalApps/angelfish), [CuttleFeed](https://github.com/ShoalApps/butterflyfish)
-and [CuttleNotes](https://github.com/ShoalApps/squill) from their GitHub releases, then keeps them and itself up to date.
+Cuttle Apps installs [CuttleTube](https://github.com/ShoalApps/cuttletube), [CuttleFeed](https://github.com/ShoalApps/cuttlefeed)
+and [CuttleNotes](https://github.com/ShoalApps/cuttlenotes) from their GitHub releases, then keeps them and itself up to date.
 It used to be called Shoal.
 
 <p>
@@ -20,7 +20,7 @@ The [help page](https://shoalapps.github.io/help.html#install) goes through it s
 
 You can also get it through [Obtainium](https://obtainium.imranr.dev):
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.shoalapps.shoal%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FShoalApps%2Fshoal%22%2C%22author%22%3A%22Cuttle%20Apps%22%2C%22name%22%3A%22Cuttle%20Apps%22%2C%22additionalSettings%22%3A%22%7B%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22build%20%5C%5C%5C%5Cd%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECuttleApps%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22build-%28%5C%5C%5C%5Cd%2B%29%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%220.1.%241%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/obtainium.png" alt="Get Cuttle Apps on Obtainium" height="48"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.shoalapps.shoal%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FShoalApps%2Fcuttleapps%22%2C%22author%22%3A%22Cuttle%20Apps%22%2C%22name%22%3A%22Cuttle%20Apps%22%2C%22additionalSettings%22%3A%22%7B%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22build%20%5C%5C%5C%5Cd%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECuttleApps%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22build-%28%5C%5C%5C%5Cd%2B%29%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%220.1.%241%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/obtainium.png" alt="Get Cuttle Apps on Obtainium" height="48"></a>
 
 ## What it does
 
@@ -33,8 +33,8 @@ You can also get it through [Obtainium](https://obtainium.imranr.dev):
 - Shows download sizes, waits for Wi-Fi unless you say otherwise, and carries on where it stopped if the connection drops
 - Can share your sign-ins with the other apps on the phone
 
-Settings has three release channels. Nightly is every build and is the default. Beta builds have been out for two days, and Stable
-ones for a week. Moving to a slower channel never takes an app back a version.
+For now everyone gets every build as soon as it's published. The slower channels, Beta and Stable, are switched off in
+`Channel.kt` (`Channels.TOGETHER`), and what people chose is kept for when they return.
 
 ### Shevery and Shizuku
 
@@ -49,7 +49,7 @@ install and update CuttleNotes, and opens every screen. The release is only publ
 run, and the latest screenshots are on the `ci-shots` branch.
 
 Put changes people would notice in `app/src/main/assets/whats-new.json` before a release. `ci/release_notes.py` copies them to GitHub, or
-lists the commit titles if the file hasn't changed. Marking a GitHub release as a pre-release keeps it off Beta and Stable.
+lists the commit titles if the file hasn't changed. A GitHub release marked as a pre-release isn't offered to anyone.
 
 A release can also hold smaller APKs for one type of processor, such as `CuttleTube-arm64-v8a.apk`. Cuttle Apps picks the right one,
 or the full APK if there isn't one.

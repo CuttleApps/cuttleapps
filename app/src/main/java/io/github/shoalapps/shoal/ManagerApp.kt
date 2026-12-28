@@ -12,6 +12,8 @@ import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.DownloadService
 import io.github.shoalapps.shoal.data.InUse
 import io.github.shoalapps.shoal.data.Installer
+import io.github.shoalapps.shoal.data.Move
+import io.github.shoalapps.shoal.data.Refusal
 import io.github.shoalapps.shoal.data.Releases
 import io.github.shoalapps.shoal.data.Store
 import io.github.shoalapps.shoal.data.ShoalApp
@@ -35,6 +37,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import io.github.shoalapps.shoal.data.Channel
+import io.github.shoalapps.shoal.data.Channels
 import io.github.shoalapps.shoal.data.NetworkPolicy
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
@@ -115,7 +118,11 @@ object Graph {
 
     /** Re-reads what's installed (cheap; after installs and on resume). */
     fun refreshInstalled() {
-        for (a in Catalog.apps) set(a) { it.copy(installed = Releases.installedBuild(this.app, a), latest = it.latest ?: Releases.cached(a)) }
+        for (a in Catalog.apps) {
+            val build = Releases.installedBuild(this.app, a)
+            if (Move.isOld(a, build)) Move.installedAt(this.app, a)?.let { store.rememberOldCopy(a.packageName, it) }
+            set(a) { it.copy(installed = build, latest = it.latest ?: Releases.cached(a)) }
+        }
         refreshUpdateCount()
     }
 
@@ -158,7 +165,8 @@ object Graph {
                 } }
                 return@withLock false
             }
-            val channel = Channel.of(store.settings.value.channel)
+            val chosen = store.settings.value.channel
+            val channel = Channels.offered(Channel.of(chosen))
             val results = coroutineScope {
                 Catalog.apps.map { a ->
                     async(Dispatchers.IO) {
@@ -170,7 +178,7 @@ object Graph {
                 }.awaitAll()
             }
             // The channel changed meanwhile: these builds are for the old one, and another check follows.
-            if (channel.key != store.settings.value.channel) return@withLock false
+            if (chosen != store.settings.value.channel) return@withLock false
             results.forEach { (a, r) ->
                 set(a) { state -> r.fold(
                     { release -> if (release == null && channel != Channel.NIGHTLY) state.copy(latest = null, message = "No ${channel.label} build yet. New builds arrive after ${channel.minAgeDays} days.", messageKind = AppState.MessageKind.INFO)
@@ -237,6 +245,11 @@ object Graph {
     fun startInstallAll(apps: List<ShoalApp>, mobileData: Boolean = false) = startSeveral {
         // One may have been installed from its own button while it waited its turn.
         for (a in apps) if (state(a).installed == null) install(a, mobileData = mobileData)
+    }
+
+    /** Updates the apps that still have their old names, one after another. */
+    fun startMove(apps: List<ShoalApp>, mobileData: Boolean = false) = startSeveral {
+        for (a in apps) if (Move.isOld(a, state(a).installed) && eligible(a)) install(a, mobileData = mobileData)
     }
 
     private fun startSeveral(work: suspend () -> Unit) {
@@ -369,9 +382,10 @@ object Graph {
             }
             is Installer.Outcome.Failed -> {
                 waiting.remove(pkg)
+                android.util.Log.w("CuttleApps", "${app.name} didn't go in: ${outcome.message}")
                 recordFailure(app, outcome.message)
                 // Android couldn't read the file, so trying again needs a new one.
-                if ("INSTALL_PARSE_FAILED" in outcome.message || "INSTALL_FAILED_INVALID_APK" in outcome.message) {
+                if (Refusal.of(outcome.message) == Refusal.DAMAGED) {
                     this.app.cacheDir.listFiles { f -> f.name.startsWith("$pkg-") }?.forEach { it.delete() }
                 }
                 set(app) { it.copy(progress = null, download = null, message = outcome.message, messageKind = AppState.MessageKind.INSTALL) }

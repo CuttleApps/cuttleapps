@@ -22,6 +22,9 @@ object DataMover {
     var justMoved = false
         private set
 
+    /** Whether this app has taken over everything from the old one, so that one isn't needed any more. */
+    fun broughtOver(context: Context) = context.getSharedPreferences("moved", Context.MODE_PRIVATE).getBoolean("brought", false)
+
     /** Runs before anything reads settings. Safe to call every launch. */
     fun run(context: Context) {
         val marker = context.getSharedPreferences("moved", Context.MODE_PRIVATE)
@@ -36,7 +39,7 @@ object DataMover {
                 ?.use { if (it.moveToFirst()) it.getString(0) else null }
         }.getOrNull() ?: return
         runCatching { import(context, JSONObject(json)) }.onSuccess {
-            marker.edit().putBoolean("done", true).commit()
+            marker.edit().putBoolean("done", true).putBoolean("brought", true).commit()
             justMoved = true
         }
     }
@@ -51,10 +54,15 @@ object DataMover {
             .setMessage(if (justMoved) "Your settings, history and sign-ins came across from the Tintloom version. You can uninstall it now; it won't get updates any more."
                 else "The Tintloom version of this app is still installed. It won't get updates any more, so you can uninstall it.")
             .setPositiveButton(io.github.shoalapps.shoal.AppLanguage.translate("Uninstall it")) { _, _ ->
-                runCatching { activity.startActivity(android.content.Intent(android.content.Intent.ACTION_DELETE, Uri.parse("package:${oldPackage(activity)}"))) }
+                uninstallOld(activity)
             }
             .setNegativeButton(io.github.shoalapps.shoal.AppLanguage.translate("Keep it"), null)
             .show()
+    }
+
+    /** Android asks before it does. */
+    fun uninstallOld(context: Context) {
+        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_DELETE, Uri.parse("package:${oldPackage(context)}"))) }
     }
 
     private fun import(context: Context, all: JSONObject) {

@@ -85,7 +85,7 @@ private fun pictures(app: ShoalApp): List<Picture> = when (app) {
         Picture(R.drawable.shot_cuttletube_4, "Save whole playlists to your phone"),
     )
     Catalog.social -> listOf(
-        Picture(R.drawable.shot_cuttlefeed_1, "Bluesky, RSS and X in one place"),
+        Picture(R.drawable.shot_cuttlefeed_1, "Bluesky, RSS and X"),
         Picture(R.drawable.shot_cuttlefeed_2, "Find feeds for what you love"),
         Picture(R.drawable.shot_cuttlefeed_3, "Read articles without the clutter"),
         Picture(R.drawable.shot_cuttlefeed_4, "Look up podcasts by name"),
@@ -95,7 +95,7 @@ private fun pictures(app: ShoalApp): List<Picture> = when (app) {
         Picture(R.drawable.shot_cuttleapps_5, "What's new since you last looked"),
         Picture(R.drawable.shot_cuttleapps_2, "Updates on your home screen"),
         Picture(R.drawable.shot_cuttleapps_3, "See what changed in every app"),
-        Picture(R.drawable.shot_cuttleapps_6, "Dressed in the colours of the sea"),
+        Picture(R.drawable.shot_cuttleapps_6, "Colour themes"),
         Picture(R.drawable.shot_cuttleapps_4, "Pick your apps and go"),
     )
     else -> emptyList()

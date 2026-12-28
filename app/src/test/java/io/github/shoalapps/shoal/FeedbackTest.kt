@@ -11,10 +11,10 @@ import org.junit.Test
 class FeedbackTest {
     @Test fun fillsInTheForm() {
         assertEquals(
-            "https://github.com/ShoalApps/angelfish/issues/new?template=bug.yml&app=CuttleTube&build=124&android=Android+16&phone=Google+Pixel+9",
+            "https://github.com/ShoalApps/cuttletube/issues/new?template=bug.yml&app=CuttleTube&build=124&android=Android+16&phone=Google+Pixel+9",
             Feedback.problem(Catalog.video, 124, "16", "Google Pixel 9", null),
         )
-        assertEquals("https://github.com/ShoalApps/shoal/issues/new?template=idea.yml&app=Cuttle+Apps", Feedback.idea(Catalog.manager))
+        assertEquals("https://github.com/ShoalApps/cuttleapps/issues/new?template=idea.yml&app=Cuttle+Apps", Feedback.idea(Catalog.manager))
     }
 
     @Test fun aFailureCannotAddFieldsOfItsOwn() {

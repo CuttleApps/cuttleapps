@@ -81,7 +81,7 @@ import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Verified
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -> Unit = {}, onCheckUp: () -> Unit = {}) {
+fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -> Unit = {}, onCheckUp: () -> Unit = {}, onMoving: () -> Unit = {}) {
     val context = LocalContext.current
     val store = Graph.store
     val s by store.settings.collectAsState()
@@ -124,7 +124,8 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                     MethodCard(s.installMethod, shizuku, methodKey + Graph.methodVersion) { methodKey++ }
                 }
             }
-            group("Release channel") {
+            // While every channel offers the same builds there is nothing to choose.
+            if (!io.github.shoalapps.shoal.data.Channels.TOGETHER) group("Release channel") {
                 row { sh ->
                     val channel = io.github.shoalapps.shoal.data.Channel.of(s.channel)
                     ChannelChoice(channel, sh) { picked ->
@@ -138,6 +139,7 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                 row { sh -> Link("Check-up", "Finds out why updates aren't arriving", sh) { onCheckUp() } }
                 if (canAddWidget) row { sh -> Link("Add the widget", "See and start updates from your home screen", sh) { addWidget(context) } }
                 if (UpdateTile.canAdd) row { sh -> Link("Add the Quick Settings tile", "Lights up when there are updates, and starts them with a tap", sh) { UpdateTile.add(context) } }
+                row { sh -> Link("Moving to Cuttle", "Which apps have changed from their old names", sh) { onMoving() } }
                 row { sh -> Link("Update history", "Installs, updates and failures", sh) { onHistory() } }
                 row { sh ->
                     Toggle("Update automatically", "Check every hour; install silently with Shevery (or Shizuku) or root, otherwise notify", s.autoUpdate, sh) { v ->
@@ -209,7 +211,7 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                 if (io.github.shoalapps.shoal.Telemetry.available) row { sh -> Toggle("Send error reports", "Anonymous crash and error reports help fix bugs. Never your accounts or history.", io.github.shoalapps.shoal.Telemetry.enabled, sh) { v -> io.github.shoalapps.shoal.Telemetry.setEnabled(context, v) } }
                 row { sh -> Link("Privacy policy", "What Cuttle Apps sends, and to whom", sh) { open(Releases.website() + "/privacy.html") } }
                 row { sh -> Link("Legal", "Licences, trademarks and notices", sh) { open(Releases.website() + "/legal.html") } }
-                row { sh -> Link("Cuttle Apps $version", "Source code", sh) { open("https://github.com/ShoalApps/shoal") } }
+                row { sh -> Link("Cuttle Apps $version", "Source code", sh) { open("https://github.com/ShoalApps/cuttleapps") } }
                 row { sh -> Link("Cuttle Apps", "All the apps and their credits", sh) { open(Releases.website()) } }
                 row { sh -> Link("GNU GPL v3 or later", "Free software. Installs only apps signed by Cuttle Apps.", sh) { open("https://www.gnu.org/licenses/gpl-3.0.html") } }
                 row { sh -> Link("Shevery", "Recommended for silent updates: a Material 3 fork of Shizuku, Apache License 2.0", sh) { open("https://github.com/HmnDev-Tech/shevery") } }
