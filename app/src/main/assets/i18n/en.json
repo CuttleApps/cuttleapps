@@ -433,5 +433,21 @@
   "A newer version is already installed": "A newer version is already installed",
   "This version doesn't work on this phone": "This version doesn't work on this phone",
   "The download was damaged. Trying again gets a new one.": "The download was damaged. Trying again gets a new one.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.",
+  "Moving to Cuttle": "Moving to Cuttle",
+  "Which apps have changed from their old names": "Which apps have changed from their old names",
+  "Moving your apps over…": "Moving your apps over…",
+  "Your apps all have their Cuttle names": "Your apps all have their Cuttle names",
+  "1 app still has its old name": "1 app still has its old name",
+  "{0} apps still have their old names": "{0} apps still have their old names",
+  "Got it": "Got it",
+  "See the move": "See the move",
+  "Move them over": "Move them over",
+  "Nothing here needs moving": "Nothing here needs moving",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "They're the same apps, so your sign-ins, settings and history stay in place.",
+  "Older copies": "Older copies",
+  "Becomes {0}": "Becomes {0}",
+  "Everything it keeps on this phone is still there": "Everything it keeps on this phone is still there",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go."
 }

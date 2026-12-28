@@ -87,6 +87,7 @@ private sealed interface HomeItem {
     data object Tide : HomeItem { override val key = "tide" }
     data object Method : HomeItem { override val key = "method" }
     data object Notice : HomeItem { override val key = "notice" }
+    data object Move : HomeItem { override val key = "move" }
     data object Away : HomeItem { override val key = "away" }
     data class Header(val title: String) : HomeItem { override val key = "header-$title" }
     data class Row(val app: ShoalApp) : HomeItem { override val key = app.packageName }
@@ -94,7 +95,7 @@ private sealed interface HomeItem {
 
 /** The apps and how they stand. [beside] is the app whose page is open next to the list, if there's room for both. */
 @Composable
-fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Unit = {}, onChanges: () -> Unit = {}, onApp: (ShoalApp) -> Unit = {}, onCheckUp: () -> Unit = {}, beside: String? = null, updateAsked: Boolean = false, onUpdateStarted: () -> Unit = {}) {
+fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Unit = {}, onChanges: () -> Unit = {}, onApp: (ShoalApp) -> Unit = {}, onCheckUp: () -> Unit = {}, onMoving: () -> Unit = {}, beside: String? = null, updateAsked: Boolean = false, onUpdateStarted: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val settings by Graph.store.settings.collectAsState()
@@ -132,6 +133,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
     val away = remember(history, caughtUp) { UpdateHistory.away(history, caughtUp) }
         // Not what has been uninstalled or replaced since.
         .mapNotNull { entry -> Catalog.of(entry.packageName)?.takeIf { (stateOf(it).installed ?: 0) >= (entry.toBuild ?: 1) }?.let { it to entry } }
+    val move = rememberMoveNotice()
     val items = buildList {
         fun group(title: String, apps: List<ShoalApp>) {
             if (apps.isEmpty()) return
@@ -141,6 +143,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
         add(HomeItem.Tide)
         if (methodNeedsFixing(settings.installMethod, shizuku, method)) add(HomeItem.Method)
         if (notice != null) add(HomeItem.Notice)
+        if (move != null) add(HomeItem.Move)
         if (away.isNotEmpty()) add(HomeItem.Away)
         group("Ready to update", ready)
         group(if (current) "Up to date" else "Installed", installed)
@@ -199,6 +202,7 @@ fun HomeScreen(highlight: String?, onSettings: () -> Unit, onAccounts: () -> Uni
                     when (item) {
                         HomeItem.Method -> MethodCard(settings.installMethod, shizuku, methodKey + Graph.methodVersion) { methodKey++ }
                         HomeItem.Notice -> notice?.let { NoticeCard(it, Modifier.animateItem(), onCheckUp) }
+                        HomeItem.Move -> move?.let { MoveCard(it, Modifier.animateItem(), onMoving) }
                         HomeItem.Away -> AwayCard(away, Modifier.animateItem(), onApp) { Graph.store.catchUp(away.maxOf { it.second.time }) }
                         HomeItem.Tide -> TideCard(
                             problem, ready.size, current, settings.wifiOnly, settings.autoUpdate, silent = method != null && method != Installer.Method.STANDARD, resumes = resumes,

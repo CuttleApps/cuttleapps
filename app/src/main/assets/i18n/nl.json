@@ -409,5 +409,21 @@
   "A newer version is already installed": "Er is al een nieuwere versie geïnstalleerd",
   "This version doesn't work on this phone": "Deze versie werkt niet op deze telefoon",
   "The download was damaged. Trying again gets a new one.": "De download was beschadigd. Opnieuw proberen haalt een nieuwe op.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "De beveiligingsinstellingen van deze telefoon hielden het tegen. Dat kan Play Protect zijn, of Auto Blocker op een Samsung-telefoon."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "De beveiligingsinstellingen van deze telefoon hielden het tegen. Dat kan Play Protect zijn, of Auto Blocker op een Samsung-telefoon.",
+  "Moving to Cuttle": "Overstap naar Cuttle",
+  "Which apps have changed from their old names": "Welke apps hun oude naam kwijt zijn",
+  "Moving your apps over…": "Je apps stappen over…",
+  "Your apps all have their Cuttle names": "Al je apps hebben nu hun Cuttle-naam",
+  "1 app still has its old name": "1 app heeft nog zijn oude naam",
+  "{0} apps still have their old names": "{0} apps hebben nog hun oude naam",
+  "Got it": "Begrepen",
+  "See the move": "Overstap bekijken",
+  "Move them over": "Laat ze overstappen",
+  "Nothing here needs moving": "Hier hoeft niets over te stappen",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "Het zijn dezelfde apps, dus je aanmeldingen, instellingen en geschiedenis blijven staan.",
+  "Older copies": "Oudere kopieën",
+  "Becomes {0}": "Wordt {0}",
+  "Everything it keeps on this phone is still there": "Alles wat de app op deze telefoon bewaart, is er nog",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "De Tintloom-versie staat nog op deze telefoon. Open {0} één keer: de app haalt je gegevens over en biedt daarna aan de oude kopie te verwijderen.",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Alles uit de Tintloom-versie staat nu in Cuttle Apps, dus de oude kopie kan weg."
 }

@@ -228,7 +228,7 @@ internal fun lapOf(lap: Float, place: Int): Float = lap.pow(1 + .2f * place)
 internal fun leapOf(tide: Float, index: Int): Float = ((tide % 1f - (.1f + .25f * (index % 3))) / .35f).let { if (it > 0f && it < 1f) it else 0f }
 
 /** An app's own colour, lighter on a dark card so it still shows. */
-private fun fishColour(app: ShoalApp, behind: Color): Color {
+internal fun fishColour(app: ShoalApp, behind: Color): Color {
     val light = behind.luminance() > .3f
     return when (app) {
         Catalog.video -> if (light) Color(0xFFC62F35) else Color(0xFFFFB3AE)
@@ -238,7 +238,7 @@ private fun fishColour(app: ShoalApp, behind: Color): Color {
 }
 
 /** What each app's icon has on its cuttlefish, in the icon's 108 unit grid. */
-private class Emblems {
+internal class Emblems {
     private fun path(data: String) = PathParser().parsePathString(data).toPath()
     private val play = path("M50.76,42.12L50.76,50.22Q50.76,50.94 51.07,51.12Q51.39,51.3 52.02,50.94L59.04,46.89Q59.67,46.53 59.67,46.17Q59.67,45.81 59.04,45.45L52.02,41.4Q51.39,41.04 51.07,41.22Q50.76,41.4 50.76,42.12Z")
     private val bubble = path("M50.6,40.2Q47.6,40.2 47.6,43.2L47.6,45.8Q47.6,48.59 50.2,48.79L50.2,51.4Q50.2,51.87 50.41,52Q50.55,52.08 50.8,52L53.49,48.8L57.4,48.8Q60.4,48.8 60.4,45.8L60.4,43.2Q60.4,40.2 57.4,40.2Z")
@@ -252,7 +252,7 @@ private class Emblems {
 }
 
 /** [emblem] the right way up on the mantle of a cuttlefish drawn by [drawCuttlefish] with the same middle, length and tilt. */
-private fun DrawScope.drawEmblem(emblem: Path, middle: Offset, length: Float, tilt: Float, colour: Color) {
+internal fun DrawScope.drawEmblem(emblem: Path, middle: Offset, length: Float, tilt: Float, colour: Color) {
     val unit = length / 37f
     withTransform({
         translate(middle.x, middle.y)

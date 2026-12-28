@@ -361,5 +361,21 @@
   "This version doesn't work on this phone": "Den här versionen fungerar inte på den här telefonen",
   "The download was damaged. Trying again gets a new one.": "Nedladdningen var skadad. Om du försöker igen hämtas en ny.",
   "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Telefonens säkerhetsinställningar stoppade det. Det kan vara Play Protect, eller Auto Blocker på en Samsung-telefon.",
-  "Shorts, TikTok and Reels": "Shorts, TikTok och Reels"
+  "Shorts, TikTok and Reels": "Shorts, TikTok och Reels",
+  "Moving to Cuttle": "Flytten till Cuttle",
+  "Which apps have changed from their old names": "Vilka appar som har bytt från sina gamla namn",
+  "Moving your apps over…": "Dina appar flyttar…",
+  "Your apps all have their Cuttle names": "Alla dina appar har sina Cuttle-namn",
+  "1 app still has its old name": "1 app har kvar sitt gamla namn",
+  "{0} apps still have their old names": "{0} appar har kvar sina gamla namn",
+  "Got it": "Okej",
+  "See the move": "Se flytten",
+  "Move them over": "Flytta dem",
+  "Nothing here needs moving": "Inget här behöver flyttas",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "Det är samma appar, så dina inloggningar, inställningar och din historik finns kvar.",
+  "Older copies": "Äldre kopior",
+  "Becomes {0}": "Blir {0}",
+  "Everything it keeps on this phone is still there": "Allt som appen sparar på telefonen finns kvar",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "Tintloom-versionen finns kvar på telefonen. Öppna {0} en gång: appen hämtar dina data och erbjuder sedan att ta bort den gamla kopian.",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Allt från Tintloom-versionen finns nu i Cuttle Apps, så den gamla kopian kan tas bort."
 }

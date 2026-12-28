@@ -106,8 +106,8 @@ class DownloadTest {
             Releases.downloadUrls(old, "arm64-v8a"),
         )
         assertEquals(listOf("$folder/Angelfish.apk", "$folder/CuttleTube.apk"), Releases.downloadUrls(old, null))
-        // A release found by Beta or Stable may already be under the new name.
-        assertEquals(listOf("$folder/CuttleTube.apk"), Releases.downloadUrls(old.copy(apkUrl = "$folder/CuttleTube.apk"), ""))
+        // The new name first, and the old one only for releases from before it.
+        assertEquals(listOf("$folder/CuttleTube.apk", "$folder/Angelfish.apk"), Releases.downloadUrls(old.copy(apkUrl = "$folder/CuttleTube.apk"), ""))
     }
 
     @Test fun onlyAMissingFileMovesOnToTheNextName() = runBlocking {

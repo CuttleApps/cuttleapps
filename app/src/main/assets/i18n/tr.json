@@ -361,5 +361,21 @@
   "This version doesn't work on this phone": "Bu sürüm bu telefonda çalışmıyor",
   "The download was damaged. Trying again gets a new one.": "İndirilen dosya bozuktu. Yeniden denersen yenisi indirilir.",
   "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "Bu telefonun güvenlik ayarları bunu durdurdu. Play Protect veya Samsung telefonlarda Auto Blocker olabilir.",
-  "Shorts, TikTok and Reels": "Shorts, TikTok ve Reels"
+  "Shorts, TikTok and Reels": "Shorts, TikTok ve Reels",
+  "Moving to Cuttle": "Cuttle'a geçiş",
+  "Which apps have changed from their old names": "Hangi uygulamalar eski adını bıraktı",
+  "Moving your apps over…": "Uygulamaların geçiyor…",
+  "Your apps all have their Cuttle names": "Tüm uygulamaların artık Cuttle adını taşıyor",
+  "1 app still has its old name": "1 uygulama hâlâ eski adını taşıyor",
+  "{0} apps still have their old names": "{0} uygulama hâlâ eski adını taşıyor",
+  "Got it": "Anladım",
+  "See the move": "Geçişi gör",
+  "Move them over": "Geçişi başlat",
+  "Nothing here needs moving": "Burada değişecek bir şey yok",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "Bunlar aynı uygulamalar, bu yüzden oturumların, ayarların ve geçmişin yerinde kalır.",
+  "Older copies": "Eski kopyalar",
+  "Becomes {0}": "Yeni adı {0} olacak",
+  "Everything it keeps on this phone is still there": "Bu telefonda sakladığı her şey yerinde duruyor",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "Tintloom sürümü hâlâ bu telefonda. {0} uygulamasını bir kez aç: verilerini aktarır, sonra eski kopyayı kaldırmayı önerir.",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Tintloom sürümündeki her şey artık Cuttle Apps'te, yani eski kopya kaldırılabilir."
 }

@@ -12,6 +12,7 @@ import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.DownloadService
 import io.github.shoalapps.shoal.data.InUse
 import io.github.shoalapps.shoal.data.Installer
+import io.github.shoalapps.shoal.data.Move
 import io.github.shoalapps.shoal.data.Refusal
 import io.github.shoalapps.shoal.data.Releases
 import io.github.shoalapps.shoal.data.Store
@@ -116,7 +117,11 @@ object Graph {
 
     /** Re-reads what's installed (cheap; after installs and on resume). */
     fun refreshInstalled() {
-        for (a in Catalog.apps) set(a) { it.copy(installed = Releases.installedBuild(this.app, a), latest = it.latest ?: Releases.cached(a)) }
+        for (a in Catalog.apps) {
+            val build = Releases.installedBuild(this.app, a)
+            if (Move.isOld(a, build)) Move.installedAt(this.app, a)?.let { store.rememberOldCopy(a.packageName, it) }
+            set(a) { it.copy(installed = build, latest = it.latest ?: Releases.cached(a)) }
+        }
         refreshUpdateCount()
     }
 
@@ -238,6 +243,11 @@ object Graph {
     fun startInstallAll(apps: List<ShoalApp>, mobileData: Boolean = false) = startSeveral {
         // One may have been installed from its own button while it waited its turn.
         for (a in apps) if (state(a).installed == null) install(a, mobileData = mobileData)
+    }
+
+    /** Updates the apps that still have their old names, one after another. */
+    fun startMove(apps: List<ShoalApp>, mobileData: Boolean = false) = startSeveral {
+        for (a in apps) if (Move.isOld(a, state(a).installed) && eligible(a)) install(a, mobileData = mobileData)
     }
 
     private fun startSeveral(work: suspend () -> Unit) {

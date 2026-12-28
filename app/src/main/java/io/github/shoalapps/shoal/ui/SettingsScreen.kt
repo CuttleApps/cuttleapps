@@ -81,7 +81,7 @@ import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Verified
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -> Unit = {}, onCheckUp: () -> Unit = {}) {
+fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -> Unit = {}, onCheckUp: () -> Unit = {}, onMoving: () -> Unit = {}) {
     val context = LocalContext.current
     val store = Graph.store
     val s by store.settings.collectAsState()
@@ -138,6 +138,7 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                 row { sh -> Link("Check-up", "Finds out why updates aren't arriving", sh) { onCheckUp() } }
                 if (canAddWidget) row { sh -> Link("Add the widget", "See and start updates from your home screen", sh) { addWidget(context) } }
                 if (UpdateTile.canAdd) row { sh -> Link("Add the Quick Settings tile", "Lights up when there are updates, and starts them with a tap", sh) { UpdateTile.add(context) } }
+                row { sh -> Link("Moving to Cuttle", "Which apps have changed from their old names", sh) { onMoving() } }
                 row { sh -> Link("Update history", "Installs, updates and failures", sh) { onHistory() } }
                 row { sh ->
                     Toggle("Update automatically", "Check every hour; install silently with Shevery (or Shizuku) or root, otherwise notify", s.autoUpdate, sh) { v ->

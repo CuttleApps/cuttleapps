@@ -195,6 +195,64 @@ def finish_install(label, before):
     crashes()
 
 
+def installed_at(pkg):
+    """When this copy of an app was first installed, which an update leaves as it is."""
+    return re.search(r"firstInstallTime=(.+)", shell(f"dumpsys package {pkg}"))[1].strip()
+
+
+def moving():
+    """An app from before the rename becomes the Cuttle one with what it keeps still there, and the screen about it says so."""
+    install("older/Squill.apk", "-i", PKG)
+    before, since = build_of(NOTES), installed_at(NOTES)
+    kept = f"/data/data/{NOTES}/kept-by-the-move"
+    shell(f"su 0 sh -c 'echo a note > {kept}'")
+    if "a note" not in shell(f"su 0 cat {kept}"):
+        fail("couldn't give the old app something to keep")
+    shell(f"am force-stop {PKG}")
+    open_app()
+    wait("the home screen to say that an app has its old name", lambda: find("1 app still has its old name"))
+    time.sleep(2)
+    shot("moving_home")
+    tap(find("Move them over"))
+    wait("the old name", lambda: find("Squill") and find("Becomes CuttleNotes"))
+    shot("moving_before")
+    # Off until the update is known.
+    tap(wait("a way to move it", lambda: find("Move them over")))
+
+    asked = []
+
+    def moved():
+        if not asked and any(n[0].startswith(("Downloading", "Installing")) for n in nodes()):
+            shot("moving")
+            asked.append(True)
+        elif button := find("Move them over") or find("Download") or find("Update"):
+            tap(button)
+        return build_of(NOTES) != before
+    wait("the old app to move over", moved, 240)
+    wait("the screen to say so", lambda: find("Your apps all have their Cuttle names") and find("Formerly Squill"))
+    time.sleep(1)
+    shot("moved")
+    if installed_at(NOTES) != since:
+        fail("it was installed afresh instead of updated")
+    if "a note" not in shell(f"su 0 cat {kept}"):
+        fail("the move lost what the app kept")
+    note(f"CuttleNotes: {before} -> {build_of(NOTES)}, with what it kept still there")
+    # The crossing, slowed down to be photographed.
+    shell("settings put global animator_duration_scale 6")
+    shell(f"am force-stop {PKG}")
+    shell(f"am start -W -a android.intent.action.VIEW -d shoal://moving -n {PKG}/.CuttleActivity")
+    for _ in range(5):
+        shot("crossing")
+    shell("settings put global animator_duration_scale 0")
+    crashes()
+    adb("uninstall", NOTES)
+    shell(f"am force-stop {PKG}")
+    open_app()
+    wait("CuttleNotes to be offered again", lambda: find("Install", near="CuttleNotes"))
+    if find("Your apps all have their Cuttle names"):
+        fail("the home screen still says what has been seen")
+
+
 def keep_cuttle_apps():
     """Keeps Cuttle Apps on the build being tried, or updating everything would replace it with the last release."""
     if find("Keeping this version"):
@@ -531,6 +589,7 @@ def main():
     time.sleep(15)
     wait("GitHub's answer", lambda: find("Install", near="CuttleNotes"))
     shot("home")
+    moving()
 
     install("older/Squill.apk", "-i", PKG)
     before = build_of(NOTES)

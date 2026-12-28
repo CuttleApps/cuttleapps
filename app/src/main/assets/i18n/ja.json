@@ -361,5 +361,21 @@
   "This version doesn't work on this phone": "このバージョンはこのスマートフォンでは動きません",
   "The download was damaged. Trying again gets a new one.": "ダウンロードしたファイルが壊れていました。もう一度試すと新しくダウンロードします。",
   "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "このスマートフォンのセキュリティ設定がインストールを止めました。Play プロテクトか、Samsung の場合は Auto Blocker かもしれません。",
-  "Shorts, TikTok and Reels": "Shorts、TikTok、Reels"
+  "Shorts, TikTok and Reels": "Shorts、TikTok、Reels",
+  "Moving to Cuttle": "Cuttle への移行",
+  "Which apps have changed from their old names": "旧名称から変わったアプリ",
+  "Moving your apps over…": "アプリを移行しています…",
+  "Your apps all have their Cuttle names": "すべてのアプリが Cuttle の名前になりました",
+  "1 app still has its old name": "1 個のアプリがまだ旧名称です",
+  "{0} apps still have their old names": "{0} 個のアプリがまだ旧名称です",
+  "Got it": "了解",
+  "See the move": "移行を見る",
+  "Move them over": "移行する",
+  "Nothing here needs moving": "移行が必要なものはありません",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "同じアプリなので、ログイン、設定、履歴はそのまま残ります。",
+  "Older copies": "古いコピー",
+  "Becomes {0}": "{0} になります",
+  "Everything it keeps on this phone is still there": "このスマートフォンに保存した内容はそのまま残っています",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "Tintloom 版がまだこのスマートフォンにあります。{0} を一度開くと、データを引き継いでから、古いコピーの削除を提案します。",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Tintloom 版の内容はすべて Cuttle Apps に移ったので、古いコピーは削除できます。"
 }

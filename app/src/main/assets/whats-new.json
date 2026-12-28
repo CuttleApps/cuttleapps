@@ -1,6 +1,10 @@
 [
   {
-    "title": "Clearer words when an install fails",
-    "body": "Instead of a code, Cuttle Apps says why Android refused it, such as too little space or a security setting, with a button to the right page."
+    "title": "Moving to Cuttle",
+    "body": "Angelfish, Butterflyfish and Squill become CuttleTube, CuttleFeed and CuttleNotes with everything in them kept. A new screen moves them over in one go and shows how far each has got. It's in Settings too."
+  },
+  {
+    "title": "Cuttle file names",
+    "body": "Updates are downloaded under their Cuttle names now, because the old ones won't be published any more."
   }
 ]

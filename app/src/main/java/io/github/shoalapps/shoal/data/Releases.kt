@@ -35,7 +35,7 @@ object Releases {
         runCatching { org.json.JSONObject(saved.getString(app.packageName, null) ?: "").getString("page") }.getOrNull()?.let(::repoIn) ?: app.repo
 
     /** Downloads the app's newest release in any browser. */
-    fun shareLink(app: ShoalApp) = "https://github.com/${repoOf(app)}/releases/latest/download/${app.newAsset ?: app.asset}"
+    fun shareLink(app: ShoalApp) = "https://github.com/${repoOf(app)}/releases/latest/download/${app.asset}"
 
     /** "owner/name" from a release page's address, or null if it isn't one. */
     internal fun repoIn(page: String): String? =
@@ -122,7 +122,7 @@ object Releases {
                 if (e.optBoolean("draft")) return@mapNotNull null
                 val published = runCatching { java.time.Instant.parse(e.optString("published_at")).toEpochMilli() }.getOrNull() ?: return@mapNotNull null
                 val assets = e.optJSONArray("assets")
-                val apk = assets?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.firstOrNull { it.optString("name") in listOf(app.asset, app.newAsset) }?.optString("browser_download_url") }
+                val apk = assets?.let { a -> (0 until a.length()).map { a.getJSONObject(it) }.firstOrNull { it.optString("name") in listOf(app.asset, app.oldAsset) }?.optString("browser_download_url") }
                 PublishedBuild(build, published, e.optBoolean("prerelease"), apk, e.optString("html_url"))
             }
         }
@@ -201,12 +201,12 @@ object Releases {
     /**
      * Where a release's APK may be, best first: the small one for this phone's processor, named like
      * CuttleTube-arm64-v8a.apk, then the one for every phone. Not every app or release has the small
-     * ones, and releases from before the rename only have the old name.
+     * ones, releases from before the rename only have the old name, and those after it stop having it.
      */
     internal fun downloadUrls(release: Release, abi: String?): List<String> {
         val folder = release.apkUrl.substringBeforeLast('/')
-        val small = if (abi.isNullOrEmpty()) emptyList() else listOfNotNull(release.app.newAsset, release.app.asset).map { "$folder/${it.removeSuffix(".apk")}-$abi.apk" }
-        return (small + release.apkUrl + listOfNotNull(release.app.newAsset?.let { "$folder/$it" })).distinct()
+        val small = if (abi.isNullOrEmpty()) emptyList() else listOfNotNull(release.app.asset, release.app.oldAsset).map { "$folder/${it.removeSuffix(".apk")}-$abi.apk" }
+        return (small + release.apkUrl + listOfNotNull(release.app.asset, release.app.oldAsset).map { "$folder/$it" }).distinct()
     }
 
     /** How big a release's download is for this phone, or null if that can't be told. Asks for its first byte only. */

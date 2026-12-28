@@ -40,6 +40,9 @@
         <provider android:authorities="io.github.tintloom.manager.movedata" />
         <provider android:authorities="io.github.tintloom.manager.debug.movedata" />
         <package android:name="io.github.tintloom.manager" />
+        <!-- The other apps' Tintloom versions, only to say that they're still there (Move.kt). -->
+        <package android:name="com.aaronateataco.materialtube" />
+        <package android:name="io.github.tintloom.social" />
     </queries>
 
     <!-- Your accounts, shared only with apps signed with the same key. -->

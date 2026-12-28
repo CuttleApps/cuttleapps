@@ -12,7 +12,7 @@ class ShareTest {
     @Test
     fun `every app's code still reads with its icon in the middle`() {
         for (app in Catalog.apps) {
-            val link = "https://github.com/${app.repo}/releases/latest/download/${app.newAsset}"
+            val link = "https://github.com/${app.repo}/releases/latest/download/${app.asset}"
             val dots = qrDots(link)
             assertFalse(dots[dots.size / 2][dots.size / 2])
             val picture = BitMatrix(dots.size)

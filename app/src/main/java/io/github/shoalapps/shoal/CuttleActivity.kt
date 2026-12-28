@@ -19,6 +19,7 @@ import io.github.shoalapps.shoal.ui.ChangesScreen
 import io.github.shoalapps.shoal.ui.CheckUpScreen
 import io.github.shoalapps.shoal.ui.HomeScreen
 import io.github.shoalapps.shoal.ui.ManagerTheme
+import io.github.shoalapps.shoal.ui.MoveScreen
 import io.github.shoalapps.shoal.ui.Screens
 import io.github.shoalapps.shoal.ui.SettingsScreen
 import io.github.shoalapps.shoal.ui.SetupScreen
@@ -31,7 +32,7 @@ class CuttleActivity : ComponentActivity() {
     override fun attachBaseContext(base: android.content.Context) { super.attachBaseContext(io.github.shoalapps.shoal.AppLanguage.wrap(base)) }
     /** The app whose "Check for updates" opened the Manager, if any. */
     private val highlight = mutableStateOf<String?>(null)
-    /** The screens open, the one showing last; the widget and launcher shortcuts can ask for one (shoal://accounts, shoal://history, shoal://changes, shoal://checkup, shoal://app/<package>). */
+    /** The screens open, the one showing last; the widget and launcher shortcuts can ask for one (shoal://accounts, shoal://history, shoal://changes, shoal://checkup, shoal://moving, shoal://app/<package>). */
     private val stack = mutableStateOf(HOME)
 
     /** "Update" on a notification or "Update all" on the widget was tapped, and the home screen hasn't started yet. */
@@ -80,7 +81,8 @@ class CuttleActivity : ComponentActivity() {
         if (app != null) AppPage(app, onBack = back)
         else when (name) {
             "setup" -> SetupScreen(onDone = back)
-            "settings" -> SettingsScreen(onBack = back, onSetup = { show("setup") }, onHistory = { open("history") }, onCheckUp = { open("checkup") })
+            "settings" -> SettingsScreen(onBack = back, onSetup = { show("setup") }, onHistory = { open("history") }, onCheckUp = { open("checkup") }, onMoving = { open("moving") })
+            "moving" -> MoveScreen(onBack = back, onApp = { open(APP + it.packageName) })
             "checkup" -> CheckUpScreen(onBack = back)
             "history" -> UpdateHistoryScreen(onBack = back)
             "changes" -> ChangesScreen(onBack = back, onApp = { open(APP + it.packageName) })
@@ -88,7 +90,7 @@ class CuttleActivity : ComponentActivity() {
             "accounts" -> AccountsScreen(onBack = back)
             else -> HomeScreen(
                 highlight.value, onSettings = { open("settings") }, onAccounts = { open("accounts") }, onChanges = { if (wide) show("home") else open("changes") },
-                onApp = { open(APP + it.packageName) }, onCheckUp = { open("checkup") },
+                onApp = { open(APP + it.packageName) }, onCheckUp = { open("checkup") }, onMoving = { open("moving") },
                 beside = if (wide) stack.value.last().takeIf { it.startsWith(APP) }?.removePrefix(APP) else null, updateAsked = updateAsked.value, onUpdateStarted = { updateAsked.value = false },
             )
         }
@@ -143,7 +145,7 @@ class CuttleActivity : ComponentActivity() {
     private fun screenFrom(intent: Intent?) {
         val link = intent?.data?.takeIf { it.scheme == "shoal" } ?: return
         when (val host = link.host) {
-            "accounts", "history", "changes", "checkup" -> show(host)
+            "accounts", "history", "changes", "checkup", "moving" -> show(host)
             "app" -> Catalog.of(link.lastPathSegment.orEmpty())?.let { show(APP + it.packageName) }
         }
     }

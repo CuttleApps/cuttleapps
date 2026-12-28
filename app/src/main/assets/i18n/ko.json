@@ -361,5 +361,21 @@
   "This version doesn't work on this phone": "이 버전은 이 휴대전화에서 작동하지 않습니다",
   "The download was damaged. Trying again gets a new one.": "다운로드한 파일이 손상되었습니다. 다시 시도하면 새로 받습니다.",
   "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "이 휴대전화의 보안 설정이 설치를 막았습니다. Play 프로텍트나 삼성 휴대전화의 Auto Blocker일 수 있습니다.",
-  "Shorts, TikTok and Reels": "Shorts, TikTok, Reels"
+  "Shorts, TikTok and Reels": "Shorts, TikTok, Reels",
+  "Moving to Cuttle": "Cuttle로 이전",
+  "Which apps have changed from their old names": "이전 이름에서 바뀐 앱",
+  "Moving your apps over…": "앱을 옮기는 중…",
+  "Your apps all have their Cuttle names": "모든 앱이 Cuttle 이름으로 바뀌었습니다",
+  "1 app still has its old name": "앱 1개가 아직 이전 이름입니다",
+  "{0} apps still have their old names": "앱 {0}개가 아직 이전 이름입니다",
+  "Got it": "확인",
+  "See the move": "이전 과정 보기",
+  "Move them over": "옮기기",
+  "Nothing here needs moving": "옮길 것이 없습니다",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "같은 앱이므로 로그인, 설정, 기록이 그대로 유지됩니다.",
+  "Older copies": "오래된 사본",
+  "Becomes {0}": "{0}(으)로 바뀝니다",
+  "Everything it keeps on this phone is still there": "이 휴대전화에 저장한 내용이 그대로 있습니다",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "Tintloom 버전이 아직 이 휴대전화에 있습니다. {0} 앱을 한 번 열면 데이터를 가져온 다음 오래된 사본을 삭제할지 묻습니다.",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Tintloom 버전의 모든 내용이 이제 Cuttle Apps에 있으므로 오래된 사본은 삭제해도 됩니다."
 }

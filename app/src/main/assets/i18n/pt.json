@@ -406,5 +406,21 @@
   "A newer version is already installed": "Já está instalada uma versão mais recente",
   "This version doesn't work on this phone": "Esta versão não funciona neste telemóvel",
   "The download was damaged. Trying again gets a new one.": "A transferência estava danificada. Tentar novamente obtém uma nova.",
-  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "As definições de segurança deste telemóvel impediram-no. Pode ser o Play Protect, ou o Auto Blocker num telemóvel Samsung."
+  "This phone's security settings stopped it. That can be Play Protect, or Auto Blocker on a Samsung phone.": "As definições de segurança deste telemóvel impediram-no. Pode ser o Play Protect, ou o Auto Blocker num telemóvel Samsung.",
+  "Moving to Cuttle": "Mudança para Cuttle",
+  "Which apps have changed from their old names": "Que apps deixaram o nome antigo",
+  "Moving your apps over…": "A mudar os seus apps…",
+  "Your apps all have their Cuttle names": "Todos os seus apps já têm o nome Cuttle",
+  "1 app still has its old name": "1 app ainda tem o nome antigo",
+  "{0} apps still have their old names": "{0} apps ainda têm o nome antigo",
+  "Got it": "Percebi",
+  "See the move": "Ver a mudança",
+  "Move them over": "Mudar os apps",
+  "Nothing here needs moving": "Não há nada para mudar aqui",
+  "They're the same apps, so your sign-ins, settings and history stay in place.": "São os mesmos apps, por isso as suas sessões, definições e histórico ficam onde estão.",
+  "Older copies": "Cópias antigas",
+  "Becomes {0}": "Passa a ser {0}",
+  "Everything it keeps on this phone is still there": "Tudo o que guarda neste telemóvel continua lá",
+  "Its Tintloom version is still on this phone. Open {0} once: it brings your data over, then offers to remove the old copy.": "A versão Tintloom ainda está neste telemóvel. Abra {0} uma vez: traz os seus dados e depois propõe remover a cópia antiga.",
+  "Everything from the Tintloom version is in Cuttle Apps now, so the old copy can go.": "Tudo o que estava na versão Tintloom já está no Cuttle Apps, por isso a cópia antiga pode ser removida."
 }

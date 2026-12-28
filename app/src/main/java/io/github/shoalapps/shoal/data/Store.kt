@@ -153,6 +153,20 @@ class Store(context: Context) {
         prefs.edit().putLong(ASIDE + notice, until).apply()
     }
 
+    /** When the copy of an app that still had its old name was first installed. An update keeps that time, a new copy doesn't. */
+    fun oldCopy(packageName: String): Long? = prefs.getLong(OLD_COPY + packageName, 0).takeIf { it > 0 }
+    fun rememberOldCopy(packageName: String, installedAt: Long) {
+        if (oldCopy(packageName) != installedAt) prefs.edit().putLong(OLD_COPY + packageName, installedAt).apply()
+    }
+
+    /** Whether you've been told that every app has its Cuttle name now. */
+    private val _moveSeen = MutableStateFlow(prefs.getBoolean("moveSeen", false))
+    val moveSeen: StateFlow<Boolean> = _moveSeen
+    fun sawMove() {
+        _moveSeen.value = true
+        prefs.edit().putBoolean("moveSeen", true).apply()
+    }
+
     /** When the hourly check last ran by itself. */
     var lastHourly: Long
         get() = prefs.getLong("lastHourly", 0)
@@ -192,3 +206,4 @@ class Store(context: Context) {
 /** What the names of problems put aside, and of updates that wait, start with among the preferences. */
 private const val ASIDE = "aside-"
 private const val POSTPONED = "postponed-"
+private const val OLD_COPY = "old-copy-"
