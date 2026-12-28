@@ -10,18 +10,15 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,24 +28,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import io.github.shoalapps.shoal.Graph
@@ -82,34 +77,34 @@ internal fun TideCard(problem: String?, ready: Int, everythingCurrent: Boolean, 
     val night = problem == null && !sky.day && colours.primaryContainer.luminance() > colours.onPrimaryContainer.luminance()
     val card by animateColorAsState(if (problem != null) colours.surfaceContainerHigh else if (night) colours.onPrimaryContainer else colours.primaryContainer, label = "card")
     val words = if (problem != null) colours.onSurface else if (night) colours.primaryContainer else colours.onPrimaryContainer
-    val below = largeText()
-    val check = @Composable {
-        TextButton(onClick = { scope.launch { Graph.check() } }, enabled = !Graph.checking, colors = ButtonDefaults.textButtonColors(contentColor = words, disabledContentColor = words.copy(alpha = .6f))) {
-            Text(if (Graph.checking) "Checking…" else if (problem != null) "Try again" else "Check now")
-        }
-    }
-    Surface(shape = RoundedCornerShape(28.dp), color = card, contentColor = words, modifier = Modifier.fillMaxWidth()) {
+    val pills = ButtonDefaults.buttonColors(words, card, words.copy(alpha = .16f), words.copy(alpha = .7f))
+    val quiet = ButtonDefaults.buttonColors(words.copy(alpha = .12f), words, words.copy(alpha = .08f), words.copy(alpha = .7f))
+    Surface(shape = BigPanel, color = card, contentColor = words, modifier = Modifier.fillMaxWidth()) {
         Column {
-            Row(Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(tideTitle(problem, ready, Graph.checking, Graph.lastCheck > 0, everythingCurrent), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    val line = when {
-                        problem != null -> null
-                        resumes != null -> "Updates start again: ${fromNow(resumes)}"
-                        ready == 0 && sky.newYear -> "Happy New Year!"
-                        ready > 1 -> if (wifiOnly) "Downloads on Wi-Fi, one tap for all of them" else "One tap for all of them"
-                        ready == 1 || !autoUpdate -> null
-                        silent -> "Updates install by themselves."
-                        else -> "Looks for updates every hour."
-                    }
-                    line?.let { Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp)) }
-                    LastChecked(Graph.lastCheck)
+            Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp)) {
+                Text(
+                    tideTitle(problem, ready, Graph.checking, Graph.lastCheck > 0, everythingCurrent), Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    style = if (problem != null) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.displaySmall,
+                )
+                val line = when {
+                    problem != null -> null
+                    resumes != null -> "Updates start again: ${fromNow(resumes)}"
+                    ready == 0 && sky.newYear -> "Happy New Year!"
+                    ready > 1 -> if (wifiOnly) "Downloads on Wi-Fi, one tap for all of them" else "One tap for all of them"
+                    ready == 1 || !autoUpdate -> null
+                    silent -> "Updates install by themselves."
+                    else -> "Looks for updates every hour."
                 }
-                if (ready < 2 && !below) check()
+                line?.let { Text(it, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp)) }
+                LastChecked(Graph.lastCheck)
+                FlowRow(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (ready > 1) Pill(onUpdateAll, enabled = !Graph.updatingAll, colours = pills, height = 56.dp) { Text("Update all", style = MaterialTheme.typography.titleMedium) }
+                    else Pill({ scope.launch { Graph.check() } }, enabled = !Graph.checking, colours = if (problem != null) pills else quiet) {
+                        Text(if (Graph.checking) "Checking…" else if (problem != null) "Try again" else "Check now")
+                    }
+                    if (resumes != null && problem == null) Pill({ Graph.store.takeBreak(0) }, colours = quiet) { Text("End the break") }
+                }
             }
-            if (ready < 2 && below) Row(Modifier.padding(horizontal = 8.dp)) { check() }
-            if (resumes != null && problem == null) TextButton(onClick = { Graph.store.takeBreak(0) }, Modifier.padding(horizontal = 8.dp), colors = ButtonDefaults.textButtonColors(contentColor = words)) { Text("End the break") }
-            if (ready > 1) Button(onClick = onUpdateAll, enabled = !Graph.updatingAll, colors = if (night) ButtonDefaults.buttonColors(words, card, words.copy(alpha = .3f), words.copy(alpha = .6f)) else ButtonDefaults.buttonColors(), modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp).fillMaxWidth().heightIn(min = 52.dp)) { Text("Update all") }
             Sea(card, seen(if (night) colours.inversePrimary else colours.primary, card, words), sky, resumes != null && problem == null, shoal, onFish)
         }
     }
@@ -154,7 +149,7 @@ private fun Sea(behind: Color, colour: Color, sky: Sky, asleep: Boolean, shoal: 
             lap.snapTo(0f)
         }
     }
-    Canvas(Modifier.fillMaxWidth().height(76.dp).clipToBounds().pointerInput(Unit) {
+    Canvas(Modifier.fillMaxWidth().height(96.dp).clipToBounds().pointerInput(Unit) {
         detectTapGestures { at ->
             val reach = 24.dp.toPx()
             val length = FOLLOWER.dp.toPx()
@@ -309,6 +304,6 @@ private fun LastChecked(time: Long) {
     }
     Text(
         if (now - time < DateUtils.MINUTE_IN_MILLIS) "Last checked just now" else "Last checked ${DateUtils.getRelativeTimeSpanString(time, now, DateUtils.MINUTE_IN_MILLIS)}",
-        style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 2.dp),
+        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp),
     )
 }

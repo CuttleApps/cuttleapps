@@ -16,7 +16,9 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -99,6 +101,7 @@ fun ManagerTheme(settings: Settings, content: @Composable () -> Unit) {
     val base = colours(context, settings.palette(), dark)
     val scheme = if (dark && settings.pitchBlack) base.pitchBlack() else base
 
+    val language = LocalConfiguration.current.locales[0]
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -113,6 +116,7 @@ fun ManagerTheme(settings: Settings, content: @Composable () -> Unit) {
     MaterialExpressiveTheme(
         colorScheme = scheme,
         motionScheme = MotionScheme.expressive(),
+        typography = remember(language) { lettering(language) },
         content = content,
     )
 }

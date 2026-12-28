@@ -30,18 +30,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -77,7 +74,6 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -140,9 +136,9 @@ internal fun rememberMoveNotice(): Int? {
 /** Leads to [MoveScreen]. */
 @Composable
 internal fun MoveCard(left: Int, modifier: Modifier, onMoving: () -> Unit) {
-    Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.tertiaryContainer, modifier = modifier.fillMaxWidth()) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.tertiaryContainer, modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 8.dp)) {
-            Text(moveTitle(left, moving = false), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(moveTitle(left, moving = false), style = MaterialTheme.typography.titleLarge)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 val colours = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current)
                 if (left == 0) TextButton(onClick = { Graph.store.sawMove() }, colors = colours) { Text("Got it") }
@@ -178,26 +174,26 @@ fun MoveScreen(onBack: () -> Unit, onApp: (ShoalApp) -> Unit) {
     Scaffold(topBar = { TopAppBar(title = { Text("Moving to Cuttle") }, navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } }) }) { pad ->
         LazyColumn(
             Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()).wrapContentWidth().widthIn(max = 720.dp),
-            contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 96.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(EDGE, 4.dp, EDGE, 96.dp), verticalArrangement = Arrangement.spacedBy(GAP),
         ) {
             item(key = "sea") {
                 val card = MaterialTheme.colorScheme.primaryContainer
-                Surface(shape = RoundedCornerShape(28.dp), color = card, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.fillMaxWidth()) {
+                Surface(shape = BigPanel, color = card, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.fillMaxWidth()) {
                     Column {
-                        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp)) {
+                        Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp)) {
                             AnimatedContent(
                                 if (movers.isEmpty()) "Nothing here needs moving" else moveTitle(movers.count { it.stage != Move.Stage.MOVED }, moving),
                                 Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                                 transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(200)) }, label = "title",
-                            ) { Text(it, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold) }
-                            Text("They're the same apps, so your sign-ins, settings and history stay in place.", Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium)
+                            ) { Text(it, style = MaterialTheme.typography.displaySmall) }
+                            Text("They're the same apps, so your sign-ins, settings and history stay in place.", Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyLarge)
                             // Not the ones whose version you chose to keep.
                             val able = waiting.map { it.app }.filter(Graph::eligible)
                             AnimatedVisibility(waiting.isNotEmpty() && !moving) {
-                                Button(
+                                Pill(
                                     onClick = { download(able) { Graph.startMove(able, it) } }, enabled = able.isNotEmpty() && !Graph.updatingAll,
-                                    modifier = Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(min = 52.dp),
-                                ) { Text("Move them over") }
+                                    modifier = Modifier.padding(top = 20.dp).fillMaxWidth(), height = BIG,
+                                ) { Text("Move them over", style = MaterialTheme.typography.titleMedium) }
                             }
                         }
                         Crossing(movers, card, MaterialTheme.colorScheme.onPrimaryContainer)
@@ -208,7 +204,7 @@ fun MoveScreen(onBack: () -> Unit, onApp: (ShoalApp) -> Unit) {
                 MoverRow(mover, mover.app.packageName in held, onOpen = { onApp(mover.app) }) { download(listOf(mover.app)) { Graph.startInstall(mover.app, it) } }
             }
             if (leftovers.isNotEmpty() || ownLeftover) item(key = "older") {
-                Text("Older copies", Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                Text("Older copies", Modifier.padding(start = 12.dp, top = 20.dp, bottom = 4.dp).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
             }
             items(leftovers, key = { "older-${it.packageName}" }) { app ->
                 // The new app fetches the data itself, and only then offers to uninstall the old one.
@@ -226,11 +222,11 @@ fun MoveScreen(onBack: () -> Unit, onApp: (ShoalApp) -> Unit) {
 
 @Composable
 private fun Leftover(words: String, app: ShoalApp, action: String, onAction: () -> Unit) {
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             BubblingIcon(app)
             Column(Modifier.weight(1f)) {
-                Text(app.name, localise = false, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(app.name, localise = false, style = MaterialTheme.typography.titleLarge)
                 Text(words, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FilledTonalButton(onClick = onAction, Modifier.padding(top = 8.dp)) { Text(action) }
             }
@@ -244,8 +240,8 @@ private fun MoverRow(mover: Mover, held: Boolean, onOpen: () -> Unit, onInstall:
     val app = mover.app
     val state = Graph.states[app.packageName] ?: AppState()
     val moved = mover.stage == Move.Stage.MOVED
-    Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.clickable(onClickLabel = AppLanguage.text("Details"), onClick = onOpen).padding(14.dp).animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))) {
+    Surface(shape = Panel, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.clickable(onClickLabel = AppLanguage.text("Details"), onClick = onOpen).padding(16.dp).animateContentSize(spring(stiffness = Spring.StiffnessMediumLow))) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 BubblingIcon(app)
                 Column(Modifier.weight(1f)) {
@@ -253,7 +249,7 @@ private fun MoverRow(mover: Mover, held: Boolean, onOpen: () -> Unit, onInstall:
                         if (moved) app.name else app.formerly ?: app.name,
                         transitionSpec = { (slideInVertically(tween(450)) { it } + fadeIn(tween(450))) togetherWith (slideOutVertically(tween(450)) { -it } + fadeOut(tween(300))) },
                         label = "name",
-                    ) { Text(it, localise = false, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
+                    ) { Text(it, localise = false, style = MaterialTheme.typography.titleLarge) }
                     val line = when {
                         moved -> "Formerly ${app.formerly}"
                         held -> "Keeping this version"

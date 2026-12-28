@@ -216,6 +216,7 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                 row { sh -> Link("GNU GPL v3 or later", "Free software. Installs only apps signed by Cuttle Apps.", sh) { open("https://www.gnu.org/licenses/gpl-3.0.html") } }
                 row { sh -> Link("Shevery", "Recommended for silent updates: a Material 3 fork of Shizuku, Apache License 2.0", sh) { open("https://github.com/HmnDev-Tech/shevery") } }
                 row { sh -> Link("Shizuku API", "Apache License 2.0, by RikkaApps", sh) { open("https://github.com/RikkaApps/Shizuku-API") } }
+                row { sh -> Link("Google Sans Flex", "This app's lettering, SIL Open Font License 1.1", sh) { open("https://fonts.google.com/specimen/Google+Sans+Flex/license") } }
                 row { sh -> Link("ZXing", "Makes the codes for sharing apps, Apache License 2.0", sh) { open("https://github.com/zxing/zxing") } }
             }
         }

@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.shoalapps.shoal.data.Catalog
+import io.github.shoalapps.shoal.data.Checksum
 import io.github.shoalapps.shoal.data.Changelog
 import io.github.shoalapps.shoal.data.DownloadService
 import io.github.shoalapps.shoal.data.InUse
@@ -348,20 +349,23 @@ object Graph {
         currentCoroutineContext().ensureActive()
         // From here Android may already be installing it, so the result is always seen through.
         download.done = true
-        withContext(NonCancellable) { finished(app.packageName, hand(app, downloaded)) }
+        withContext(NonCancellable) { finished(app.packageName, hand(release, downloaded)) }
     }
 
     /** Checks a download and hands it to Android. */
-    private suspend fun hand(app: ShoalApp, downloaded: Result<java.io.File>): Installer.Outcome =
-        runCatching {
+    private suspend fun hand(release: Releases.Release, downloaded: Result<java.io.File>): Installer.Outcome {
+        val app = release.app
+        return runCatching {
             val apk = downloaded.getOrThrow()
             set(app) { it.copy(progress = -1f, download = null) }
             Releases.verify(this.app, apk, app)?.let { why -> apk.delete(); return@runCatching Installer.Outcome.Failed(why) }
-            store.attempts[app.packageName]?.let { store.setAttempt(app.packageName, it.copy(bytes = apk.length())) }
+            val checksum = try { Checksum.check(http, release, apk) } catch (e: Checksum.Mismatch) { apk.delete(); throw e }
+            store.attempts[app.packageName]?.let { store.setAttempt(app.packageName, it.copy(bytes = apk.length(), checksum = checksum)) }
             val method = Installer.pick(this.app, store.settings.value.installMethod)
             if (method == Installer.Method.ROOT) store.rootGranted = true
             Installer.install(this.app, apk, app, method)
         }.getOrElse { Installer.Outcome.Failed(it.message ?: "Install failed") }
+    }
 
     internal fun finished(pkg: String, outcome: Installer.Outcome) {
         val app = Catalog.of(pkg) ?: return

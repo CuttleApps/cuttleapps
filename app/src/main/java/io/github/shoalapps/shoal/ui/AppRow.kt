@@ -12,8 +12,8 @@ import android.text.format.Formatter
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -23,21 +23,23 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
@@ -50,28 +52,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import io.github.shoalapps.common.ui.LocalisedIcon as Icon
@@ -93,6 +97,19 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
     val context = LocalContext.current
     val icon: Drawable? = remember(state.installed) { runCatching { context.packageManager.getApplicationIcon(app.packageName) }.getOrNull() }
     val busy = state.progress != null
+    // How far it has got shows under the row, which may be below the edge of the screen.
+    val inView = remember { BringIntoViewRequester() }
+    var room by remember { mutableStateOf(IntSize.Zero) }
+    var tapped by remember { mutableStateOf(false) }
+    val install = { tapped = true; onInstall() }
+    val margin = with(LocalDensity.current) { 56.dp.toPx() }
+    LaunchedEffect(busy, tapped) {
+        if (!busy || !tapped) return@LaunchedEffect
+        // Once the row has grown.
+        delay(300)
+        tapped = false
+        inView.bringIntoView(Rect(0f, 0f, room.width.toFloat(), room.height + margin))
+    }
     val postponed by Graph.store.postponed.collectAsState()
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val size = Graph.downloadSize(app)?.takeIf { !busy }?.let { Formatter.formatShortFileSize(context, it) }
@@ -106,21 +123,21 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
     val action: @Composable (Modifier) -> Unit = { place ->
         when {
             busy -> Unit
-            state.installed == null -> Button(onClick = onInstall, place.saying("Install"), enabled = state.latest != null) { Text("Install") }
-            state.updateAvailable && !held -> Button(onClick = onInstall, place.saying("Update")) { Text("Update") }
-            app == Catalog.manager -> FilledTonalButton(onClick = onOpen, place.saying("What's new"), shape = RoundedCornerShape(14.dp)) { Text("What's new") }
-            else -> FilledTonalButton(onClick = { launch(context, app) }, place.saying("Open"), shape = RoundedCornerShape(14.dp)) { Text("Open") }
+            state.installed == null -> Pill(install, place.saying("Install"), enabled = state.latest != null) { Text("Install") }
+            state.updateAvailable && !held -> Pill(install, place.saying("Update")) { Text("Update") }
+            app == Catalog.manager -> Pill(onOpen, place.saying("What's new"), colours = ButtonDefaults.filledTonalButtonColors()) { Text("What's new") }
+            else -> Pill({ launch(context, app) }, place.saying("Open"), colours = ButtonDefaults.filledTonalButtonColors()) { Text("Open") }
         }
     }
     Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = Panel,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         // An outline, as the words on it have to stay readable in every palette.
         border = if (selected || highlighted) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
-        modifier = modifier.fillMaxWidth().testTag("app-${app.packageName}").semantics { if (selected) this.selected = true },
+        modifier = modifier.fillMaxWidth().bringIntoViewRequester(inView).onSizeChanged { room = it }.testTag("app-${app.packageName}").semantics { if (selected) this.selected = true },
     ) {
         Column(
-            Modifier.clickable(onClickLabel = AppLanguage.text("Details"), onClick = onOpen).padding(horizontal = 14.dp, vertical = 12.dp),
+            Modifier.clickable(onClickLabel = AppLanguage.text("Details"), onClick = onOpen).padding(16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) {
@@ -131,7 +148,7 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
                 }
                 Column(Modifier.padding(horizontal = 14.dp).weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(app.name, localise = false, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
+                        Text(app.name, localise = false, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f, fill = false))
                         Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, Modifier.padding(start = 2.dp).size(18.dp), tint = quiet)
                     }
                     when {
@@ -159,7 +176,7 @@ internal fun AppRow(app: ShoalApp, state: AppState, highlighted: Boolean, select
                 }
             }
             if (busy) InstallProgress(app, state, Modifier.padding(top = 12.dp))
-            if (showMessage) InstallMessage(app, state, onInstall, Modifier.padding(top = 8.dp))
+            if (showMessage) InstallMessage(app, state, install, Modifier.padding(top = 8.dp))
         }
     }
 }
@@ -180,18 +197,18 @@ internal fun launch(context: Context, app: ShoalApp) {
 
 /** The cuttlefish bringing the download in, and how far it has got. */
 @Composable
-internal fun InstallProgress(app: ShoalApp, state: AppState, modifier: Modifier = Modifier) {
+internal fun InstallProgress(app: ShoalApp, state: AppState, modifier: Modifier = Modifier, behind: Color = MaterialTheme.colorScheme.surfaceContainer) {
     val context = LocalContext.current
     val p = state.progress ?: return
     Column(modifier) {
-        FishBar(progress = p.takeIf { it >= 0f })
+        FishBar(progress = p.takeIf { it >= 0f }, behind = behind)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (p >= 0f) "Downloading ${(p * 100).toInt()}%" else "Installing…", style = MaterialTheme.typography.labelMedium)
             state.download?.let { d ->
                 fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
                 Text(
                     " · " + if (d.total != null) "${size(d.done)} / ${size(d.total)}" else size(d.done), localise = false,
-                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current.copy(alpha = .8f),
                 )
             }
             Spacer(Modifier.weight(1f))
