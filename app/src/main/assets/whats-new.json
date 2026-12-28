@@ -1,6 +1,6 @@
 [
   {
-    "title": "Add a private app",
-    "body": "Settings can add a Cuttle app that isn't public, with a code from whoever makes it. It then updates like the others."
+    "title": "Testing support for testers",
+    "body": "If you've been given a code to test a Cuttle app that isn't public, add it in Settings under \"Add a private app\". It then updates like the others."
   }
 ]
