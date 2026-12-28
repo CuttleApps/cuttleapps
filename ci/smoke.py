@@ -255,7 +255,18 @@ def moving():
 
 def keep_cuttle_apps():
     """Keeps Cuttle Apps on the build being tried, or updating everything would replace it with the last release."""
-    if find("Keeping this version"):
+    def kept():
+        """Its row may be below the edge of the screen. The list is left at its start."""
+        if find("Keeping this version"):
+            return True
+        shell("input swipe 540 1600 540 1000 500")
+        time.sleep(1)
+        found = find("Keeping this version")
+        shell("input swipe 540 1000 540 1650 500")
+        time.sleep(1)
+        return found
+
+    if kept():
         return
 
     def opened():
@@ -270,7 +281,7 @@ def keep_cuttle_apps():
     wait("Cuttle Apps' page", opened)
     tap(scroll_to("Keep this version"))
     shell("input keyevent BACK")
-    wait("Cuttle Apps to be kept", lambda: find("Keeping this version"))
+    wait("Cuttle Apps to be kept", kept)
 
 
 def scroll_to(text):
