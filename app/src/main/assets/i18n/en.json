@@ -446,5 +446,6 @@
   "Checksum matched": "Checksum matched",
   "Build {0} is the same file as on GitHub": "Build {0} is the same file as on GitHub",
   "Checksum not compared": "Checksum not compared",
-  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub's couldn't be read, so only the app's signature was checked"
+  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub's couldn't be read, so only the app's signature was checked",
+  "Films and shows from sources you add yourself": "Films and shows from sources you add yourself"
 }

@@ -279,6 +279,7 @@ private fun latestChange(app: ShoalApp, installed: Int): String? {
 /** Each app's icon as (tile, cuttlefish). */
 internal fun cuttleIcon(app: ShoalApp): Pair<Int, Int> = when (app) {
     Catalog.video -> R.drawable.app_cuttletube_tile to R.drawable.app_cuttletube
+    Catalog.cinema -> R.drawable.app_cuttlecinema_tile to R.drawable.app_cuttlecinema
     Catalog.social -> R.drawable.app_cuttlefeed_tile to R.drawable.app_cuttlefeed
     Catalog.reminders -> R.drawable.app_cuttlenotes_tile to R.drawable.app_cuttlenotes
     else -> R.drawable.app_cuttleapps_tile to R.drawable.app_cuttleapps
