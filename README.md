@@ -3,8 +3,8 @@
   <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal.svg" alt="Cuttle Apps" width="100%">
 </picture></a>
 
-Cuttle Apps installs [CuttleTube](https://github.com/ShoalApps/cuttletube), [CuttleFeed](https://github.com/ShoalApps/cuttlefeed)
-and [CuttleNotes](https://github.com/ShoalApps/cuttlenotes) from their GitHub releases, then keeps them and itself up to date.
+Cuttle Apps installs [CuttleTube](https://github.com/ShoalApps/cuttletube), [CuttleFeed](https://github.com/ShoalApps/cuttlefeed),
+[CuttleNotes](https://github.com/ShoalApps/cuttlenotes) and [Cuttle Cinema](https://github.com/ShoalApps/cuttlecinema) from their GitHub releases, then keeps them and itself up to date.
 It used to be called Shoal.
 
 <p>

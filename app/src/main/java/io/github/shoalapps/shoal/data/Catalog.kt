@@ -21,10 +21,11 @@ object Catalog {
     val music = ShoalApp("Pufferfish", "io.github.shoalapps.pufferfish", "ShoalApps/pufferfish", "Pufferfish.apk", "YouTube Music laid out like Spotify, with offline downloads and lyrics")
     val reddit = ShoalApp("Anglerfish", "io.github.shoalapps.anglerfish", "ShoalApps/anglerfish", "Anglerfish.apk", "Reddit as an app: Material tabs, without the get-the-app nags")
     val reminders = ShoalApp("CuttleNotes", "io.github.shoalapps.squill", "ShoalApps/cuttlenotes", "CuttleNotes.apk", "Notes, drawing, painting, documents, slides and reminders", "Squill.apk", "Squill")
+    val cinema = ShoalApp("Cuttle Cinema", "io.github.shoalapps.cuttlecinema", "ShoalApps/cuttlecinema", "CuttleCinema.apk", "Films and shows from sources you add yourself")
     val manager = ShoalApp("Cuttle Apps", "io.github.shoalapps.shoal", "ShoalApps/cuttleapps", "CuttleApps.apk", "Installs and updates the Cuttle apps", "Shoal.apk", "Shoal")
 
     // Clownfish, Pufferfish and Anglerfish are archived for now, so they aren't listed.
-    val apps = listOf(reminders, video, social, manager)
+    val apps = listOf(reminders, video, social, cinema, manager)
 
     fun of(packageName: String) = apps.firstOrNull { it.packageName == packageName }
 

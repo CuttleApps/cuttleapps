@@ -1,6 +1,6 @@
 {
   "name": "Cuttle Apps",
-  "description": "Installs CuttleTube, CuttleFeed and CuttleNotes, and keeps them up to date.",
+  "description": "Installs CuttleTube, CuttleFeed, CuttleNotes and Cuttle Cinema, and keeps them up to date.",
   "icon": "app/src/main/res/drawable/ic_launcher_foreground.xml",
   "colours": "app/src/main/res/values/icon_colors.xml"
 }

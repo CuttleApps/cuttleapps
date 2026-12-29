@@ -227,6 +227,7 @@ internal fun fishColour(app: ShoalApp, behind: Color): Color {
     val light = behind.luminance() > .3f
     return when (app) {
         Catalog.video -> if (light) Color(0xFFC62F35) else Color(0xFFFFB3AE)
+        Catalog.cinema -> if (light) Color(0xFF6A45C6) else Color(0xFFD3BFFF)
         Catalog.social -> if (light) Color(0xFF0062C4) else Color(0xFFA9D0FF)
         else -> if (light) Color.Black else Color.White
     }
