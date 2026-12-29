@@ -15,14 +15,14 @@ data class ShoalApp(
 )
 
 object Catalog {
-    val video = ShoalApp("CuttleTube", "io.github.shoalapps.swordfish", "ShoalApps/cuttletube", "CuttleTube.apk", "Watch YouTube videos with SponsorBlock, DeArrow and a TV mode", "Angelfish.apk", "Angelfish")
-    val social = ShoalApp("CuttleFeed", "io.github.shoalapps.blobfish", "ShoalApps/cuttlefeed", "CuttleFeed.apk", "Bluesky, X, Lemmy and RSS feeds, laid out like Bluesky", "Butterflyfish.apk", "Butterflyfish")
-    val clips = ShoalApp("Clownfish", "io.github.shoalapps.clownfish", "ShoalApps/clownfish", "Clownfish.apk", "Shorts, TikTok and Reels")
-    val music = ShoalApp("Pufferfish", "io.github.shoalapps.pufferfish", "ShoalApps/pufferfish", "Pufferfish.apk", "YouTube Music laid out like Spotify, with offline downloads and lyrics")
-    val reddit = ShoalApp("Anglerfish", "io.github.shoalapps.anglerfish", "ShoalApps/anglerfish", "Anglerfish.apk", "Reddit as an app: Material tabs, without the get-the-app nags")
-    val reminders = ShoalApp("CuttleNotes", "io.github.shoalapps.squill", "ShoalApps/cuttlenotes", "CuttleNotes.apk", "Notes, drawing, painting, documents, slides and reminders", "Squill.apk", "Squill")
-    val cinema = ShoalApp("Cuttle Cinema", "io.github.shoalapps.cuttlecinema", "ShoalApps/cuttlecinema", "CuttleCinema.apk", "Films and shows from sources you add yourself")
-    val manager = ShoalApp("Cuttle Apps", "io.github.shoalapps.shoal", "ShoalApps/cuttleapps", "CuttleApps.apk", "Installs and updates the Cuttle apps", "Shoal.apk", "Shoal")
+    val video = ShoalApp("CuttleTube", "io.github.shoalapps.swordfish", "CuttleApps/cuttletube", "CuttleTube.apk", "Watch YouTube videos with SponsorBlock, DeArrow and a TV mode", "Angelfish.apk", "Angelfish")
+    val social = ShoalApp("CuttleFeed", "io.github.shoalapps.blobfish", "CuttleApps/cuttlefeed", "CuttleFeed.apk", "Bluesky, X, Lemmy and RSS feeds, laid out like Bluesky", "Butterflyfish.apk", "Butterflyfish")
+    val clips = ShoalApp("Clownfish", "io.github.shoalapps.clownfish", "CuttleApps/clownfish", "Clownfish.apk", "Shorts, TikTok and Reels")
+    val music = ShoalApp("Pufferfish", "io.github.shoalapps.pufferfish", "CuttleApps/pufferfish", "Pufferfish.apk", "YouTube Music laid out like Spotify, with offline downloads and lyrics")
+    val reddit = ShoalApp("Anglerfish", "io.github.shoalapps.anglerfish", "CuttleApps/anglerfish", "Anglerfish.apk", "Reddit as an app: Material tabs, without the get-the-app nags")
+    val reminders = ShoalApp("CuttleNotes", "io.github.shoalapps.squill", "CuttleApps/cuttlenotes", "CuttleNotes.apk", "Notes, drawing, painting, documents, slides and reminders", "Squill.apk", "Squill")
+    val cinema = ShoalApp("Cuttle Cinema", "io.github.shoalapps.cuttlecinema", "CuttleApps/cuttlecinema", "CuttleCinema.apk", "Films and shows from sources you add yourself")
+    val manager = ShoalApp("Cuttle Apps", "io.github.shoalapps.shoal", "CuttleApps/cuttleapps", "CuttleApps.apk", "Installs and updates the Cuttle apps", "Shoal.apk", "Shoal")
 
     // Clownfish, Pufferfish and Anglerfish are archived for now, so they aren't listed.
     val apps = listOf(reminders, video, social, cinema, manager)

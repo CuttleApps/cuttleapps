@@ -133,6 +133,6 @@ class ReleasesTest {
 
     @Test fun everyAppHasItsOwnRepoAndApk() {
         assertEquals(Catalog.apps.size, Catalog.apps.map { it.packageName }.toSet().size)
-        Catalog.apps.forEach { assert(it.asset.endsWith(".apk") && it.repo.startsWith("ShoalApps/")) }
+        Catalog.apps.forEach { assert(it.asset.endsWith(".apk") && it.repo.startsWith("CuttleApps/")) }
     }
 }

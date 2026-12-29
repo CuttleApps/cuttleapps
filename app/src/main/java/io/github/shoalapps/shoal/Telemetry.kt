@@ -7,7 +7,7 @@ import io.github.shoalapps.common.reports.ErrorReports
 
 /**
  * Cuttle Apps' error reports, handled by the shared Cuttle Apps library: only with your agreement, never your
- * accounts, history or anything identifying. See https://shoalapps.github.io/privacy.html
+ * accounts, history or anything identifying. See https://cuttleapps.github.io/privacy.html
  */
 object Telemetry {
     private val reports = ErrorReports(ErrorReports.Config(

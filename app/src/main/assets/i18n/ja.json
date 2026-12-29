@@ -233,7 +233,7 @@
   "Welcome to Cuttle Apps": "Cuttle Apps へようこそ",
   "Worth doing if an app's reminders or notifications arrive late. Open its page, then find Battery and choose Unrestricted.": "アプリのリマインダーや通知が遅れるときに役立ちます。アプリのページを開き、「バッテリー」で「制限なし」を選んでください。",
   "Your settings, history and sign-ins came across from the Tintloom version. You can uninstall it now; it won't get updates any more.": "設定、履歴、ログイン情報を Tintloom 版から引き継ぎました。今後は更新されないので、アンインストールできます。",
-  "shoalapps.github.io: all the apps and their credits": "shoalapps.github.io:すべてのアプリとクレジット",
+  "cuttleapps.github.io: all the apps and their credits": "cuttleapps.github.io:すべてのアプリとクレジット",
   "{0} app updates": "アプリの更新 {0} 件",
   "{0} has an update": "{0} の更新があります",
   "Download size: {0}": "ダウンロードサイズ:{0}",

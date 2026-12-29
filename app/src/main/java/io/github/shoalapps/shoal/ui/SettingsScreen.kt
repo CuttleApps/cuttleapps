@@ -106,7 +106,7 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                     donateLabel = AppLanguage.text("Donate"),
                     onDonateLabel = "Donate on Liberapay",
                     heartIcon = Icons.Rounded.Favorite,
-                ) { open("https://liberapay.com/ShoalApps") }
+                ) { open("https://liberapay.com/CuttleApps") }
             }
             group("Installing") {
                 row { sh ->
@@ -211,7 +211,7 @@ fun SettingsScreen(onBack: () -> Unit, onSetup: () -> Unit = {}, onHistory: () -
                 if (io.github.shoalapps.shoal.Telemetry.available) row { sh -> Toggle("Send error reports", "Anonymous crash and error reports help fix bugs. Never your accounts or history.", io.github.shoalapps.shoal.Telemetry.enabled, sh) { v -> io.github.shoalapps.shoal.Telemetry.setEnabled(context, v) } }
                 row { sh -> Link("Privacy policy", "What Cuttle Apps sends, and to whom", sh) { open(Releases.website() + "/privacy.html") } }
                 row { sh -> Link("Legal", "Licences, trademarks and notices", sh) { open(Releases.website() + "/legal.html") } }
-                row { sh -> Link("Cuttle Apps $version", "Source code", sh) { open("https://github.com/ShoalApps/cuttleapps") } }
+                row { sh -> Link("Cuttle Apps $version", "Source code", sh) { open("https://github.com/CuttleApps/cuttleapps") } }
                 row { sh -> Link("Cuttle Apps", "All the apps and their credits", sh) { open(Releases.website()) } }
                 row { sh -> Link("GNU GPL v3 or later", "Free software. Installs only apps signed by Cuttle Apps.", sh) { open("https://www.gnu.org/licenses/gpl-3.0.html") } }
                 row { sh -> Link("Shevery", "Recommended for silent updates: a Material 3 fork of Shizuku, Apache License 2.0", sh) { open("https://github.com/HmnDev-Tech/shevery") } }
