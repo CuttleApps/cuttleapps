@@ -4,7 +4,7 @@ import java.net.URLEncoder
 
 /** Addresses of GitHub's forms for telling us something, with what Cuttle Apps knows filled in. Nothing is sent until you send it there. */
 object Feedback {
-    /** The names are those of the fields in ShoalApps/.github's bug.yml. */
+    /** The names are those of the fields in CuttleApps/.github's bug.yml. */
     fun problem(app: ShoalApp, installed: Int?, android: String, phone: String, failure: String?): String = form(
         app, "bug.yml",
         "build" to (installed?.toString() ?: "Not installed"),

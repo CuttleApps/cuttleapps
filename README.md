@@ -1,26 +1,26 @@
-<a href="https://shoalapps.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal-dark.svg">
-  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/shoal.svg" alt="Cuttle Apps" width="100%">
+<a href="https://cuttleapps.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CuttleApps/cuttleapps.github.io/main/assets/readme/cuttleapps-dark.svg">
+  <img src="https://raw.githubusercontent.com/CuttleApps/cuttleapps.github.io/main/assets/readme/cuttleapps.svg" alt="Cuttle Apps" width="100%">
 </picture></a>
 
-Cuttle Apps installs [CuttleTube](https://github.com/ShoalApps/cuttletube), [CuttleFeed](https://github.com/ShoalApps/cuttlefeed),
-[CuttleNotes](https://github.com/ShoalApps/cuttlenotes) and [Cuttle Cinema](https://github.com/ShoalApps/cuttlecinema) from their GitHub releases, then keeps them and itself up to date.
+Cuttle Apps installs [CuttleTube](https://github.com/CuttleApps/cuttletube), [CuttleFeed](https://github.com/CuttleApps/cuttlefeed),
+[CuttleNotes](https://github.com/CuttleApps/cuttlenotes) and [Cuttle Cinema](https://github.com/CuttleApps/cuttlecinema) from their GitHub releases, then keeps them and itself up to date.
 It used to be called Shoal.
 
 <p>
-  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/shots/shoal-apps.webp" alt="The list of apps, with an update ready" width="32%">
-  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/shots/shoal-blue.webp" alt="The same list in light blue" width="32%">
-  <img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/shots/shoal-orange.webp" alt="The same list in orange" width="32%">
+  <img src="https://raw.githubusercontent.com/CuttleApps/cuttleapps.github.io/main/shots/shoal-apps.webp" alt="The list of apps, with an update ready" width="32%">
+  <img src="https://raw.githubusercontent.com/CuttleApps/cuttleapps.github.io/main/shots/shoal-blue.webp" alt="The same list in light blue" width="32%">
+  <img src="https://raw.githubusercontent.com/CuttleApps/cuttleapps.github.io/main/shots/shoal-orange.webp" alt="The same list in orange" width="32%">
 </p>
 
 ## Install
 
 Download `CuttleApps.apk` from the [latest release](../../releases/latest) and open it on your phone. You need Android 8 or newer.
-The [help page](https://shoalapps.github.io/help.html#install) goes through it step by step.
+The [help page](https://cuttleapps.github.io/help.html#install) goes through it step by step.
 
 You can also get it through [Obtainium](https://obtainium.imranr.dev):
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.shoalapps.shoal%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FShoalApps%2Fcuttleapps%22%2C%22author%22%3A%22Cuttle%20Apps%22%2C%22name%22%3A%22Cuttle%20Apps%22%2C%22additionalSettings%22%3A%22%7B%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22build%20%5C%5C%5C%5Cd%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECuttleApps%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22build-%28%5C%5C%5C%5Cd%2B%29%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%220.1.%241%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/obtainium.png" alt="Get Cuttle Apps on Obtainium" height="48"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.shoalapps.shoal%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FCuttleApps%2Fcuttleapps%22%2C%22author%22%3A%22Cuttle%20Apps%22%2C%22name%22%3A%22Cuttle%20Apps%22%2C%22additionalSettings%22%3A%22%7B%5C%22verifyLatestTag%5C%22%3Atrue%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22build%20%5C%5C%5C%5Cd%2B%24%5C%22%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5ECuttleApps%5C%5C%5C%5C.apk%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22build-%28%5C%5C%5C%5Cd%2B%29%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%220.1.%241%5C%22%7D%22%7D"><img src="https://raw.githubusercontent.com/CuttleApps/cuttleapps.github.io/main/assets/readme/obtainium.png" alt="Get Cuttle Apps on Obtainium" height="48"></a>
 
 ## What it does
 
@@ -73,9 +73,9 @@ The app has no AI features and doesn't send anything to an AI company.
 ## Privacy, licence and support
 
 There are no ads and no tracking. Error reports are off unless you agree to send them. The
-[privacy policy](https://shoalapps.github.io/privacy.html) lists everything the app connects to.
+[privacy policy](https://cuttleapps.github.io/privacy.html) lists everything the app connects to.
 
 Cuttle Apps is free software under the GNU General Public License, version 3 or later.
 Shizuku's API is used under the Apache License 2.0.
 
-If you'd like to give something, there's a [Liberapay page](https://liberapay.com/ShoalApps). It doesn't unlock anything.
+If you'd like to give something, there's a [Liberapay page](https://liberapay.com/CuttleApps). It doesn't unlock anything.

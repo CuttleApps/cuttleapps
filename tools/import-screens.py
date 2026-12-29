@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Brings the website's drawings of the apps' screens into Cuttle Apps, which draws them in the phone's own colours.
 
-    python3 tools/import-screens.py path/to/shoalapps.github.io
+    python3 tools/import-screens.py path/to/cuttleapps.github.io
 
 scripts/draw-screens.py there makes them. The status bar is left out, because Cuttle Apps draws the phone's own
 one, and so is anything else that depends on when they're looked at: "{date}" becomes today's date.
