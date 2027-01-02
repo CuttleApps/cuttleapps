@@ -422,5 +422,8 @@
   "Checksum matched": "Suma kontrolna się zgadza",
   "Build {0} is the same file as on GitHub": "Kompilacja {0} to ten sam plik co na GitHubie",
   "Checksum not compared": "Suma kontrolna nieporównana",
-  "GitHub's couldn't be read, so only the app's signature was checked": "Nie udało się odczytać tej z GitHuba, więc sprawdzono tylko podpis aplikacji"
+  "GitHub's couldn't be read, so only the app's signature was checked": "Nie udało się odczytać tej z GitHuba, więc sprawdzono tylko podpis aplikacji",
+  "Films and shows from sources you add yourself": "Filmy i seriale ze źródeł, które dodasz",
+  "Carry on where you stopped": "Oglądaj od miejsca, w którym przerwano",
+  "Choose your own stream": "Samodzielnie wybierz strumień"
 }

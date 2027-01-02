@@ -16,7 +16,8 @@ internal sealed interface Mark {
     /** Words on the line at [y], one piece after another. [anchor] says which end of them is at [x]: 0 for the start, .5 or 1. */
     data class Words(val x: Float, val y: Float, val anchor: Float, val pieces: List<Piece>) : Mark
     data class Piece(val text: String, val size: Float, val weight: Int, val ink: String, val space: Float = 0f)
-    data class Group(val marks: List<Mark>, val x: Float = 0f, val y: Float = 0f, val scale: Float = 1f, val within: Box? = null) : Mark
+    /** Moved, then turned by [turn] degrees, then scaled. */
+    data class Group(val marks: List<Mark>, val x: Float = 0f, val y: Float = 0f, val scale: Float = 1f, val within: Box? = null, val turn: Float = 0f) : Mark
 }
 
 internal object Drawing {
@@ -41,12 +42,13 @@ internal object Drawing {
 
     private fun mark(e: Element, inside: Inside, given: String?): List<Mark> {
         val ink = given ?: e.getAttribute("class").ifEmpty { e.getAttribute("fill") }.ifEmpty { "s" }
+        fun placed(mark: Mark) = e.getAttribute("transform").let { if (it.isEmpty()) listOf(mark) else moved(it, listOf(mark), null) }
         return when (e.tagName) {
-            "rect" -> listOf(box(e, ink))
-            "circle" -> e.number("r").let { listOf(Mark.Oval(e.number("cx"), e.number("cy"), it, it, ink)) }
-            "ellipse" -> listOf(Mark.Oval(e.number("cx"), e.number("cy"), e.number("rx"), e.number("ry"), ink))
-            "path" -> listOf(Mark.Shape(e.getAttribute("d"), e.getAttribute("fill-rule") == "evenodd", ink))
-            "text" -> listOf(words(e))
+            "rect" -> placed(box(e, ink))
+            "circle" -> e.number("r").let { placed(Mark.Oval(e.number("cx"), e.number("cy"), it, it, ink)) }
+            "ellipse" -> placed(Mark.Oval(e.number("cx"), e.number("cy"), e.number("rx"), e.number("ry"), ink))
+            "path" -> placed(Mark.Shape(e.getAttribute("d"), e.getAttribute("fill-rule") == "evenodd", ink))
+            "text" -> placed(words(e))
             "g" -> {
                 val clip = e.getAttribute("clip-path").removeSurrounding("url(#", ")").takeIf { it.isNotEmpty() }?.let(inside.clips::getValue)
                 moved(e.getAttribute("transform"), marks(e, inside, given), clip)
@@ -67,8 +69,17 @@ internal object Drawing {
         check(steps.sumOf { it.value.length } + maxOf(0, steps.size - 1) == transform.length) { "Unknown move: $transform" }
         var out = marks
         for (step in steps.asReversed()) {
-            val (kind, first, second) = step.destructured
-            out = listOf(if (kind == "scale") Mark.Group(out, scale = first.toFloat()) else Mark.Group(out, first.toFloat(), second.toFloat()))
+            val kind = step.groupValues[1]
+            val by = step.groupValues[2].split(' ').map(String::toFloat)
+            out = listOf(
+                when {
+                    kind == "scale" && by.size == 1 -> Mark.Group(out, scale = by[0])
+                    kind == "translate" && by.size == 2 -> Mark.Group(out, by[0], by[1])
+                    // Around a point.
+                    kind == "rotate" && by.size == 3 -> Mark.Group(listOf(Mark.Group(out, -by[1], -by[2])), by[1], by[2], turn = by[0])
+                    else -> error("Unknown move: ${step.value}")
+                },
+            )
         }
         return if (clip == null) out else listOf(Mark.Group(out, within = clip))
     }
@@ -84,7 +95,7 @@ internal object Drawing {
 
     private fun Element.number(name: String, otherwise: Float = 0f) = getAttribute(name).toFloatOrNull() ?: otherwise
 
-    private val STEP = Regex("""(translate|scale)\((-?[\d.]+)(?: (-?[\d.]+))?\)""")
+    private val STEP = Regex("""(translate|scale|rotate)\((-?[\d.]+(?: -?[\d.]+)*)\)""")
     /** Icons are drawn on a grid of this many units. */
     private const val GRID = 24f
 }

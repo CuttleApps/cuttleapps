@@ -101,6 +101,7 @@ private class ScreenBrush {
             is Mark.Group -> withTransform({
                 mark.within?.let { clipPath(outlines.getOrPut(it) { it.outline() }) }
                 translate(mark.x, mark.y)
+                if (mark.turn != 0f) rotate(mark.turn, Offset.Zero)
                 scale(mark.scale, mark.scale, Offset.Zero)
             }) { draw(mark.marks, inks, status) }
         }

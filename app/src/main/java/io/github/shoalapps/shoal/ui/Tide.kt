@@ -240,7 +240,8 @@ internal class Emblems {
     private val bubble = path("M50.6,40.2Q47.6,40.2 47.6,43.2L47.6,45.8Q47.6,48.59 50.2,48.79L50.2,51.4Q50.2,51.87 50.41,52Q50.55,52.08 50.8,52L53.49,48.8L57.4,48.8Q60.4,48.8 60.4,45.8L60.4,43.2Q60.4,40.2 57.4,40.2Z")
     private val nib = path("M51.4,38.6Q50.7,41.6 49,44.4Q50.49,48.32 53.55,52.06L53.55,45.22C53.05,45.04 52.7,44.56 52.7,44C52.7,43.28 53.28,42.7 54,42.7C54.72,42.7 55.3,43.28 55.3,44C55.3,44.56 54.95,45.04 54.45,45.22L54.45,52.06Q57.51,48.32 59,44.4Q57.3,41.6 56.6,38.6Z")
     fun of(app: ShoalApp) = when (app) {
-        Catalog.video -> play
+        // A play button on both icons. Their colours tell them apart.
+        Catalog.video, Catalog.cinema -> play
         Catalog.social -> bubble
         Catalog.reminders -> nib
         else -> null

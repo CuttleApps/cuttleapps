@@ -415,5 +415,8 @@
   "Build {0} is the same file as on GitHub": "A build {0} é o mesmo arquivo que está no GitHub",
   "Checksum not compared": "Soma de verificação não comparada",
   "GitHub's couldn't be read, so only the app's signature was checked": "Não foi possível ler a do GitHub, então só a assinatura do app foi verificada",
-  "Build {0} · up to date": "Build {0} · atualizada"
+  "Build {0} · up to date": "Build {0} · atualizada",
+  "Films and shows from sources you add yourself": "Filmes e séries das fontes que você adicionar",
+  "Carry on where you stopped": "Continue de onde parou",
+  "Choose your own stream": "Escolha sua transmissão"
 }

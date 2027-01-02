@@ -744,6 +744,12 @@ def main():
     shot("cuttletube_page")
     shell("input keyevent BACK")
     wait("the list of apps again", lambda: find("Settings"))
+    # Pages whose pictures nothing else opens.
+    for package, name in ("io.github.shoalapps.cuttlecinema", "CuttleCinema"), (PKG, "Cuttle Apps"):
+        shell(f"am force-stop {PKG}")
+        open_app("-a android.intent.action.VIEW", f"-d shoal://app/{package}")
+        wait(f"{name}'s pictures", lambda: next((n for n in nodes() if n[0].startswith("Picture 1 of")), None))
+        shot(f"{name.lower().replace(' ', '_')}_pictures")
 
     # A big download, with animations on to see the loading bar move. Stopping the app ends it.
     # Nothing can be read while the sea moves, so the button is found first.

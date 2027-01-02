@@ -86,6 +86,10 @@ private fun pictures(app: ShoalApp): List<Picture> = when (app) {
         Picture("feed-discover", "Find feeds to follow"),
         Picture("feed-article", "Read whole articles"),
     )
+    Catalog.cinema -> listOf(
+        Picture("cinema-home", "Carry on where you stopped"),
+        Picture("cinema-episode", "Choose your own stream"),
+    )
     Catalog.manager -> listOf(Picture("apps-home", "Every update in one tap"))
     else -> emptyList()
 }

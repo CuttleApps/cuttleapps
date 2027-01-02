@@ -422,5 +422,8 @@
   "Checksum matched": "Controlesom klopt",
   "Build {0} is the same file as on GitHub": "Build {0} is hetzelfde bestand als op GitHub",
   "Checksum not compared": "Controlesom niet vergeleken",
-  "GitHub's couldn't be read, so only the app's signature was checked": "Die van GitHub kon niet worden gelezen, dus alleen de handtekening van de app is gecontroleerd"
+  "GitHub's couldn't be read, so only the app's signature was checked": "Die van GitHub kon niet worden gelezen, dus alleen de handtekening van de app is gecontroleerd",
+  "Films and shows from sources you add yourself": "Films en series uit bronnen die je zelf toevoegt",
+  "Carry on where you stopped": "Ga verder waar je gebleven was",
+  "Choose your own stream": "Kies zelf je stream"
 }
