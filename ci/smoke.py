@@ -285,10 +285,16 @@ def keep_cuttle_apps():
 
 
 def scroll_to(text):
-    for _ in range(12):
-        if found := next((n for n in nodes() if n[0].startswith(text)), None):
+    """What starts with [text], brought clear of the bottom edge, where the launcher's gesture bar can take a tap."""
+    edge = int(re.findall(r"\d+", shell("wm size"))[-1]) - 200
+    before = None
+    for _ in range(14):
+        found = next((n for n in nodes() if n[0].startswith(text)), None)
+        # The end of a list can't go any higher.
+        if found and (found[2] < edge or found == before):
             return found
-        shell("input swipe 540 1700 540 900 400")
+        before = found
+        shell(f"input swipe 540 1700 540 {1300 if found else 900} 400")
         time.sleep(1)
     fail(f"couldn't find {text}")
 
@@ -744,9 +750,17 @@ def main():
     shot("cuttletube_page")
     shell("input keyevent BACK")
     wait("the list of apps again", lambda: find("Settings"))
+    # Pages whose pictures nothing else opens.
+    for package, name in ("io.github.shoalapps.cuttlecinema", "CuttleCinema"), (PKG, "Cuttle Apps"):
+        shell(f"am force-stop {PKG}")
+        open_app("-a android.intent.action.VIEW", f"-d shoal://app/{package}")
+        wait(f"{name}'s pictures", lambda: next((n for n in nodes() if n[0].startswith("Picture 1 of")), None))
+        shot(f"{name.lower().replace(' ', '_')}_pictures")
 
     # A big download, with animations on to see the loading bar move. Stopping the app ends it.
-    # Nothing can be read while the sea moves, so the button is found first.
+    # Nothing can be read while the sea moves, so the button is found first. Its row is the last of four, and
+    # how long each app's newest change is decides whether it fits, so everything is a little smaller here.
+    shell("wm density 360")
     shell(f"am force-stop {PKG}")
     open_app()
     button = wait("CuttleTube to be offered", lambda: find("Install", near="CuttleTube"))
@@ -852,6 +866,7 @@ def main():
     if "DownloadService" in shell(f"dumpsys activity services {PKG}"):
         fail("the download's service is still running")
     adb("uninstall", TUBE)
+    shell("wm density reset")
     shell(f"am force-stop {PKG}")
 
     # The widget: added from Settings, then its button starts the update.
@@ -1188,18 +1203,22 @@ def new_year():
     """Fireworks on New Year's Eve, and a greeting the day after. Last, because it moves the clock."""
     shell("settings put global auto_time 0")
     year = int(shell("date +%Y"))
+    # It looks for updates at today's date and then stays open. GitHub's certificate isn't valid yet
+    # or any more when the next New Year is months away, and then a look would end in an error instead.
+    shell(f"am force-stop {PKG}")
+    open_app()
+    wait("a look for updates to end well", lambda: {"Check now", "Last checked just now"} <= {n[0] for n in nodes()})
     for name, date in ("eve", f"{year}-12-31 22:00"), ("day", f"{year + 1}-01-01 12:00"):
         seconds = int(shell(f"date -d '{date}' +%s"))
         shell(f"cmd alarm set-time {seconds * 1000}")
         if not shell("date '+%Y-%m-%d'").startswith(date[:10]):
             fail(f"the clock didn't move to {date}")
-        shell(f"am force-stop {PKG}")
-        open_app()
-        wait("the list", lambda: find("Settings"))
-        time.sleep(2)
+        # The sky follows the clock once a minute.
+        if name == "eve":
+            time.sleep(63)
+        else:
+            wait("the greeting", lambda: find("Happy New Year!"), 90)
         shot("new_year_" + name)
-        if name == "day":
-            wait("the greeting", lambda: find("Happy New Year!"))
     crashes()
 
 

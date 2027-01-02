@@ -419,5 +419,8 @@
   "Checksum matched": "A soma de verificação corresponde",
   "Build {0} is the same file as on GitHub": "A build {0} é o mesmo ficheiro que está no GitHub",
   "Checksum not compared": "Soma de verificação não comparada",
-  "GitHub's couldn't be read, so only the app's signature was checked": "Não foi possível ler a do GitHub, por isso só foi verificada a assinatura da aplicação"
+  "GitHub's couldn't be read, so only the app's signature was checked": "Não foi possível ler a do GitHub, por isso só foi verificada a assinatura da aplicação",
+  "Films and shows from sources you add yourself": "Filmes e séries das fontes que adicionar",
+  "Carry on where you stopped": "Continue onde parou",
+  "Choose your own stream": "Escolha a sua transmissão"
 }

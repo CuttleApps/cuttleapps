@@ -374,5 +374,8 @@
   "Checksum matched": "チェックサムが一致しました",
   "Build {0} is the same file as on GitHub": "ビルド{0}はGitHubにあるものと同じファイルです",
   "Checksum not compared": "チェックサムは未照合です",
-  "GitHub's couldn't be read, so only the app's signature was checked": "GitHubのチェックサムを読み取れなかったため、アプリの署名のみを確認しました"
+  "GitHub's couldn't be read, so only the app's signature was checked": "GitHubのチェックサムを読み取れなかったため、アプリの署名のみを確認しました",
+  "Films and shows from sources you add yourself": "自分で追加したソースの映画と番組",
+  "Carry on where you stopped": "続きから見る",
+  "Choose your own stream": "ストリームを自分で選ぶ"
 }

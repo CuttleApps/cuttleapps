@@ -89,10 +89,7 @@ internal class Inks(colours: ColorScheme) {
             "dash" -> Ink(line = primaryContainer, width = 2f, dash = 2f to 8f)
             "slash" -> Ink(line = panels.soft, width = 9f)
             "stem" -> Ink(line = primary, width = 7f)
-            "sea" -> Ink(panels.hero)
-            "osea" -> Ink(panels.onHero)
-            "wave1" -> Ink(panels.onHero.copy(alpha = .22f))
-            "wave2" -> Ink(panels.onHero.copy(alpha = .32f))
+            "swell" -> Ink(onPrimaryContainer.copy(alpha = .14f))
             else -> Ink(hex(name))
         }
     }

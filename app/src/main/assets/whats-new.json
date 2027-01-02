@@ -1,6 +1,14 @@
 [
   {
-    "title": "Testing support for testers",
-    "body": "Cuttle Cinema is here for testers to try. It plays films and shows from sources you add yourself, and it's at an early stage."
+    "title": "See CuttleCinema before you install it",
+    "body": "Its page has pictures now, drawn in your own colours like the other apps'. Its description is translated too."
+  },
+  {
+    "title": "Cuttle Apps' own picture is up to date",
+    "body": "It shows the new look."
+  },
+  {
+    "title": "Tidier lists of changes",
+    "body": "Notes meant for GitHub, such as \"(#27) [skip ci]\", are left out of them."
   }
 ]

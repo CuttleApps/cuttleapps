@@ -24,6 +24,11 @@ class NotesMarkdownTest {
         )
     }
 
+    @Test fun whatATitleTellsGitHubIsLeftOut() {
+        val title = "Follow the organisation to CuttleApps"
+        assertEquals(listOf(title, title, "Fix (#3) again"), NotesMarkdown.titles("- $title (#27) [skip ci]\n- **$title (#27)**\n- Fix (#3) again"))
+    }
+
     @Test fun wrappedLinesJoinWhatTheyCarryOn() {
         assertEquals(
             listOf(NoteBlock(BULLET, plain("one two")), NoteBlock(PARAGRAPH, plain("three four"))),

@@ -20,7 +20,7 @@ class DrawingTest {
 
     @Test fun everyScreenIsDrawnWithInksThatExist() {
         val screens = folder.listFiles().orEmpty().filter { it.name != "symbols.svg" }
-        assertEquals(9, screens.size)
+        assertEquals(11, screens.size)
         for (scheme in listOf(lightColorScheme(), darkColorScheme())) {
             val inks = Inks(scheme)
             for (screen in screens) {
@@ -48,6 +48,12 @@ class DrawingTest {
         val inner = scaled.marks.single() as Mark.Group
         assertEquals(-26f, inner.y)
         assertEquals(Mark.Shape("M0 0H1V1Z", false, "p"), inner.marks.single())
+    }
+
+    @Test fun aShapeCanBeTurnedAroundAPoint() {
+        val turned = Drawing.read("""<svg><rect x="1" y="2" width="3" height="4" class="sun" transform="rotate(45 10 20)"/></svg>""", emptyMap()).single() as Mark.Group
+        assertEquals(listOf(10f, 20f, 45f), listOf(turned.x, turned.y, turned.turn))
+        assertEquals(Mark.Group(listOf(Mark.Box(1f, 2f, 3f, 4f, 0f, "sun")), -10f, -20f), turned.marks.single())
     }
 
     @Test fun theTimeIsWrittenAsInTheStatusBar() {

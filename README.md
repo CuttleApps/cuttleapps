@@ -4,7 +4,7 @@
 </picture></a>
 
 Cuttle Apps installs [CuttleTube](https://github.com/CuttleApps/cuttletube), [CuttleFeed](https://github.com/CuttleApps/cuttlefeed),
-[CuttleNotes](https://github.com/CuttleApps/cuttlenotes) and [Cuttle Cinema](https://github.com/CuttleApps/cuttlecinema) from their GitHub releases, then keeps them and itself up to date.
+[CuttleNotes](https://github.com/CuttleApps/cuttlenotes) and [CuttleCinema](https://github.com/CuttleApps/cuttlecinema) from their GitHub releases, then keeps them and itself up to date.
 It used to be called Shoal.
 
 <p>

@@ -374,5 +374,8 @@
   "Checksum matched": "Sağlama toplamı eşleşti",
   "Build {0} is the same file as on GitHub": "Derleme {0}, GitHub'daki dosyanın aynısı",
   "Checksum not compared": "Sağlama toplamı karşılaştırılmadı",
-  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub'daki okunamadı, bu yüzden yalnızca uygulamanın imzası denetlendi"
+  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub'daki okunamadı, bu yüzden yalnızca uygulamanın imzası denetlendi",
+  "Films and shows from sources you add yourself": "Kendi eklediğin kaynaklardan filmler ve diziler",
+  "Carry on where you stopped": "Kaldığın yerden devam et",
+  "Choose your own stream": "Yayını kendin seç"
 }

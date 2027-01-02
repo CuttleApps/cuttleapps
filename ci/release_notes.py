@@ -31,6 +31,8 @@ def release_entries(previous_tag):
 
     subjects = git("log", "--no-merges", "--format=%s", f"{previous_tag}..HEAD").splitlines()
     titles = [re.sub(r" \(#\d+\)$", "", subject.replace(" [skip ci]", "")) for subject in subjects]
+    # People don't know the shared library by its name.
+    titles = [re.sub(r"^Follow shoal-common .*", "Newer versions of the parts that all Cuttle apps share", title) for title in titles]
     entries = [{"title": title, "body": ""} for title in dict.fromkeys(titles)]
     return entries or [{"title": "This build uses the same source as the previous release.", "body": ""}]
 

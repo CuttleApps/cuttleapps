@@ -374,5 +374,8 @@
   "Checksum matched": "체크섬이 일치함",
   "Build {0} is the same file as on GitHub": "빌드 {0}은(는) GitHub에 있는 파일과 같습니다",
   "Checksum not compared": "체크섬을 비교하지 못함",
-  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub의 체크섬을 읽을 수 없어 앱의 서명만 확인했습니다"
+  "GitHub's couldn't be read, so only the app's signature was checked": "GitHub의 체크섬을 읽을 수 없어 앱의 서명만 확인했습니다",
+  "Films and shows from sources you add yourself": "직접 추가한 소스의 영화와 프로그램",
+  "Carry on where you stopped": "멈춘 곳부터 이어 보기",
+  "Choose your own stream": "스트림 직접 선택"
 }

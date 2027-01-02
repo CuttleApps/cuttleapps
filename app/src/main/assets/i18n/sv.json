@@ -374,5 +374,8 @@
   "Checksum matched": "Kontrollsumman stämmer",
   "Build {0} is the same file as on GitHub": "Version {0} är samma fil som på GitHub",
   "Checksum not compared": "Kontrollsumman har inte jämförts",
-  "GitHub's couldn't be read, so only the app's signature was checked": "GitHubs kunde inte läsas, så bara appens signatur kontrollerades"
+  "GitHub's couldn't be read, so only the app's signature was checked": "GitHubs kunde inte läsas, så bara appens signatur kontrollerades",
+  "Films and shows from sources you add yourself": "Filmer och serier från källor du lägger till själv",
+  "Carry on where you stopped": "Fortsätt där du slutade",
+  "Choose your own stream": "Välj din egen ström"
 }
