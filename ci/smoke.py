@@ -812,7 +812,16 @@ def main():
     shell(f"am force-stop {PKG}")
     open_app()
     # On a fast connection it could all arrive between two looks at the screen. This is about 1 MB a second.
-    adb("emu", "network", "speed", "8000")
+    # The emulator sometimes starts without joining its Wi-Fi, and slowed like this its mobile connection all but stops.
+    if "Wifi is connected" not in shell("cmd wifi status"):
+        shell("svc wifi disable")
+        time.sleep(3)
+        shell("svc wifi enable")
+        time.sleep(20)
+    if "Wifi is connected" in shell("cmd wifi status"):
+        adb("emu", "network", "speed", "8000")
+    else:
+        note("No Wi-Fi on this emulator, so its mobile connection keeps its own speed")
     for attempt in range(2):
         newest = newest_tube()
         tap(wait("CuttleTube to be offered again", lambda: find("Install", near="CuttleTube")))
