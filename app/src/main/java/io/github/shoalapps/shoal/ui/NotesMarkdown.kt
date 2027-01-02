@@ -49,6 +49,9 @@ internal object NotesMarkdown {
 
     private val upkeep = Regex("""^(Follow shoal-common |Bump |Merge |This build uses the same source)""")
 
+    /** What a commit's title says to GitHub, not to people: "(#27)" at its end, and "[skip ci]". */
+    private val forGitHub = Regex("""\s*\[(?:skip ci|ci skip)]|\s*\(#\d+\)(?=(?:\s*\[(?:skip ci|ci skip)])?\**$)""")
+
     fun parse(markdown: String): List<NoteBlock> {
         val blocks = mutableListOf<NoteBlock>()
         var kind = NoteBlock.Kind.PARAGRAPH
@@ -58,7 +61,7 @@ internal object NotesMarkdown {
             text.clear()
             kind = NoteBlock.Kind.PARAGRAPH
         }
-        markdown.lineSequence().map { it.trim() }.forEach { line ->
+        markdown.lineSequence().map { forGitHub.replace(it.trim(), "") }.forEach { line ->
             val title = heading.matchEntire(line)
             val item = bullet.matchEntire(line)
             when {

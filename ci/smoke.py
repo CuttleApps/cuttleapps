@@ -758,7 +758,9 @@ def main():
         shot(f"{name.lower().replace(' ', '_')}_pictures")
 
     # A big download, with animations on to see the loading bar move. Stopping the app ends it.
-    # Nothing can be read while the sea moves, so the button is found first.
+    # Nothing can be read while the sea moves, so the button is found first. Its row is the last of four, and
+    # how long each app's newest change is decides whether it fits, so everything is a little smaller here.
+    shell("wm density 360")
     shell(f"am force-stop {PKG}")
     open_app()
     button = wait("CuttleTube to be offered", lambda: find("Install", near="CuttleTube"))
@@ -864,6 +866,7 @@ def main():
     if "DownloadService" in shell(f"dumpsys activity services {PKG}"):
         fail("the download's service is still running")
     adb("uninstall", TUBE)
+    shell("wm density reset")
     shell(f"am force-stop {PKG}")
 
     # The widget: added from Settings, then its button starts the update.

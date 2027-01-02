@@ -6,5 +6,9 @@
   {
     "title": "Cuttle Apps' own picture is up to date",
     "body": "It shows the new look."
+  },
+  {
+    "title": "Tidier lists of changes",
+    "body": "Notes meant for GitHub, such as \"(#27) [skip ci]\", are left out of them."
   }
 ]
