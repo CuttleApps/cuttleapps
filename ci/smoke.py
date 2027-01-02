@@ -285,10 +285,16 @@ def keep_cuttle_apps():
 
 
 def scroll_to(text):
-    for _ in range(12):
-        if found := next((n for n in nodes() if n[0].startswith(text)), None):
+    """What starts with [text], brought clear of the bottom edge, where the launcher's gesture bar can take a tap."""
+    edge = int(re.findall(r"\d+", shell("wm size"))[-1]) - 200
+    before = None
+    for _ in range(14):
+        found = next((n for n in nodes() if n[0].startswith(text)), None)
+        # The end of a list can't go any higher.
+        if found and (found[2] < edge or found == before):
             return found
-        shell("input swipe 540 1700 540 900 400")
+        before = found
+        shell(f"input swipe 540 1700 540 {1300 if found else 900} 400")
         time.sleep(1)
     fail(f"couldn't find {text}")
 
