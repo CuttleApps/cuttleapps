@@ -1194,18 +1194,22 @@ def new_year():
     """Fireworks on New Year's Eve, and a greeting the day after. Last, because it moves the clock."""
     shell("settings put global auto_time 0")
     year = int(shell("date +%Y"))
+    # It looks for updates at today's date and then stays open. GitHub's certificate isn't valid yet
+    # or any more when the next New Year is months away, and then a look would end in an error instead.
+    shell(f"am force-stop {PKG}")
+    open_app()
+    wait("a look for updates to end well", lambda: {"Check now", "Last checked just now"} <= {n[0] for n in nodes()})
     for name, date in ("eve", f"{year}-12-31 22:00"), ("day", f"{year + 1}-01-01 12:00"):
         seconds = int(shell(f"date -d '{date}' +%s"))
         shell(f"cmd alarm set-time {seconds * 1000}")
         if not shell("date '+%Y-%m-%d'").startswith(date[:10]):
             fail(f"the clock didn't move to {date}")
-        shell(f"am force-stop {PKG}")
-        open_app()
-        wait("the list", lambda: find("Settings"))
-        time.sleep(2)
+        # The sky follows the clock once a minute.
+        if name == "eve":
+            time.sleep(63)
+        else:
+            wait("the greeting", lambda: find("Happy New Year!"), 90)
         shot("new_year_" + name)
-        if name == "day":
-            wait("the greeting", lambda: find("Happy New Year!"))
     crashes()
 
 
