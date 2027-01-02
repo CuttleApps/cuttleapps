@@ -1,0 +1,27 @@
+Scheduled jobs: {('', '1'), ('', '2')}
+Running job [FORCED]
+
+Running job [FORCED]
+
+CuttleNotes: 40 -> 59, by itself after waiting
+Scheduled jobs: {('', '1'), ('', '0')}
+Running job [FORCED]
+
+Running job [FORCED]
+
+CuttleNotes: 40 -> 59, once it was charging
+Scheduled jobs: {('', '4')}
+Running job [FORCED]
+
+Scheduled jobs: {('', '5')}
+Running job [FORCED]
+
+CuttleNotes: 40 -> 59, the next day
+Scheduled jobs: {('', '8')}
+Running job [FORCED]
+
+Scheduled jobs: {('', '9')}
+Running job [FORCED]
+
+CuttleNotes: 40 -> 59, after the break
+Everything worked
