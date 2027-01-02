@@ -1,0 +1,190 @@
+Cuttle Apps: 99 -> 100
+CuttleNotes: 40 -> 59, with what it kept still there
+CuttleNotes: 40 -> 59, without Android asking
+CuttleNotes: None -> 59, after Android asked
+Searching What's new for Shared
+CuttleTube's download: stopped at 61%, carried on at 78%
+The download was already over
+CuttleNotes: 40 -> 59, without Android asking
+CuttleNotes: 40 -> 59, without Android asking
+Scheduled jobs: {('androidx.work.systemjobscheduler', '46'), ('androidx.work.systemjobscheduler', '47'), ('androidx.work.systemjobscheduler', '22')}
+Running job [FORCED]
+
+Running job [FORCED]
+
+Running job [FORCED]
+
+--------- beginning of main
+01-02 15:09:23.298  1418  6938 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=325b6cf6-1a17-4cab-a4e6-1ec74c5f6710, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:09:23.316  1418  6938 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=4b900b54-98f9-4338-b1f0-8758f088c55c, tags={ com.google.android.libraries.inputmethod.dailyping.DailyPingWorker } ]
+01-02 15:09:31.259  1418  6938 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bbc60b64-dd6e-4202-a514-54d17d346509, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:10:53.694  3342  8001 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8a0b8168-e810-4ff3-b847-a7b369bb5633, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim,data_upgrade- } ]
+01-02 15:10:55.532  3342  8001 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=cf6e0050-efd0-475f-9b4c-0a6d7a18ac75, tags={ com.google.android.apps.messaging.rcsprovisioning.RcsProvisioningListenableWorker,provisioning } ]
+01-02 15:12:50.110  8649  8649 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:12:54.610  9137  9137 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: Work [ id=2e1d4822-1f1f-4bec-897e-f79ee2ffa0a8, class=androidx.glance.session.SessionWorker, tags={ androidx.glance.session.SessionWorker } ] was cancelled
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: androidx.work.impl.WorkerStoppedException
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.Processor.interrupt(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:9)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.utils.EnqueueUtilsKt.cancel(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:158)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.Processor$$ExternalSyntheticLambda1.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:721)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.room.RoomDatabase.runInTransaction(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:21)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.utils.EnqueueRunnable.processContinuation(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:233)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.utils.EnqueueRunnable.enqueue(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:68)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.Worker$$ExternalSyntheticLambda0.invoke(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:1016)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.OperationKt$$ExternalSyntheticLambda1.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:148)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.ToContinuation.run$androidx$work$impl$utils$SerialExecutorImpl$Task(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:5)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at androidx.work.impl.ToContinuation.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:288)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at kotlinx.coroutines.scheduling.TaskImpl.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:3)
+01-02 15:13:41.211  9670  9686 I WM-WorkerWrapper: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:114)
+01-02 15:13:41.213  9670  9686 D WM-WorkerWrapper: Status for 2e1d4822-1f1f-4bec-897e-f79ee2ffa0a8 is null ; not doing any work
+01-02 15:13:41.287  9670  9670 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:13:59.374  9830  9857 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=11500cbd-46d2-4e33-a8b9-cacf0d940e18, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim,data_upgrade- } ]
+01-02 15:13:59.411  9830  9857 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=78fe5499-29c5-493b-8380-7a955baf90c0, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim,forward_sync_engine- } ]
+01-02 15:14:04.219  9952  9952 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:14:13.496 10121 10121 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:14:14.699  9830  9868 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=136f6932-4a9c-4fbc-9c0e-2b9137105dfd, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim,data_upgrade- } ]
+01-02 15:14:59.751 10121 10156 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=9d75b870-457a-49f3-964d-80e5c01ea8bd, class=androidx.glance.session.SessionWorker, tags={ androidx.glance.session.SessionWorker } ]
+01-02 15:15:19.095 10121 10121 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: Work [ id=e1973a2b-f50c-4a03-bb7f-7e74bb9df432, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker,TikTokWorker#com.google.android.apps.wellbeing.winddown.impl.DarkThemeConfigurationObserverWorker } ] was cancelled
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: java.util.concurrent.CancellationException: Task was cancelled.
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at bbr.j(PG:33)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at bbr.get(PG:3)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at awg.h(PG:8)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at bn.run(PG:20)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at bbg.run(PG:66)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at hur.run(PG:7)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at lcx.run(PG:50)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at hld.run(PG:450)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:15:35.695  1449  1562 I WM-WorkerWrapper: 	at hwd.run(PG:64)
+01-02 15:16:01.724 10980 11000 D WM-WorkerWrapper: Status for faac4ba3-3951-40d5-afb0-41b8ec57ab35 is null ; not doing any work
+01-02 15:16:02.043 10980 10980 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: Work [ id=dfab7732-3ab2-4e62-984c-cd612315895f, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ] was cancelled
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: java.util.concurrent.CancellationException: Task was cancelled.
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at cdx.j(PG:33)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at cdx.get(PG:3)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at byq.h(PG:8)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at avt.run(PG:229)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at cdm.run(PG:209)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at jdg.run(PG:52)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:16:02.645  1418 10955 I WM-WorkerWrapper: 	at jcx.run(PG:8)
+01-02 15:16:02.937  1418 10955 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f062d89c-b373-4a68-968d-4c12f4774ba6, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:16:28.635  1418 10962 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=86f871fc-6769-4f6f-8f98-41da0be88460, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:16:31.007  1418 10956 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=bd60c744-d3a9-4c24-93e2-03753c54aa79, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:16:31.151 11262 11262 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:16:35.871  1418 10963 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=28ea032c-59c7-4adc-b981-1ea085ae667e, tags={ com.google.android.libraries.inputmethod.mdd.ForegroundDownloadTaskWorker } ]
+01-02 15:16:48.845  1418 10955 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=da41fb33-92ce-4af5-9a07-6b5057732c30, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:16:50.315 11454 11454 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: Work [ id=858507d0-98d5-4682-8892-e06df1943dd6, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ] was cancelled
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: java.util.concurrent.CancellationException: Task was cancelled.
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at cdx.j(PG:33)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at cdx.get(PG:3)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at byq.h(PG:8)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at avt.run(PG:229)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at cdm.run(PG:209)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at jdg.run(PG:52)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:16:51.027  1418 10956 I WM-WorkerWrapper: 	at jcx.run(PG:8)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: Work [ id=99516d8b-d7bb-488e-98ae-995fe2a48ff0, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ] was cancelled
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: java.util.concurrent.CancellationException: Task was cancelled.
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at cdx.j(PG:33)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at cdx.get(PG:3)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at byq.h(PG:8)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at avt.run(PG:229)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at cdm.run(PG:209)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at jdg.run(PG:52)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:16:51.232  1418 10956 I WM-WorkerWrapper: 	at jcx.run(PG:8)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: Work [ id=5179c223-94b7-48f9-a3c2-8359582c2b6e, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ] was cancelled
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: java.util.concurrent.CancellationException: Task was cancelled.
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at cdx.j(PG:33)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at cdx.get(PG:3)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at byq.h(PG:8)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at avt.run(PG:229)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at cdm.run(PG:209)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at jdg.run(PG:52)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:16:51.387  1418 10963 I WM-WorkerWrapper: 	at jcx.run(PG:8)
+01-02 15:16:59.009  1418 10963 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8987d690-5430-4b18-a57c-4017632e9121, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:17:05.078  1418 10963 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=5eb52a9e-bffc-4175-aab8-14726289340a, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:17:05.865 11600 11600 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:17:06.395  1418 10962 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ba20d95c-4ce7-44a9-9a1a-8207884ca991, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: Work [ id=35039da8-ca88-4d04-9c89-81655d47ce3d, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ] was cancelled
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: java.util.concurrent.CancellationException: Task was cancelled.
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at cdx.j(PG:33)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at cdx.get(PG:3)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at byq.h(PG:8)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at avt.run(PG:229)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at cdm.run(PG:209)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at jdg.run(PG:52)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 15:17:13.303  1418 10963 I WM-WorkerWrapper: 	at jcx.run(PG:8)
+01-02 15:17:13.490  1418 10963 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8b3de8da-ee47-40b6-a9d9-2f19f69e0c20, tags={ com.google.android.libraries.inputmethod.mdd.MDDTaskScheduler$Worker } ]
+01-02 15:17:14.922 11725 11725 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:17:34.941 11943 11943 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:18:20.775 11943 11974 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8a6efcfe-2172-4840-b43f-91bab9f6e501, class=androidx.glance.session.SessionWorker, tags={ androidx.glance.session.SessionWorker } ]
+01-02 15:18:35.169 11943 11943 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:19:20.397 11943 11959 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=e5406048-96dc-4bbe-ad58-466adb6a035d, class=androidx.glance.session.SessionWorker, tags={ androidx.glance.session.SessionWorker } ]
+01-02 15:19:23.064 11943 11943 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:19:29.493 12723 12723 D WM-WorkerWrapper: Starting work for androidx.glance.session.SessionWorker
+01-02 15:19:34.014 12723 12760 D WM-WorkerWrapper: Delaying execution for io.github.shoalapps.shoal.data.UpdateWorker because it is being executed before schedule.
+01-02 15:19:34.015 12723 12760 D WM-WorkerWrapper: Status for 4b46fa21-d710-47a3-9294-1e28b9a8f938 is ENQUEUED; not doing any work and rescheduling for later execution
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: Could not instantiate androidx.glance.session.SessionWorker
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: java.lang.reflect.InvocationTargetException
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.SystemClock.createWorkerWithDefaultFallback(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:33)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.WorkerWrapper.runWorker(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:392)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.WorkerWrapper$launch$1.invokeSuspend(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:34)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.WorkerWrapper$launch$1.invoke(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:18)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at okhttp3.RequestBody.startUndispatched(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:13)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at kotlinx.coroutines.AwaitKt.withContext(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:80)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.WorkerWrapper$launch$1.invokeSuspend(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:69)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.WorkerWrapper$launch$1.invoke(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:29)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.glance.session.TimerScopeKt$withTimer$2.invokeSuspend(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:477)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:8)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at kotlinx.coroutines.DispatchedTask.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:104)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.ToContinuation.run$androidx$work$impl$utils$SerialExecutorImpl$Task(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:5)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.work.impl.ToContinuation.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:288)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at kotlinx.coroutines.scheduling.TaskImpl.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:3)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:114)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: Caused by: java.lang.IllegalStateException: SessionWorker must be started with a key
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at okhttp3.internal.Util$$ExternalSyntheticLambda1.m$3(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:28)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.glance.session.SessionWorker.<init>(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:46)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.glance.session.SessionWorker.<init>(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:56)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	at androidx.glance.session.SessionWorker.<init>(r8-map-id-e5c2b70f7c6941834362906735ac3cf3d8458313d640adcc07c01ea79777472b:51)
+01-02 15:19:34.046 12723 12740 E WM-WorkerFactory: 	... 17 more
+01-02 15:19:34.047 12723 12740 E WM-WorkerWrapper: Could not create Worker androidx.glance.session.SessionWorker
+01-02 15:19:34.047 12723 12740 I WM-WorkerWrapper: Worker result FAILURE for Work [ id=f72863c5-333b-4ad8-b344-e0cd3bcbae3c, class=androidx.glance.session.SessionWorker, tags={ androidx.glance.session.SessionWorker } ]
+
+Scheduled jobs: {('androidx.work.systemjobscheduler', '3'), ('androidx.work.systemjobscheduler', '4'), ('androidx.work.systemjobscheduler', '2')}
+Running job [FORCED]
+
+Running job [FORCED]
+
+Running job [FORCED]
+
+CuttleNotes: 40 -> 59, by itself after waiting
+CuttleNotes: None -> 59, after Android asked
+--------- beginning of main
+01-02 15:20:05.039 13025 13039 I CuttleApps: Hourly check, updates for [CuttleNotes]
+01-02 15:20:05.349 13025 13172 I CuttleApps: Hourly check, [CuttleNotes] can go in by themselves
+01-02 15:20:06.158 13025 13172 I CuttleApps: CuttleNotes is in use, so its update waits
+01-02 15:20:46.259 13025 13041 I CuttleApps: Hourly check, updates for [CuttleNotes]
+01-02 15:20:46.261 13025 13041 I CuttleApps: Hourly check, [CuttleNotes] can go in by themselves
+01-02 15:20:47.024 13025 13041 I CuttleApps: CuttleNotes's download matches the checksum on GitHub: be7122d86cf7d70c768771c8bb6d4f5b6ce4a583737ba3e51583c2e8eaa2a61e
+01-02 15:22:02.129 14309 14392 I CuttleApps: Hourly check, updates for []
+01-02 15:23:05.461 14309 14347 I CuttleApps: CuttleNotes's download matches the checksum on GitHub: be7122d86cf7d70c768771c8bb6d4f5b6ce4a583737ba3e51583c2e8eaa2a61e
+
+Everything worked
